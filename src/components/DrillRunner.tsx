@@ -198,6 +198,9 @@ export function DrillRunner({
           Encuentra la jugada que enseña el curso y hazla en el tablero.
         </p>
 
+      </aside>
+
+      <div className={`drill-result${status === "idle" ? " idle" : ""}`}>
         <div className="drill-state" aria-live="polite">
           {status === "good" && (
             <div className="drill-feedback good">
@@ -238,7 +241,7 @@ export function DrillRunner({
             <a href={`#/curso/${drill.courseId}/${drill.chapterId}`}>Estudiar el capítulo</a>
           </div>
         )}
-      </aside>
+      </div>
     </div>
   );
 }

@@ -83,17 +83,18 @@ export function dueDrills(progress: ProgressState, today: string): Drill[] {
 }
 
 /**
- * Ejercicios nuevos, en el orden del curso: primero los capítulos estudiados, luego el resto de los
- * cursos empezados y, si no hay ninguno, los de la primera ruta.
+ * Ejercicios nuevos, en el orden del curso: primero los capítulos estudiados y luego el resto de los
+ * cursos empezados, o de la primera ruta si no se ha salido de ella.
  */
 export function newDrills(progress: ProgressState, limit: number): Drill[] {
+  const firstPath = LEARNING_PATHS[0]?.courseIds ?? [];
   const started = COURSES.filter((course) =>
     course.chapters.some((chapter) => progress.chapters[chapter.id]),
   );
-  const firstPath = (LEARNING_PATHS[0]?.courseIds ?? [])
-    .map(getCourse)
-    .filter((course): course is Course => course !== undefined);
-  const courses = started.length > 0 ? started : firstPath;
+  // Quien solo ha tocado la primera ruta sigue por ella, en su orden.
+  const courses = started.every((course) => firstPath.includes(course.id))
+    ? firstPath.map(getCourse).filter((course): course is Course => course !== undefined)
+    : started;
   const studied = (drill: Drill) => progress.chapters[drill.chapterId]?.studied === true;
   const fresh = courses.flatMap(uniqueDrills).filter((drill) => !progress.cards[drillKey(drill)]);
   return [...fresh.filter(studied), ...fresh.filter((drill) => !studied(drill))].slice(0, limit);

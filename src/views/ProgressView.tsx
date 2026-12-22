@@ -13,6 +13,7 @@ export function ProgressView() {
   const today = dayKey();
   const right = accuracy(progress.days, today, 30);
   const days = streak(progress.days, today);
+  const due = dueDrills(progress, today).length;
   const chapters = Object.entries(progress.chapters);
   const studied = chapters.filter(([, value]) => value.studied).length;
   const solved = chapters.reduce((total, [, value]) => total + value.solved.length, 0);
@@ -87,7 +88,7 @@ export function ProgressView() {
           ))}
         </div>
         <a className="btn primary spacer" href="#/train">
-          Entrenar ahora ({dueDrills(progress, today).length} por repasar)
+          Entrenar ahora{due > 0 && ` (${due} por repasar)`}
         </a>
       </div>
 

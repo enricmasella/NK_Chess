@@ -142,6 +142,9 @@ function LineGame({ course, line, position, onSolved, onFailed, onRepeat, onNext
           {line.name === MAIN_LINE ? "Línea principal" : line.name}. Juega tus jugadas; el rival contesta
           solo.
         </p>
+      </aside>
+
+      <div className={`drill-result${wrong || played.length > 0 ? "" : " idle"}`}>
         <div className="drill-state" aria-live="polite">
           {wrong && !finished && (
             <div className="drill-feedback bad">
@@ -164,7 +167,7 @@ function LineGame({ course, line, position, onSolved, onFailed, onRepeat, onNext
             <a href={`#/curso/${course.id}/${chapter.id}`}>Estudiar el capítulo</a>
           </div>
         )}
-      </aside>
+      </div>
     </div>
   );
 }
