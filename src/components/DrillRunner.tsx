@@ -1,33 +1,39 @@
 import { Chess } from "chess.js";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Board } from "./Board";
 import type { Drill } from "../data/types";
 
 interface DrillRunnerProps {
   drills: Drill[];
-  onSolved?: (drill: Drill) => void;
+  /** `clean` es falso si hubo fallos o ayudas antes de acertar. */
+  onSolved?: (drill: Drill, clean: boolean) => void;
+  onFailed?: (drill: Drill) => void;
   solvedKeys?: string[];
 }
 
+export const drillKey = (drill: Drill) => `${drill.chapterId}:${drill.fen}`;
+
 const strip = (san: string) => san.replace(/[+#!?]/g, "");
 
-export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerProps) {
+export function DrillRunner({ drills, onSolved, onFailed, solvedKeys = [] }: DrillRunnerProps) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<"idle" | "good" | "bad" | "shown">("idle");
   const [attempt, setAttempt] = useState<string | null>(null);
   const [hint, setHint] = useState<string | undefined>();
+  const [clean, setClean] = useState(true);
 
   const drill = drills[index];
   // Juega quien tiene el turno: al mezclar cursos conviven ejercicios de los dos bandos.
   const orientation = drill?.fen.split(" ")[1] === "b" ? "black" : "white";
-  const key = useMemo(() => (drill ? `${drill.chapterId}:${drill.fen}` : ""), [drill]);
-  const solvedSignature = solvedKeys.join("|");
+  const key = drill ? drillKey(drill) : "";
 
+  // Un ejercicio ya resuelto empieza de cero: se puede repetir las veces que haga falta.
   useEffect(() => {
-    setStatus(solvedSignature.split("|").includes(key) ? "good" : "idle");
+    setStatus("idle");
     setAttempt(null);
     setHint(undefined);
-  }, [key, solvedSignature]);
+    setClean(true);
+  }, [key]);
 
   if (!drill) {
     return <div className="empty">No hay ejercicios disponibles para este capítulo.</div>;
@@ -45,27 +51,31 @@ export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerPr
     if (strip(san) === strip(drill.answer)) {
       setStatus("good");
       // Repetir la solución sirve para practicar, pero no puntúa.
-      if (status !== "shown") onSolved?.(drill);
+      if (status !== "shown") onSolved?.(drill, clean);
     } else if (status !== "shown") {
       setStatus("bad");
+      setClean(false);
+      onFailed?.(drill);
     }
   };
 
   const next = () => {
     setIndex((current) => (current + 1) % drills.length);
     setStatus("idle");
-    setAttempt(null);
-    setHint(undefined);
   };
 
-  const solved = drills.filter((item) => solvedKeys.includes(`${item.chapterId}:${item.fen}`)).length;
+  const solvedSet = new Set(solvedKeys);
+  const solved = drills.filter((item) => solvedSet.has(drillKey(item))).length;
+  const answer = findAnswer(drill);
 
   return (
     <div className="two-col">
       <div>
         <div className="board-frame">
           <Board
-            fen={drill.fen}
+            fen={status === "good" && answer ? answer.after : drill.fen}
+            lastMove={status === "good" ? answer : null}
+            recommendationArrow={status === "shown" ? answer : null}
             orientation={orientation}
             interactive={status !== "good"}
             onMove={(from, to, promotion) => solve(from, to, promotion)}
@@ -78,7 +88,12 @@ export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerPr
           </span>
           <span className="badge">{solved} resueltos</span>
           <span className="spacer" />
-          <button className="btn ghost" onClick={() => setHint(findHint(drill))} disabled={status === "good"}>
+          <button className="btn ghost" onClick={() => {
+              setHint(answer?.from);
+              setClean(false);
+            }}
+            disabled={status === "good" || status === "shown"}
+          >
             Pista
           </button>
           <button
@@ -86,6 +101,8 @@ export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerPr
             onClick={() => {
               setStatus("shown");
               setHint(undefined);
+              setClean(false);
+              onFailed?.(drill);
             }}
             disabled={status === "good" || status === "shown"}
           >
@@ -97,17 +114,18 @@ export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerPr
         </div>
       </div>
 
-      <aside className="panel">
+      <aside className="panel drill-panel">
         <h4>{`Ejercicio · ${drill.chapterTitle}`}</h4>
-        <p className="drill-prompt" style={{ marginBottom: 12 }}>
+        <p className="drill-prompt">
           {orientation === "black" ? "Juegan negras" : "Juegan blancas"} · {drill.label}
+          {solvedSet.has(key) && status === "idle" && <span className="badge">Ya resuelto</span>}
         </p>
-        <p style={{ color: "var(--text-muted)", fontSize: 13.5 }}>
+        <p className="drill-help">
           Encuentra la jugada del repertorio. Mueve la pieza en el tablero; el ejercicio se corrige al
           instante.
         </p>
 
-        <div style={{ marginTop: 16 }} className="drill-state">
+        <div className="drill-state" aria-live="polite">
           {status === "good" && (
             <div className="drill-feedback good">
               Correcto: <strong>{drill.answer}</strong>. Esta jugada es la que sostiene el plan del curso.
@@ -129,8 +147,7 @@ export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerPr
   );
 }
 
-function findHint(drill: Drill): string {
+function findAnswer(drill: Drill) {
   const chess = new Chess(drill.fen);
-  const move = chess.moves({ verbose: true }).find((candidate) => strip(candidate.san) === strip(drill.answer));
-  return move ? move.from : "";
+  return chess.moves({ verbose: true }).find((move) => strip(move.san) === strip(drill.answer)) ?? null;
 }

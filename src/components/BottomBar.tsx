@@ -5,10 +5,10 @@ interface BottomBarProps {
   xp?: number;
 }
 
-const NAV_ITEMS = [
-  { id: "home", label: "index", href: "#/" },
+const NAV_ITEMS: Array<{ id: string; label: string; href: string; also?: string[] }> = [
+  { id: "home", label: "inicio", href: "#/" },
   { id: "play", label: "jugar", href: "#/play" },
-  { id: "courses", label: "cursos", href: "#/cursos" },
+  { id: "courses", label: "cursos", href: "#/cursos", also: ["course", "chapter", "path"] },
   { id: "train", label: "entrenar", href: "#/train" },
   { id: "progress", label: "progreso", href: "#/progreso" },
   { id: "terminal", label: "terminal", href: "#/terminal" },
@@ -56,6 +56,8 @@ function ScrambleLink({
   return (
     <a
       className={`bar__btn ${isCurrent ? "is-current" : ""}`}
+      aria-label={label}
+      aria-current={isCurrent ? "page" : undefined}
       href={href}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -87,7 +89,7 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
   }, []);
 
   return (
-    <footer className="bar" aria-label="Navegación inferior">
+    <nav className="bar" aria-label="Navegación principal">
       {/* Izquierda: Enlaces principales con efecto scramble y marca + */}
       <div className="bar__left">
         {NAV_ITEMS.map((item) => (
@@ -95,7 +97,7 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
             key={item.id}
             label={item.label}
             href={item.href}
-            isCurrent={currentRoute === item.id}
+            isCurrent={currentRoute === item.id || item.also?.includes(currentRoute) === true}
           />
         ))}
       </div>
@@ -147,6 +149,6 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
           </svg>
         </a>
       </div>
-    </footer>
+    </nav>
   );
 }

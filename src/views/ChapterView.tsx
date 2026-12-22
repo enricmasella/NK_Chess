@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useState } from "react";
 import { Board } from "../components/Board";
-import { DrillRunner } from "../components/DrillRunner";
+import { DrillRunner, drillKey } from "../components/DrillRunner";
 import { StepByStep } from "../components/StepByStep";
 import type { Chapter, Course, StudyStep } from "../data/types";
 import { chapterDrills, parseLine } from "../lib/chess";
@@ -26,7 +26,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
   const [variation, setVariation] = useState<number>(-1);
   const [step, setStep] = useState(-1);
   const [autoPlay, setAutoPlay] = useState(false);
-  const { progress, markStudied, markSolved } = useProgress();
+  const { progress, markStudied, markSolved, markFailed } = useProgress();
 
   const variations = useMemo(
     () => [
@@ -224,7 +224,9 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
                   disabled={step >= steps.length - 1}
                   title="Siguiente jugada (→)"
                 >
-                  <span>Siguiente jugada</span>
+                  <span>
+                    Siguiente<span className="label-extra"> jugada</span>
+                  </span>
                   <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ marginLeft: 6 }}>
                     <path d="M6 3l6 5-6 5V3z" />
                   </svg>
@@ -240,11 +242,6 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
                     <path d="M12 3h2v10h-2zM3 13l8-5-8-5v10z" />
                   </svg>
                 </button>
-
-                <span className="spacer" />
-                <span className="badge" title="Flechas ← → para avanzar, barra espaciadora para reproducir">
-                  {step + 1} / {steps.length}
-                </span>
               </div>
 
               {/* Cinta de jugadas: cada botón salta a esa posición del tablero. */}
@@ -410,7 +407,8 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
           <DrillRunner
             drills={drills}
             solvedKeys={solvedKeys}
-            onSolved={(drill) => markSolved(chapter.id, `${drill.chapterId}:${drill.fen}`)}
+            onSolved={(drill, clean) => markSolved(chapter.id, drillKey(drill), clean)}
+            onFailed={(drill) => markFailed(chapter.id, drillKey(drill))}
           />
         </div>
       )}

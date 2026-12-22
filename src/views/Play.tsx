@@ -13,7 +13,15 @@ import {
   type LiveCorrectionResult,
 } from "../lib/chessEngine";
 import { explainMove, type MoveExplanation } from "../lib/explain";
-import { formatClock, gameFromHistory, gameResult } from "../lib/game";
+import {
+  formatClock,
+  gameFromHistory,
+  gameResult,
+  positionAt,
+  toPgn,
+  undoLength,
+  type GameResult,
+} from "../lib/game";
 import {
   clocksAt,
   createRoom,
@@ -54,7 +62,10 @@ export function PlayView() {
   const [history, setHistory] = useState<string[]>([]);
   const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
   const [clocks, setClocks] = useState<Record<Color, number>>({ w: 600, b: 600 });
-  const [overReason, setOverReason] = useState<string | null>(null);
+  const [outcome, setOutcome] = useState<GameResult | null>(null);
+  /** Jugada que se está repasando. `null` sigue la partida. */
+  const [reviewPly, setReviewPly] = useState<number | null>(null);
+  const [pgnState, setPgnState] = useState<"idle" | "copied" | "error">("idle");
 
   // Motor y entrenador
   const [engineStatus, setEngineStatus] = useState<EngineStatus>("loading");
@@ -74,13 +85,23 @@ export function PlayView() {
   // Cambia con cada partida: descarta respuestas del motor que lleguen tarde.
   const gameId = useRef(0);
   const boardRef = useRef<HTMLDivElement>(null);
+  const historyRef = useRef<HTMLDivElement>(null);
 
   const isTabs = mode === "tabs";
   const activeHistory = isTabs ? (room?.history ?? []) : history;
   const chess = useMemo(() => gameFromHistory(activeHistory), [activeHistory]);
   const me = colorOf(userSide);
   const opponent: Color = me === "w" ? "b" : "w";
-  const reason = isTabs ? (room?.reason ?? null) : overReason;
+  const result: GameResult | null = isTabs
+    ? room?.status === "finished"
+      ? { winner: room.winner, reason: room.reason ?? "Partida terminada" }
+      : null
+    : outcome;
+  const reviewing = reviewPly !== null && reviewPly < activeHistory.length;
+  const shown = useMemo(
+    () => (reviewing ? positionAt(activeHistory, reviewPly) : null),
+    [reviewing, activeHistory, reviewPly],
+  );
   const shownClocks = isTabs
     ? room
       ? clocksAt(room, now)
@@ -126,7 +147,10 @@ export function PlayView() {
   const flagged = !isTabs && phase === "playing" && clocks[turn] <= 0;
   useEffect(() => {
     if (!flagged) return;
-    setOverReason(`Tiempo agotado: ganan las ${turn === "w" ? "negras" : "blancas"}`);
+    setOutcome({
+      winner: turn === "w" ? "b" : "w",
+      reason: `Tiempo agotado: ganan las ${turn === "w" ? "negras" : "blancas"}`,
+    });
     setPhase("over");
   }, [flagged, turn]);
 
@@ -134,9 +158,9 @@ export function PlayView() {
     const nextHistory = [...history, move.san];
     setHistory(nextHistory);
     setLastMove({ from: move.from, to: move.to });
-    const result = gameResult(gameFromHistory(nextHistory));
-    if (result) {
-      setOverReason(result.reason);
+    const ending = gameResult(gameFromHistory(nextHistory));
+    if (ending) {
+      setOutcome(ending);
       setPhase("over");
     }
   };
@@ -183,7 +207,8 @@ export function PlayView() {
     gameId.current++;
     setHistory([]);
     setLastMove(null);
-    setOverReason(null);
+    setOutcome(null);
+    setReviewPly(null);
     setCorrection(null);
     setExplanation(null);
     setAnalysing(false);
@@ -194,6 +219,61 @@ export function PlayView() {
     if (room?.status === "active") saveRoom(resign(room, me, Date.now()));
     setRoom(null);
     setRoomError(null);
+    setReviewPly(null);
+  };
+
+  // Repasar jugadas: al llegar a la última se vuelve a la partida.
+  const goToPly = (ply: number) => {
+    const target = Math.max(0, ply);
+    setReviewPly(target >= activeHistory.length ? null : target);
+  };
+  const currentPly = reviewing ? reviewPly : activeHistory.length;
+
+  useEffect(() => {
+    if (activeHistory.length === 0) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.key === "ArrowLeft") goToPly(currentPly - 1);
+      else if (event.key === "ArrowRight") goToPly(currentPly + 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeHistory, currentPly]);
+
+  // La lista acompaña a la partida mientras no se repasa.
+  useEffect(() => {
+    const list = historyRef.current;
+    if (list && !reviewing) list.scrollTop = list.scrollHeight;
+  }, [activeHistory, reviewing]);
+
+  useEffect(() => setPgnState("idle"), [activeHistory]);
+
+  const undoTo = undoLength(history, me);
+  const canUndo =
+    !isTabs && undoTo !== null && (phase === "playing" || (phase === "over" && clocks.w > 0 && clocks.b > 0));
+  const undo = () => {
+    if (!canUndo || undoTo === null) return;
+    gameId.current++;
+    setHistory(history.slice(0, undoTo));
+    setLastMove(positionAt(history, undoTo).lastMove);
+    setOutcome(null);
+    setReviewPly(null);
+    setCorrection(null);
+    setExplanation(null);
+    setAnalysing(false);
+    setPhase("playing");
+  };
+
+  const copyPgn = async () => {
+    const rival = isTabs ? "Otra pestaña" : `Stockfish ${opponentBot.elo}`;
+    const players =
+      userSide === "white" ? { white: "Tú", black: rival } : { white: rival, black: "Tú" };
+    try {
+      await navigator.clipboard.writeText(toPgn(activeHistory, players, result, new Date()));
+      setPgnState("copied");
+    } catch {
+      setPgnState("error");
+    }
   };
 
   const changeMode = (next: PlayMode) => {
@@ -349,34 +429,6 @@ export function PlayView() {
             </div>
           )}
 
-          {!isTabs && (
-            <div className="coach-config-card">
-              <div className="section-subtitle">[ CORRECCIÓN EN VIVO ]</div>
-              <p className="coach-desc">
-                {ENGINE_NAME} revisa cada una de tus jugadas. Si hay una mejor, te dice cuál es y
-                cuánto has perdido.
-              </p>
-              <div className="coach-toggle-box">
-                <button
-                  type="button"
-                  className={`btn-toggle ${coachEnabled ? "active" : ""}`}
-                  aria-pressed={coachEnabled}
-                  onClick={() => setCoachEnabled(!coachEnabled)}
-                >
-                  CORREGIR JUGADAS: {coachEnabled ? "[ SÍ ]" : "[ NO ]"}
-                </button>
-                <button
-                  type="button"
-                  className={`btn-toggle ${showArrow ? "active" : ""}`}
-                  aria-pressed={showArrow}
-                  onClick={() => setShowArrow(!showArrow)}
-                >
-                  FLECHA EN EL TABLERO: {showArrow ? "[ SÍ ]" : "[ NO ]"}
-                </button>
-              </div>
-            </div>
-          )}
-
           {isTabs && (
             <div className="online-lobby-card">
               <div className="section-subtitle">[ SALA LOCAL ]</div>
@@ -388,7 +440,7 @@ export function PlayView() {
                   </p>
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn primary"
                     style={{ width: "100%", marginBottom: 16 }}
                     onClick={openRoom}
                   >
@@ -521,7 +573,7 @@ export function PlayView() {
             {!isTabs && !inProgress && (
               <button
                 type="button"
-                className="btn btn-primary start-btn"
+                className="btn primary start-btn"
                 onClick={startGame}
                 disabled={!engineReady}
               >
@@ -532,7 +584,7 @@ export function PlayView() {
               <>
                 <button
                   type="button"
-                  className="btn btn-primary start-btn"
+                  className="btn primary start-btn"
                   disabled={phase === "paused" && !engineReady}
                   onClick={() => setPhase(phase === "paused" ? "playing" : "paused")}
                 >
@@ -552,6 +604,34 @@ export function PlayView() {
               </p>
             )}
           </div>
+
+          {!isTabs && (
+            <div className="coach-config-card">
+              <div className="section-subtitle">[ CORRECCIÓN EN VIVO ]</div>
+              <p className="coach-desc">
+                {ENGINE_NAME} revisa cada una de tus jugadas. Si hay una mejor, te dice cuál es y
+                cuánto has perdido.
+              </p>
+              <div className="coach-toggle-box">
+                <button
+                  type="button"
+                  className={`btn-toggle ${coachEnabled ? "active" : ""}`}
+                  aria-pressed={coachEnabled}
+                  onClick={() => setCoachEnabled(!coachEnabled)}
+                >
+                  CORREGIR JUGADAS: {coachEnabled ? "[ SÍ ]" : "[ NO ]"}
+                </button>
+                <button
+                  type="button"
+                  className={`btn-toggle ${showArrow ? "active" : ""}`}
+                  aria-pressed={showArrow}
+                  onClick={() => setShowArrow(!showArrow)}
+                >
+                  FLECHA EN EL TABLERO: {showArrow ? "[ SÍ ]" : "[ NO ]"}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="play-board-area" ref={boardRef}>
@@ -564,13 +644,13 @@ export function PlayView() {
 
           <div className="board-wrapper-play">
             <Board
-              fen={chess.fen()}
+              fen={(shown?.chess ?? chess).fen()}
               orientation={userSide}
-              interactive={myTurn}
-              lastMove={isTabs ? (room?.lastMove ?? null) : lastMove}
+              interactive={myTurn && !reviewing}
+              lastMove={shown ? shown.lastMove : isTabs ? (room?.lastMove ?? null) : lastMove}
               onMove={handleUserMove}
               recommendationArrow={
-                !isTabs && showArrow && correction && correction.classification !== "BEST"
+                !isTabs && !reviewing && showArrow && correction && correction.classification !== "BEST"
                   ? correction.bestMove
                   : null
               }
@@ -585,13 +665,22 @@ export function PlayView() {
             <div className="player-clock">{formatClock(shownClocks[me])}</div>
           </div>
 
-          {reason && (
+          {reviewing && (
+            <div className="review-note" role="status">
+              Estás repasando la partida (jugada {reviewPly} de {activeHistory.length}).{" "}
+              <button type="button" className="copy-btn" onClick={() => setReviewPly(null)}>
+                [ VOLVER A LA PARTIDA ]
+              </button>
+            </div>
+          )}
+
+          {result && (
             <div className="game-over-banner" role="status">
               <div className="banner-title">[ PARTIDA FINALIZADA ]</div>
-              <div className="banner-reason">{reason}</div>
+              <div className="banner-reason">{result.reason}</div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn primary"
                 style={{ marginTop: 12 }}
                 onClick={isTabs ? leaveRoom : startGame}
               >
@@ -630,6 +719,11 @@ export function PlayView() {
                 </div>
               </div>
               <p className="corr-explanation">{correction.explanation}</p>
+              {canUndo && ["INACCURACY", "MISTAKE", "BLUNDER"].includes(correction.classification) && (
+                <button type="button" className="btn" style={{ marginTop: 12 }} onClick={undo}>
+                  Deshacer y probar otra
+                </button>
+              )}
               <div style={{ marginTop: 12 }}>
                 <StepByStep explanation={explanation} />
               </div>
@@ -638,7 +732,7 @@ export function PlayView() {
 
           <div className="move-history-card">
             <div className="section-subtitle">[ JUGADAS ]</div>
-            <div className="move-history-scroll">
+            <div className="move-history-scroll" ref={historyRef}>
               {activeHistory.length === 0 ? (
                 <div className="history-empty">Todavía no hay jugadas.</div>
               ) : (
@@ -646,13 +740,58 @@ export function PlayView() {
                   {Array.from({ length: Math.ceil(activeHistory.length / 2) }).map((_, i) => (
                     <div key={i} className="history-row">
                       <span className="ply-number">{i + 1}.</span>
-                      <span className="ply-move">{activeHistory[i * 2]}</span>
-                      <span className="ply-move">{activeHistory[i * 2 + 1] ?? ""}</span>
+                      {[i * 2, i * 2 + 1].map((index) =>
+                        activeHistory[index] ? (
+                          <button
+                            key={index}
+                            type="button"
+                            className={`ply-move ${currentPly === index + 1 ? "current" : ""}`}
+                            aria-current={currentPly === index + 1}
+                            onClick={() => goToPly(index + 1)}
+                          >
+                            {activeHistory[index]}
+                          </button>
+                        ) : (
+                          <span key={index} className="ply-move" />
+                        ),
+                      )}
                     </div>
                   ))}
                 </div>
               )}
             </div>
+            {activeHistory.length > 0 && (
+              <div className="history-tools">
+                <button
+                  type="button"
+                  className="btn"
+                  aria-label="Jugada anterior"
+                  title="Jugada anterior (←)"
+                  disabled={currentPly === 0}
+                  onClick={() => goToPly(currentPly - 1)}
+                >
+                  ◀
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  aria-label="Jugada siguiente"
+                  title="Jugada siguiente (→)"
+                  disabled={!reviewing}
+                  onClick={() => goToPly(currentPly + 1)}
+                >
+                  ▶
+                </button>
+                {!isTabs && (
+                  <button type="button" className="btn" disabled={!canUndo} onClick={undo}>
+                    Deshacer jugada
+                  </button>
+                )}
+                <button type="button" className="btn" onClick={copyPgn}>
+                  {pgnState === "copied" ? "Copiada" : pgnState === "error" ? "No se pudo copiar" : "Copiar PGN"}
+                </button>
+              </div>
+            )}
           </div>
 
           {!isTabs && (

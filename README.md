@@ -6,6 +6,8 @@ ejercicios que se corrigen solos.
 - **73 cursos**, 197 capítulos y 302 líneas y variantes.
 - Tablero interactivo, estudios paso a paso y 1.262 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
+- Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN.
+- Repaso de los ejercicios fallados hasta resolverlos a la primera.
 - Partidas entre dos pestañas del mismo navegador. No hay juego a distancia: no hay servidor.
 - Progreso y XP guardados en `localStorage`. Sin cuentas, sin backend, sin vídeos.
 

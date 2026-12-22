@@ -1,57 +1,43 @@
-import { useProgress } from "../lib/progress";
 import { COURSES, STATS } from "../data";
-import { useMemo } from "react";
+import { courseProgress, useProgress } from "../lib/progress";
 
+/** Resumen del progreso y acceso directo al curso que quedó a medias. */
 export function StatsDashboard() {
   const { progress } = useProgress();
+  const chapters = Object.values(progress.chapters);
+  const studied = chapters.filter((chapter) => chapter.studied).length;
+  const solved = chapters.reduce((total, chapter) => total + chapter.solved.length, 0);
+  const percent = Math.round((studied / STATS.chapters) * 100);
 
-  const stats = useMemo(() => {
-    let chaptersStudied = 0;
-    let totalSolved = 0;
-    const allChapterIds = COURSES.flatMap((c) => c.chapters.map((ch) => ch.id));
-    const totalChapters = allChapterIds.length;
-
-    for (const id of allChapterIds) {
-      const p = progress.chapters[id];
-      if (p?.studied) chaptersStudied++;
-      if (p?.solved) totalSolved += p.solved.length;
-    }
-
-    const pct = totalChapters > 0 ? Math.round((chaptersStudied / totalChapters) * 100) : 0;
-    return { chaptersStudied, totalChapters, totalSolved, pct };
-  }, [progress]);
+  const current = COURSES.find((course) => {
+    const done = courseProgress(progress, course.chapters.map((chapter) => chapter.id));
+    return done > 0 && done < 100;
+  });
+  const next = current?.chapters.find((chapter) => !progress.chapters[chapter.id]?.studied);
 
   return (
-    <section className="stats-dashboard" style={{
-      background: "var(--card)",
-      border: "1px solid var(--border)",
-      borderRadius: "12px",
-      padding: "1.5rem",
-      marginBottom: "2rem",
-      boxShadow: "0 4px 20px rgba(0,0,0,0.15)"
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-        <h3 style={{ fontSize: "1.2rem", fontWeight: 600, color: "var(--foreground)" }}>Tu Progreso de Maestro</h3>
-        <span style={{ fontSize: "0.9rem", color: "var(--gold)", fontWeight: 600 }}>{stats.pct}% Completado</span>
+    <section className="stats-strip" aria-label="Tu progreso">
+      <div className="stats-strip-row">
+        <span>
+          <strong>
+            {studied} / {STATS.chapters}
+          </strong>{" "}
+          capítulos
+        </span>
+        <span>
+          <strong>{solved}</strong> ejercicios resueltos
+        </span>
+        <span>
+          <strong>{percent}%</strong> completado
+        </span>
+        {current && next && (
+          <a className="btn primary" href={`#/curso/${current.id}/${next.id}`}>
+            Continuar: {next.title}
+          </a>
+        )}
       </div>
-      
-      <div className="progress-track" style={{ height: "8px", background: "var(--background)", borderRadius: "4px", overflow: "hidden", marginBottom: "1.5rem" }}>
-        <div className="progress-fill" style={{ width: `${stats.pct}%`, height: "100%", background: "var(--gold)" }} />
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", textAlign: "center" }}>
-        <div style={{ background: "var(--background)", padding: "1rem", borderRadius: "8px" }}>
-          <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--foreground)" }}>{stats.chaptersStudied} / {stats.totalChapters}</div>
-          <div style={{ fontSize: "0.8rem", color: "var(--muted-foreground)" }}>Capítulos estudiados</div>
-        </div>
-        <div style={{ background: "var(--background)", padding: "1rem", borderRadius: "8px" }}>
-          <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--foreground)" }}>{stats.totalSolved}</div>
-          <div style={{ fontSize: "0.8rem", color: "var(--muted-foreground)" }}>Ejercicios resueltos</div>
-        </div>
-        <div style={{ background: "var(--background)", padding: "1rem", borderRadius: "8px" }}>
-          <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--foreground)" }}>{STATS.courses}</div>
-          <div style={{ fontSize: "0.8rem", color: "var(--muted-foreground)" }}>Cursos disponibles</div>
-        </div>
+      <div className="progress-track" aria-hidden="true">
+        <div className="progress-fill" style={{ width: `${percent}%` }} />
       </div>
     </section>
   );

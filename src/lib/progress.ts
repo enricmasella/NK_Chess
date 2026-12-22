@@ -5,12 +5,15 @@ const KEY = "nkchess.progress.v1";
 export interface ChapterProgress {
   studied: boolean;
   solved: string[];
+  /** Ejercicios fallados que aún no se han resuelto a la primera. */
+  failed: string[];
 }
 
 export interface ProgressState {
   chapters: Record<string, ChapterProgress>;
 }
 const EMPTY: ProgressState = { chapters: {} };
+const NEW_CHAPTER: ChapterProgress = { studied: false, solved: [], failed: [] };
 
 function read(): ProgressState {
   try {
@@ -24,6 +27,7 @@ function read(): ProgressState {
       chapters[id] = {
         studied: entry?.studied === true,
         solved: Array.isArray(entry?.solved) ? entry.solved : [],
+        failed: Array.isArray(entry?.failed) ? entry.failed : [],
       };
     }
     return { chapters };
@@ -63,27 +67,39 @@ export function useProgress() {
   const snapshot = useSyncExternalStore(subscribe, () => state, () => state);
 
   const markStudied = useCallback((chapterId: string) => {
-    const current = state.chapters[chapterId] ?? { studied: false, solved: [] };
+    const current = state.chapters[chapterId] ?? NEW_CHAPTER;
     if (current.studied) return;
     commit({
       chapters: { ...state.chapters, [chapterId]: { ...current, studied: true } },
     });
   }, []);
 
-  const markSolved = useCallback((chapterId: string, drillKey: string) => {
-    const current = state.chapters[chapterId] ?? { studied: false, solved: [] };
-    if (current.solved.includes(drillKey)) return;
+  /** `clean` indica que se resolvió sin fallos ni ayudas: deja de estar pendiente de repaso. */
+  const markSolved = useCallback((chapterId: string, drillKey: string, clean: boolean) => {
+    const current = state.chapters[chapterId] ?? NEW_CHAPTER;
+    const solved = current.solved.includes(drillKey) ? current.solved : [...current.solved, drillKey];
+    const failed =
+      clean && current.failed.includes(drillKey)
+        ? current.failed.filter((key) => key !== drillKey)
+        : current.failed;
+    if (solved === current.solved && failed === current.failed) return;
+    commit({ chapters: { ...state.chapters, [chapterId]: { ...current, solved, failed } } });
+  }, []);
+
+  const markFailed = useCallback((chapterId: string, drillKey: string) => {
+    const current = state.chapters[chapterId] ?? NEW_CHAPTER;
+    if (current.failed.includes(drillKey)) return;
     commit({
       chapters: {
         ...state.chapters,
-        [chapterId]: { ...current, solved: [...current.solved, drillKey] },
+        [chapterId]: { ...current, failed: [...current.failed, drillKey] },
       },
     });
   }, []);
 
   const reset = useCallback(() => commit(EMPTY), []);
 
-  return { progress: snapshot, markStudied, markSolved, reset };
+  return { progress: snapshot, markStudied, markSolved, markFailed, reset };
 }
 
 export function xpOf(progress: ProgressState): number {

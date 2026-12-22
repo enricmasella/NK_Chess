@@ -69,7 +69,7 @@ export function CoursesView() {
       {category === "all" && !query && (
         <section className="learning-paths" style={{ marginBottom: "3rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--foreground)" }}>
+            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--text)" }}>
               // RUTAS DE APRENDIZAJE RECOMENDADAS
             </h2>
             <span style={{ fontSize: "0.8rem", color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
@@ -81,7 +81,7 @@ export function CoursesView() {
               <div
                 key={path.id}
                 className="card card-aw"
-                style={{ borderLeft: `3px solid ${path.accent}`, background: "var(--card)" }}
+                style={{ borderLeft: `3px solid ${path.accent}`, background: "var(--bg-elev)" }}
               >
                 <div className="card-top">
                   <span>{LEVEL_TEXT[path.level]}</span>

@@ -93,7 +93,7 @@ export function CourseView({ course }: { course: Course }) {
                 <p>{chapter.idea}</p>
               </div>
               <span className={`chapter-state${state?.studied ? " done" : ""}`}>
-                {state?.studied ? "Estudiado" : `${chapter.alternatives?.length ?? 0} variantes`}
+                {state?.studied ? "Estudiado" : variantsLabel(chapter.alternatives?.length ?? 0)}
               </span>
             </a>
           );
@@ -101,4 +101,9 @@ export function CourseView({ course }: { course: Course }) {
       </div>
     </div>
   );
+}
+
+function variantsLabel(count: number): string {
+  if (count === 0) return "Una línea";
+  return count === 1 ? "1 variante" : `${count} variantes`;
 }

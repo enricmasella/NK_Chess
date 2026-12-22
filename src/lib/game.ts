@@ -7,6 +7,40 @@ export function gameFromHistory(history: string[]): Chess {
   return chess;
 }
 
+/** Posición tras `ply` jugadas y la última que se hizo, para repasar la partida. */
+export function positionAt(history: string[], ply: number) {
+  const chess = gameFromHistory(history.slice(0, ply));
+  const last = chess.history({ verbose: true }).at(-1);
+  return { chess, lastMove: last ? { from: last.from as string, to: last.to as string } : null };
+}
+
+/** Jugadas que quedan al deshacer la última de `side`, o `null` si aún no ha movido. */
+export function undoLength(history: string[], side: "w" | "b"): number | null {
+  const parity = side === "w" ? 0 : 1;
+  const last = history.length - 1;
+  const index = last % 2 === parity ? last : last - 1;
+  return index >= 0 ? index : null;
+}
+
+export function toPgn(
+  history: string[],
+  players: { white: string; black: string },
+  result: GameResult | null,
+  date: Date,
+): string {
+  const chess = gameFromHistory(history);
+  const day = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join(".");
+  const score = !result ? "*" : result.winner === "w" ? "1-0" : result.winner === "b" ? "0-1" : "1/2-1/2";
+  chess.setHeader("Event", "NK_Chess");
+  chess.setHeader("Date", day);
+  chess.setHeader("White", players.white);
+  chess.setHeader("Black", players.black);
+  chess.setHeader("Result", score);
+  return chess.pgn();
+}
+
 export interface GameResult {
   winner: "w" | "b" | null;
   reason: string;

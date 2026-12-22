@@ -321,7 +321,7 @@ export function Board({
             <button
               key={sn}
               type="button"
-              className={`sq ${isDark ? "dark" : "light"}${isLast ? " last" : ""}${isCheck ? " check" : ""}${isSelected ? " selected" : ""}${isHoveredTarget ? " drag-over" : ""}`}
+              className={`sq ${isDark ? "dark" : "light"}${isLast ? " last" : ""}${isCheck ? " check" : ""}${isSelected ? " selected" : ""}${isHoveredTarget ? " drag-over" : ""}${hintSquare === sn ? " hint" : ""}`}
               onPointerDown={(e) =>
                 handleSquarePointerDown(
                   e,
@@ -333,9 +333,6 @@ export function Board({
               tabIndex={interactive ? 0 : -1}
               aria-label={`${sn}${piece ? `, ${PIECE_NAME[piece.type]} ${piece.color === "w" ? "blanca" : "negra"}` : ", vacía"}`}
               aria-pressed={isSelected}
-              style={{
-                boxShadow: hintSquare === sn ? "inset 0 0 0 3px var(--gold)" : undefined,
-              }}
             >
               {isCapturingThis && <span className="capture-burst" />}
 
@@ -358,7 +355,7 @@ export function Board({
 
               {targets.has(sn) && (piece ? <span className="ring" /> : <span className="dot" />)}
               {showFile && <span className="coord">{file}</span>}
-              {showRank && <span className="coord">{realRank}</span>}
+              {showRank && <span className="coord rank">{realRank}</span>}
             </button>
           );
         })
@@ -401,7 +398,7 @@ export function Board({
               refY="3"
               orient="auto"
             >
-              <polygon points="0 0, 6 3, 0 6" fill="var(--gold, #f59e0b)" opacity="0.95" />
+              <polygon points="0 0, 6 3, 0 6" fill="var(--board-accent)" />
             </marker>
           </defs>
           {(() => {
@@ -413,10 +410,8 @@ export function Board({
                 y1={start.y}
                 x2={end.x}
                 y2={end.y}
-                stroke="var(--gold, #f59e0b)"
-                strokeWidth="1.6"
-                strokeDasharray="4 2"
-                opacity="0.9"
+                stroke="var(--board-accent)"
+                strokeWidth="1.8"
                 markerEnd="url(#arrowhead)"
               />
             );

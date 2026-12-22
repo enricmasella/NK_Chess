@@ -295,7 +295,7 @@ export function Home() {
               <div
                 key={path.id}
                 className="card card-aw"
-                style={{ borderLeft: `3px solid ${path.accent}`, background: "var(--card)" }}
+                style={{ borderLeft: `3px solid ${path.accent}`, background: "var(--bg-elev)" }}
               >
                 <div className="card-top">
                   <span>{LEVEL_TEXT[path.level]}</span>
@@ -384,7 +384,7 @@ export function Home() {
             <div className="corner-mark bottom-right">+</div>
 
             <pre className="banner-ascii">
-{`
+{String.raw`
  _   _ _  __     ____ _                     
 | \ | | |/ /    / ___| |__   ___  ___ ___   
 |  \| | ' /    | |   | '_ \ / _ \/ __/ __|  
