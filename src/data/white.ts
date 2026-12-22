@@ -64,13 +64,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "3...exf4 (aceptar el gambito)",
-              "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Be7",
-              "Si el blanco contesta 4.Nf3 y el negro juega ...d5, se llega a una posición del Gambito de Rey aceptado, con juego igualado. Es más fuerte 4.e5, la variante siguiente.",
-            ],
-            [
-              "3...exf4 4.e5 (la respuesta más fuerte)",
-              "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 Qe2",
-              "El caballo vuelve a g8 y el blanco sigue con Nf3 y d4: recupera f4 y conserva la ventaja de desarrollo.",
+              "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4 dxe5 Qe2 Be7 Qxe5",
+              "Si el negro toma en f4, hay que responder 4.e5: el caballo vuelve a g8. El blanco sigue con Nf3 y d4, recupera un peón en e5 y conserva la ventaja de desarrollo. Con 4.Nf3 la ventaja se pierde, porque el negro iguala con ...d5.",
             ],
           ],
           plans: [
@@ -1653,8 +1648,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "3...Qd6 en lugar de ...Qa5",
-              "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 Bc4",
-              "Es la variante con la dama en d6. El negro prepara ...b5 o ...Bg4; el blanco sigue con Bc4, enroque y g3 con Bf4 para atacar a la dama.",
+              "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 b5 Bg2 Bb7 O-O e6 Ne5",
+              "Es la variante con la dama en d6. El negro prepara ...b5 y ...Bb7; el blanco responde con g3 y Bg2, que se opone al alfil de b7, enroca y centraliza el caballo en e5. Después puede ganar un tiempo con Bf4 contra la dama.",
             ],
           ],
           keys: [5],
@@ -1902,8 +1897,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "4...exd4 en lugar de capturar en e4",
-              "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 cxd4 d5 e5 Ne4",
-              "El negro cambia en d4 y responde ...d5: el blanco gana espacio con e5 y el negro obtiene un caballo activo en e4. Igualdad.",
+              "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 d6 Bb5 dxe5 Nxe5",
+              "El negro cambia en d4 y el blanco avanza 5.e5 antes de recuperar el peón, para echar al caballo. El negro ataca el centro con ...d6 y la posición queda igualada. Si el blanco recupera enseguida con 5.cxd4, ...d5 da al negro un juego cómodo.",
             ],
             [
               "5...Bc5, el gambito Vukovic",

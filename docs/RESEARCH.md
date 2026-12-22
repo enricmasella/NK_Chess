@@ -15,6 +15,11 @@ Se releyeron todos los textos y se contrastaron con fuentes públicas. Lo más i
 - **Adams–Torre**: se indica que su autenticidad está discutida.
 - Atribuciones, números de jugada y transposiciones imposibles en otros cursos.
 
+Además se pasó por el motor la respuesta de cada ejercicio. Se cambiaron tres que enseñaban una jugada
+floja: 4.Nf3 en la Vienesa con el gambito aceptado (es 4.e5), 5.cxd4 en la Ponziani (es 5.e5) y 6.Bc4 en
+la Escandinava con ...Qd6 (es 6.g3). Las pérdidas que quedan por encima de 60 centipeones son de aperturas
+que las llevan de serie, como la Letona, el Englund, el Traxler o la Owen.
+
 Se añadieron 25 capítulos en ocho cursos, los nombres de los cursos pasaron a ser propios y las cifras
 del motor salieron de los textos, porque quedaban anticuadas al cambiar una línea. Lo que sigue es el
 historial de la revisión anterior y usa los nombres de entonces.

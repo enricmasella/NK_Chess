@@ -3,8 +3,8 @@
 Plataforma de ajedrez educativo de código abierto: catálogo de cursos con estudios jugables y
 ejercicios que se corrigen solos.
 
-- **73 cursos**, 224 capítulos y 388 líneas y variantes.
-- Tablero interactivo, estudios paso a paso y 1.909 ejercicios que se corrigen solos.
+- **73 cursos**, 224 capítulos y 387 líneas y variantes.
+- Tablero interactivo, estudios paso a paso y 1.913 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
 - Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN.
 - Entrenamiento con sesión diaria y repaso espaciado (1, 3, 7, 16, 35 y 90 días), práctica libre por

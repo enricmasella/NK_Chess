@@ -5,7 +5,7 @@ Los nombres son propios; el identificador es el que usan los enlaces.
 
 | Curso | Identificador | Categoría | Estado | Capítulos | Líneas | Elo |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vienesa: ataque desde la jugada dos | `vienna` | white | published | 4 | 10 | 600–2000 |
+| Vienesa: ataque desde la jugada dos | `vienna` | white | published | 4 | 9 | 600–2000 |
 | La trampa vienesa 4.Qh5 | `dark-vienna` | white | published | 2 | 5 | 1000–2000 |
 | Sistema Londres a fondo | `london` | white | published | 7 | 20 | 400–2000 |
 | 2.Nf3 contra Petrov y Philidor | `kings-knight` | white | published | 3 | 6 | 800–2000 |
@@ -79,4 +79,4 @@ Los nombres son propios; el identificador es el que usan los enlaces.
 | Siciliana Kalashnikov: ...e5 | `kalashnikov` | black | published | 3 | 3 | 1000–2100 |
 | Francesa: golpear con ...c5 | `french` | black | published | 7 | 15 | 500–1900 |
 
-**Totales:** 73 cursos publicados, 0 en preparación, 224 capítulos, 388 líneas.
+**Totales:** 73 cursos publicados, 0 en preparación, 224 capítulos, 387 líneas.
