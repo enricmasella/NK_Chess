@@ -127,7 +127,18 @@ export function App() {
 
       <footer className="wrap footer" style={{ marginBottom: "60px" }}>
         <span>NK_CHESS // APRENDE AJEDREZ JUGANDO</span>
-        <span>MOTOR: <a href={`${import.meta.env.BASE_URL}engine/README.md`}>STOCKFISH 19 (GPL-3.0)</a></span>
+        <span>
+          MOTOR: <a href="https://github.com/nmrugg/stockfish.js">STOCKFISH 19</a> (
+          <a href={`${import.meta.env.BASE_URL}engine/Copying.txt`}>GPL-3.0</a>)
+        </span>
+        <span>
+          PIEZAS: <a href="https://github.com/caderek">ANARCANDY, DE CADEREK</a> (
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>)
+        </span>
+        <span>
+          <a href="https://github.com/enricmasella/NK_Chess">CÓDIGO</a> · PROYECTO INDEPENDIENTE, SIN
+          RELACIÓN CON CHESSLY NI GOTHAMCHESS
+        </span>
       </footer>
 
       {/* Barra de navegación inferior estilo UnbelievablyCrap */}

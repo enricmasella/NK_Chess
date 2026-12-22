@@ -3,6 +3,8 @@
 Plataforma de ajedrez educativo de código abierto: catálogo de cursos con estudios jugables y
 ejercicios que se corrigen solos.
 
+**Pruébalo en [nkchess-tool.vercel.app](https://nkchess-tool.vercel.app/)**, sin instalar nada.
+
 - **73 cursos**, 197 capítulos y 302 líneas y variantes.
 - Tablero interactivo, estudios paso a paso y 1.262 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
@@ -62,3 +64,7 @@ propietario.
 
 `public/engine/` contiene [Stockfish.js](https://github.com/nmrugg/stockfish.js), con licencia
 GPL-3.0 (ver `public/engine/Copying.txt`).
+
+`public/pieces/` contiene las piezas Anarcandy, de [caderek](https://github.com/caderek), con licencia
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no se pueden usar con fines
+comerciales.
