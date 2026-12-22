@@ -4,7 +4,7 @@
  * 1. Compila el catálogo de datos y lo importa (esbuild) para leer datos reales, no regex.
  * 2. Valida la legalidad de cada línea y de cada variante con chess.js.
  * 3. Comprueba que los cursos tienen nombre propio: ninguno coincide con la lista de
- *    chessly.com/public/courses (docs/source-catalogue.txt) ni se repite.
+ *    referencia (docs/source-catalogue.txt) ni se repite.
  * 4. Genera docs/course-inventory.md con el inventario real.
  *
  * Sale con código 1 si alguna comprobación falla.

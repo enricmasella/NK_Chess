@@ -3,6 +3,8 @@
 Plataforma de ajedrez educativo de código abierto: catálogo de cursos con estudios jugables y
 ejercicios que se corrigen solos.
 
+**Pruébalo en [nkchess-tool.vercel.app](https://nkchess-tool.vercel.app/)**, sin instalar nada.
+
 - **73 cursos**, 224 capítulos y 387 líneas y variantes.
 - Tablero interactivo, estudios paso a paso y 1.913 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
@@ -51,7 +53,8 @@ estudian, pero no se entrenan.
 
 ## Estado del contenido
 
-Los nombres, títulos, explicaciones y líneas son contenido propio. El 22 de diciembre de 2026 se
+Los nombres, las explicaciones, los capítulos, las líneas y los ejercicios están hechos para este
+proyecto. La lista de temas y sus niveles toman como referencia el catálogo público de Chessly. El 22 de diciembre de 2026 se
 revisaron todos los cursos: las afirmaciones históricas y los nombres de variantes se contrastaron con
 fuentes públicas, que cada capítulo cita con su fecha, y las líneas con Stockfish 19 de red completa.
 No están contrastados con estadísticas de partidas: el Lichess Opening Explorer pide una clave (ver
@@ -65,3 +68,7 @@ propietario.
 
 `public/engine/` contiene [Stockfish.js](https://github.com/nmrugg/stockfish.js), con licencia
 GPL-3.0 (ver `public/engine/Copying.txt`).
+
+`public/pieces/` contiene las piezas Anarcandy, de [caderek](https://github.com/caderek), con licencia
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no se pueden usar con fines
+comerciales.

@@ -1,7 +1,7 @@
 1.e4 Part 1: The Vienna
 Caro-Kann Defense
 Tactics Masterclass
-The Gotham Dutch
+The Ilyin-Zhenevsky Dutch
 The London System
 Beginner Tactics
 Scandinavian Defense
@@ -35,7 +35,7 @@ The Leningrad Dutch
 Dutch Defense Sidelines
 Caro-Kann Bonus Lines
 The Grunfeld Defense
-The Gotham Gambit
+The Petroff Defense
 The Jaenisch Gambit
 The Budapest Gambit
 The Englund Gambit

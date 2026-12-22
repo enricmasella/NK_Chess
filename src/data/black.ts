@@ -2,7 +2,7 @@ import { course, RECHECKED } from "./course";
 
 export const BLACK_COURSES = [
   course({
-    id: "dutch-classical",
+    id: "dutch-ilyin-zhenevsky",
     name: "Holandesa clásica",
     category: "black",
     side: "black",
@@ -791,7 +791,7 @@ export const BLACK_COURSES = [
     ],
   }),
   course({
-    id: "petrov-stafford",
+    id: "petroff",
     name: "Petrov y Stafford con negras",
     category: "black",
     side: "black",

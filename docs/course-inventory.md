@@ -28,7 +28,7 @@ Los nombres son propios; el identificador es el que usan los enlaces.
 | Francesa con b3 | `b3-french` | white | published | 3 | 4 | 900–2000 |
 | Siciliana con b3 | `b3-sicilian` | white | published | 3 | 7 | 900–2000 |
 | Siciliana abierta con blancas | `anti-sicilian-white` | white | published | 6 | 15 | 1000–2100 |
-| Holandesa clásica | `dutch-classical` | black | published | 3 | 6 | 600–1900 |
+| Holandesa clásica | `dutch-ilyin-zhenevsky` | black | published | 3 | 6 | 600–1900 |
 | India de Rey: ataque con ...f5 | `kid` | black | published | 3 | 3 | 1000–2200 |
 | Defensa Owen: ...b6 contra todo | `owen` | black | published | 2 | 2 | 800–1900 |
 | Holandesa Stonewall: el muro | `stonewall` | black | published | 2 | 2 | 900–2000 |
@@ -38,7 +38,7 @@ Los nombres son propios; el identificador es el que usan los enlaces.
 | Caro-Kann contra 2.Nf3 y 2.c4 | `caro-bonus` | black | published | 2 | 2 | 800–2000 |
 | Grünfeld: atacar el centro | `grunfeld` | black | published | 2 | 2 | 1200–2200 |
 | Escandinava: ...d5 desde el principio | `scandi` | black | published | 6 | 14 | 500–2000 |
-| Petrov y Stafford con negras | `petrov-stafford` | black | published | 3 | 3 | 900–2000 |
+| Petrov y Stafford con negras | `petroff` | black | published | 3 | 3 | 900–2000 |
 | Española Jaenisch: 3...f5 | `jaenisch` | black | published | 3 | 8 | 1000–2100 |
 | Budapest: ...e5 contra 1.d4 | `budapest` | black | published | 2 | 2 | 700–1900 |
 | Englund: trampas y refutación | `englund` | black | published | 3 | 5 | 400–1500 |

@@ -27,8 +27,8 @@ const NEW_CHAPTER: ChapterProgress = { studied: false, solved: [], failed: [] };
 
 /** Cursos que cambiaron de identificador: su progreso guardado se conserva. */
 export const RENAMED_COURSES: Record<string, string> = {
-  "dutch-gotham": "dutch-classical",
-  "gotham-gambit": "petrov-stafford",
+  "dutch-gotham": "dutch-ilyin-zhenevsky",
+  "gotham-gambit": "petroff",
 };
 
 function currentId(id: string): string {

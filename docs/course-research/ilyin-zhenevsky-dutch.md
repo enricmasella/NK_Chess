@@ -1,4 +1,4 @@
-# Investigación · The Gotham Dutch
+# Investigación · The Ilyin-Zhenevsky Dutch
 
 Bloque 4 · comprobado el 2026-11-06. Fuentes: Wikipedia, *Dutch Defence*; Chess Cloud Database;
 Stockfish 19 (profundidad 18).

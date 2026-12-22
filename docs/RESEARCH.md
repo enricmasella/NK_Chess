@@ -50,7 +50,7 @@ historial de la revisión anterior y usa los nombres de entonces.
 | Omitidas | 0 · reinicios del motor: 0 |
 
 Las 9 «graves» que quedan son: `Beginner Openings` (`...Nf6`, capítulo `demo` de errores típicos), Albin
-`Bxb4`, `e3` y `Rxg1` (jugadas del blanco dentro del gambito de Lasker y del capítulo `5.a3`), Gotham
+`Bxb4`, `e3` y `Rxg1` (jugadas del blanco dentro del gambito de Lasker y del capítulo `5.a3`), Ilyin-Zhenevsky
 Dutch `g4` (el empuje que el capítulo 2 castiga), `Tactics Level One` `Nxe5` (ejercicio de piezas
 colgadas), Latvian `f5` (la jugada que define el gambito, refutada), Beefeater `Nf3` (el motor prefiere
 `dxe5`; el capítulo lo explica) y Fried Liver `Nxd5` (dentro de la línea del sacrificio). Todas están
@@ -88,7 +88,7 @@ Database (marcas `!`, `*`, `?` de la propia base) además del motor:
 
 Las 100 candidatas están ordenadas por pérdida. Las más caras ya están explicadas en los informes:
 Albin `Bxb4` (607 cp) y `Rxg1` (225) son jugadas **del blanco** dentro del gambito de Lasker (la línea de
-castigo del capítulo 3); Gotham Dutch `g4` (269) es el empuje que el capítulo 2 castiga; Albin `e3` (252)
+castigo del capítulo 3); Ilyin-Zhenevsky Dutch `g4` (269) es el empuje que el capítulo 2 castiga; Albin `e3` (252)
 es la jugada que abre la trampa; Beefeater `Nf3`, Latvian `f5` y Fried Liver `Nxd5` son jugadas del bando
 fuerte que el motor mejora y que los capítulos explican. El resto es trabajo de los bloques 7–14, no un
 fallo pendiente de la app.
@@ -228,7 +228,7 @@ informe propio en [`course-research/`](./course-research/). Hallazgos principale
 
 ### Bloque 4 (2026-11-06)
 
-Cinco gambitos con negras: `dutch-gotham`, `jaenisch`, `englund`, `traxler` y `albin`, cada uno con
+Cinco gambitos con negras: `dutch-ilyin-zhenevsky`, `jaenisch`, `englund`, `traxler` y `albin`, cada uno con
 informe en [`course-research/`](./course-research/). Hallazgos principales:
 
 1. **El "mate en ocho" del Englund no existía.** La línea `4.Bf4 Qb4+ 5.Nc3 Qxf4` da +0,10 al blanco, no
@@ -241,7 +241,7 @@ informe en [`course-research/`](./course-research/). Hallazgos principales:
 3. **El Albin no tenía la línea principal**: es `5.g3 Be6 6.Nbd2 Qd7 7.Bg2 O-O-O 8.O-O Bh3` (+1,58
    blanco), mientras que la `5.a3` del curso es la que iguala (0,00) y `4.e4` (Spassky) favorece al negro.
    El gambito de Lasker pasa a ser capítulo propio con la subpromoción obligatoria.
-4. **El Gotham Dutch es la variante Ilyin–Zhenevsky** (`...d6` y `...Qe8`), y su capítulo contra `g4`
+4. **El curso del Holandés es la variante Ilyin–Zhenevsky** (`...d6` y `...Qe8`), y su capítulo contra `g4`
    estaba invertido: el motor pide `...fxg4` (+1,93 negro), no `...d5`. `...e5` sin caballo detrás
    pierde un peón y queda como trampa del propio repertorio.
 5. **El Jaenisch tenía el peor error del bloque**: `4.exf5 e4 5.d3??` (317 cp). Ahora es la trampa del

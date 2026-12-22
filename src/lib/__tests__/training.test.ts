@@ -83,7 +83,7 @@ it("conserva el progreso anterior y lo pone a repasar", () => {
     chapters: { [drill.chapterId]: { studied: true, solved: [drillKey(drill)] }, "gotham-gambit-1": { studied: true } },
   };
   const state = parseProgress(JSON.stringify(old), TODAY)!;
-  expect(state.chapters["petrov-stafford-1"]?.studied).toBe(true);
+  expect(state.chapters["petroff-1"]?.studied).toBe(true);
   expect(state.chapters["gotham-gambit-1"]).toBeUndefined();
   expect(dueDrills(state, TODAY)).toEqual([drill]);
   expect(parseProgress(JSON.stringify(state), TODAY)).toEqual(state);
