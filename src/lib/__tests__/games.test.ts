@@ -119,7 +119,7 @@ it("de Chess.com toma los meses recientes y descarta otras modalidades", async (
 
 it("explica los fallos de la descarga", async () => {
   vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));
-  await expect(fetchGames("lichess", "nadie")).rejects.toThrow("no existe");
+  await expect(fetchGames("lichess", "nadie")).rejects.toThrow("Comprueba el nombre");
   vi.stubGlobal("fetch", async () => {
     throw new TypeError("Failed to fetch");
   });

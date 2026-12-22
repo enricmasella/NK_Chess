@@ -96,7 +96,12 @@ async function request(url: string, accept: string): Promise<Response> {
       "No se ha podido conectar. Prueba más tarde o descarga tus partidas en PGN y sube el archivo.",
     );
   }
-  if (response.status === 404) throw new GameFetchError("Ese usuario no existe en esa web.");
+  // Lichess contesta también 404 cuando toma al cliente por un rastreador.
+  if (response.status === 404) {
+    throw new GameFetchError(
+      "Esa web no devuelve partidas de ese usuario. Comprueba el nombre; si está bien, descarga tu PGN y súbelo aquí.",
+    );
+  }
   if (response.status === 429) {
     throw new GameFetchError("La web pide esperar un minuto antes de volver a cargar partidas.");
   }
