@@ -2,6 +2,23 @@
 
 Última actualización: 2026-11-06. Registra qué está comprobado, con qué, y qué falta.
 
+## Revisión del 22 de diciembre de 2026
+
+Se releyeron todos los textos y se contrastaron con fuentes públicas. Lo más importante que se corrigió:
+
+- **Beefeater**: el curso enseñaba un esquema inventado con ...c6. Ahora enseña el real
+  (1.d4 g6 2.c4 Bg7 3.Nc3 c5 4.d5 Bxc3+ 5.bxc3 f5).
+- **Siciliana de los Cuatro Caballos**: enseñaba líneas de la Sveshnikov; ahora, B45.
+- **Papa-Ticulat**: es 2.b3 d5 3.Bb2.
+- **Albin**: Lasker llevaba blancas en Nueva York 1893; el curso decía que ganaron las negras.
+- **Candidatos 2026**: usa dos partidas reales de la ronda 4 en lugar de líneas genéricas.
+- **Adams–Torre**: se indica que su autenticidad está discutida.
+- Atribuciones, números de jugada y transposiciones imposibles en otros cursos.
+
+Se añadieron 25 capítulos en ocho cursos, los nombres de los cursos pasaron a ser propios y las cifras
+del motor salieron de los textos, porque quedaban anticuadas al cambiar una línea. Lo que sigue es el
+historial de la revisión anterior y usa los nombres de entonces.
+
 ## Escala de confianza
 
 | Nivel | Significado | Cobertura actual |

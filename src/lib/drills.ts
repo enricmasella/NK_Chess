@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import { COURSES, getCourse, LEARNING_PATHS } from "../data";
 import type { Category, Chapter, Course, Drill, Level } from "../data/types";
-import { chapterDrills } from "./chess";
+import { chapterDrills, positionKey } from "./chess";
 import type { ProgressState } from "./progress";
 import { isDue } from "./schedule";
 
@@ -35,12 +35,19 @@ export function filterDrills({ category, level, courseId }: DrillFilter): Drill[
   ).flatMap(uniqueDrills);
 }
 
+const START = positionKey(new Chess().fen());
+
+/**
+ * Ejercicios de un curso sin posiciones repetidas. La primera jugada de la partida no entra: sin saber
+ * la apertura no hay una respuesta correcta.
+ */
 function uniqueDrills(course: Course): Drill[] {
   const seen = new Set<string>();
   return course.chapters
     .flatMap((chapter) => drillsOf(course, chapter))
     .filter((drill) => {
-      const id = `${drill.fen}|${drill.answer}`;
+      const id = positionKey(drill.fen);
+      if (id === START) return false;
       if (seen.has(id)) return false;
       seen.add(id);
       return true;

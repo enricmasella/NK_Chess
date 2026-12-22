@@ -3,11 +3,19 @@ import { useEffect, useMemo, useState } from "react";
 import { Board } from "../components/Board";
 import { DrillRunner } from "../components/DrillRunner";
 import { StepByStep } from "../components/StepByStep";
-import type { Chapter, Course, StudyStep } from "../data/types";
+import type { Chapter, Course, SourceKind, StudyStep } from "../data/types";
 import { parseLine } from "../lib/chess";
 import { drillKey, drillsOf } from "../lib/drills";
 import { explainMove } from "../lib/explain";
 import { useProgress } from "../lib/progress";
+
+const SOURCE_LABEL: Record<SourceKind, string> = {
+  engine: "motor",
+  database: "base de datos",
+  book: "texto",
+  game: "partida",
+  original: "propio",
+};
 
 interface ChapterViewProps {
   course: Course;
@@ -392,7 +400,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
                             source.label
                           )}{" "}
                           <span className="research-src">
-                            {source.kind} · {source.checked}
+                            {SOURCE_LABEL[source.kind]} · {source.checked}
                           </span>
                         </li>
                       ))}

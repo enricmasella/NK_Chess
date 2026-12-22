@@ -13,17 +13,17 @@ const MODES: Array<{ id: TrainMode; label: string; help: string }> = [
   {
     id: "hoy",
     label: "Sesión de hoy",
-    help: "Hasta 20 ejercicios: primero lo que toca repasar y después jugadas nuevas de tus cursos. Lo que fallas vuelve a salir.",
+    help: "Hasta 20 ejercicios: lo que toca repasar y jugadas nuevas de tus cursos.",
   },
   {
     id: "libre",
     label: "Práctica libre",
-    help: "Posiciones sueltas de los cursos que elijas, primero las que aún no has resuelto.",
+    help: "Posiciones sueltas, primero las que aún no has resuelto.",
   },
   {
     id: "linea",
     label: "Línea completa",
-    help: "Juega una línea de principio a fin. El rival contesta solo, como en una partida.",
+    help: "Juega una línea de principio a fin; el rival contesta solo.",
   },
 ];
 
@@ -55,20 +55,22 @@ export function TrainView({ mode, courseId }: { mode: TrainMode; courseId: strin
 
   return (
     <div className="wrap page train-page">
-      <p className="eyebrow">Entrenamiento</p>
-      <h1 className="page-title">Practica hasta que salga solo</h1>
-      <p className="train-today">
-        <span>
-          Hoy <strong>{log?.done ?? 0}</strong> de {progress.goal}
-        </span>
-        <span>
-          Racha <strong>{days}</strong> {days === 1 ? "día" : "días"}
-        </span>
-        <span>
-          Por repasar <strong>{due}</strong>
-        </span>
-      </p>
+      <header className="train-head">
+        <h1>Entrenamiento</h1>
+        <p className="train-today">
+          <span>
+            Hoy <strong>{log?.done ?? 0}</strong> de {progress.goal}
+          </span>
+          <span>
+            Racha <strong>{days}</strong> {days === 1 ? "día" : "días"}
+          </span>
+          <span>
+            Por repasar <strong>{due}</strong>
+          </span>
+        </p>
+      </header>
 
+      <div className="train-bar">
       <nav className="tabs train-modes" aria-label="Modo de entrenamiento">
         {MODES.map((item) => (
           <a
@@ -80,7 +82,8 @@ export function TrainView({ mode, courseId }: { mode: TrainMode; courseId: strin
           </a>
         ))}
       </nav>
-      <p className="train-help">{help}</p>
+      <p>{help}</p>
+      </div>
 
       {mode === "hoy" && <TodaySession {...record} />}
       {mode === "libre" && <FreePractice key={courseId} courseId={course?.id ?? null} {...record} />}

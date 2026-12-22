@@ -1,5 +1,8 @@
 # NK_Chess · auditoría de contenido
 
+> Documento histórico (noviembre de 2026). Desde el 22 de diciembre de 2026 los cursos tienen nombre
+> propio y el inventario actual está en [`course-inventory.md`](./course-inventory.md).
+
 > Las cifras de este documento son las del 2026-11-06. Las actuales están en
 > [`course-inventory.md`](./course-inventory.md) y [`ENGINE-AUDIT.md`](./ENGINE-AUDIT.md).
 

@@ -3,11 +3,14 @@
 Plataforma de ajedrez educativo de código abierto: catálogo de cursos con estudios jugables y
 ejercicios que se corrigen solos.
 
-- **73 cursos**, 197 capítulos y 302 líneas y variantes.
-- Tablero interactivo, estudios paso a paso y 1.262 ejercicios que se corrigen solos.
+- **73 cursos**, 224 capítulos y 388 líneas y variantes.
+- Tablero interactivo, estudios paso a paso y 1.909 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
 - Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN.
-- Repaso de los ejercicios fallados hasta resolverlos a la primera.
+- Entrenamiento con sesión diaria y repaso espaciado (1, 3, 7, 16, 35 y 90 días), práctica libre por
+  curso y nivel, y líneas completas contra un rival que contesta solo. Racha, meta diaria y acierto.
+- Tus partidas: se traen de Lichess o Chess.com, o en PGN, y se ve en qué jugada te sales del curso.
+- Copia del progreso en un archivo, para llevarla a otro dispositivo.
 - Partidas entre dos pestañas del mismo navegador. No hay juego a distancia: no hay servidor.
 - Progreso y XP guardados en `localStorage`. Sin cuentas, sin backend, sin vídeos.
 
@@ -33,9 +36,9 @@ subcarpeta (Vercel, Netlify, GitHub Pages…), sin configuración adicional.
 ```
 src/
   data/         catálogo (white / black / skills), tipos y agregados
-  lib/          ajedrez, motor, análisis, salas entre pestañas y progreso
+  lib/          ajedrez, motor, repaso espaciado, repertorio, partidas importadas y progreso
   components/   tablero y resolvedor de ejercicios
-  views/        catálogo, curso, capítulo, entrenamiento, progreso
+  views/        catálogo, curso, capítulo, entrenamiento, partidas, progreso
 public/engine/  Stockfish 19 en WebAssembly
 scripts/        verificación automatizada
 docs/           auditoría, fuentes e inventario generado
@@ -43,16 +46,16 @@ docs/           auditoría, fuentes e inventario generado
 
 Cada capítulo declara una línea principal en SAN (con FEN opcional) y variantes alternativas. De ahí
 se derivan automáticamente los ejercicios: todas las posiciones en las que le toca mover al bando
-que se entrena.
+que se entrena, también en las variantes que elige el rival. Las que elige el propio alumno se
+estudian, pero no se entrenan.
 
 ## Estado del contenido
 
-El catálogo replica la cobertura pública identificable de Chessly (nombres, categorías, niveles y
-estado), verificada contra la web pública. Las explicaciones, títulos de capítulo y líneas son
-contenido original de este proyecto, validado en legalidad pero **no** contrastado todavía con una
-base de datos de partidas. La auditoría con Stockfish 19 cubre las líneas principales y las variantes,
-y clasifica las jugadas por pérdida de centipeones; el Lichess Opening Explorer no es accesible desde
-este entorno (HTTP 401).
+Los nombres, títulos, explicaciones y líneas son contenido propio. El 22 de diciembre de 2026 se
+revisaron todos los cursos: las afirmaciones históricas y los nombres de variantes se contrastaron con
+fuentes públicas, que cada capítulo cita con su fecha, y las líneas con Stockfish 19 de red completa.
+No están contrastados con estadísticas de partidas: el Lichess Opening Explorer pide una clave (ver
+[`docs/LICHESS-TOKEN.md`](docs/LICHESS-TOKEN.md)).
 
 Detalles, fuentes y límites: [`docs/AUDIT.md`](docs/AUDIT.md),
 [`docs/RESEARCH.md`](docs/RESEARCH.md) y [`docs/ENGINE-AUDIT.md`](docs/ENGINE-AUDIT.md).

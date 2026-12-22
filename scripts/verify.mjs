@@ -3,8 +3,8 @@
  *
  * 1. Compila el catálogo de datos y lo importa (esbuild) para leer datos reales, no regex.
  * 2. Valida la legalidad de cada línea y de cada variante con chess.js.
- * 3. Compara el catálogo implementado con la lista pública verificada de
- *    chessly.com/public/courses (docs/source-catalogue.txt).
+ * 3. Comprueba que los cursos tienen nombre propio: ninguno coincide con la lista de
+ *    chessly.com/public/courses (docs/source-catalogue.txt) ni se repite.
  * 4. Genera docs/course-inventory.md con el inventario real.
  *
  * Sale con código 1 si alguna comprobación falla.
@@ -105,14 +105,15 @@ const source = readFileSync("docs/source-catalogue.txt", "utf8")
   .map((name) => name.trim())
   .filter(Boolean);
 const normalize = (value) => value.trim().replace(/\s+/g, " ").toLowerCase();
-const implemented = new Set(COURSES.map((course) => normalize(course.name)));
-const expected = new Set(source.map(normalize));
+const reserved = new Set(source.map(normalize));
+const names = new Set();
 
-for (const name of source) {
-  if (!implemented.has(normalize(name))) errors.push(`Falta en el catálogo: ${name}`);
-}
+// Los nombres de los cursos son propios: ni repetidos ni iguales a los del catálogo de referencia.
 for (const course of COURSES) {
-  if (!expected.has(normalize(course.name))) errors.push(`No está en la fuente: ${course.name}`);
+  const name = normalize(course.name);
+  if (reserved.has(name)) errors.push(`Nombre copiado del catálogo de referencia: ${course.name}`);
+  if (names.has(name)) errors.push(`Nombre repetido: ${course.name}`);
+  names.add(name);
 }
 
 // Las rutas de aprendizaje solo pueden enlazar cursos que existen.
@@ -129,17 +130,16 @@ const rows = COURSES.map((course) => {
     (total, chapter) => total + 1 + (chapter.alternatives?.length ?? 0),
     0,
   );
-  return `| ${course.name} | ${course.category} | ${course.status} | ${course.chapters.length} | ${chapterLines} | ${course.elo} |`;
+  return `| ${course.name} | \`${course.id}\` | ${course.category} | ${course.status} | ${course.chapters.length} | ${chapterLines} | ${course.elo} |`;
 });
 
 const inventory = `# Inventario de cursos NK_Chess
 
 Generado por \`npm run verify\` a partir de \`src/data/*.ts\`.
-La lista de referencia está en \`docs/source-catalogue.txt\` (73 nombres extraídos de
-chessly.com/public/courses el 2026-11-06).
+Los nombres son propios; el identificador es el que usan los enlaces.
 
-| Curso | Categoría | Estado | Capítulos | Líneas | Elo |
-| --- | --- | --- | --- | --- | --- |
+| Curso | Identificador | Categoría | Estado | Capítulos | Líneas | Elo |
+| --- | --- | --- | --- | --- | --- | --- |
 ${rows.join("\n")}
 
 **Totales:** ${STATS.courses} cursos publicados, ${STATS.soon} en preparación, ${chapters} capítulos, ${lines} líneas.
@@ -149,7 +149,7 @@ writeFileSync("docs/course-inventory.md", inventory);
 console.log(`Cursos: ${COURSES.length} (publicados ${STATS.courses}, en preparación ${STATS.soon})`);
 console.log(`Capítulos: ${chapters} · líneas y variantes: ${lines} · jugadas verificadas: ${plies}`);
 console.log(`Líneas de trampa verificadas: ${traps}`);
-console.log(`Nombres de la fuente: ${source.length} · ejercicios generados: ${drills}`);
+console.log(`Nombres propios: ${names.size} · ejercicios generados: ${drills}`);
 
 if (errors.length) {
   console.error(`\n${errors.length} problemas:`);

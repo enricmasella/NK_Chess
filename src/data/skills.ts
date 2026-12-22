@@ -1,4 +1,4 @@
-import { course } from "./course";
+import { course, RECHECKED } from "./course";
 
 export const SKILL_COURSES = [
   course({
@@ -33,12 +33,12 @@ export const SKILL_COURSES = [
             [
               "game",
               "Lichess: Sindarov–Caruana, Candidatos 2026, ronda 4",
-              "https://lichess.org/study/embed/L5mZq8u7/SvencduR",
+              "https://lichess.org/study/embed/L5mZq8u7/SvencduR", RECHECKED,
             ],
             [
               "database",
               "The Week in Chess: Candidatos 2026, resultados",
-              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026",
+              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026", RECHECKED,
             ],
           ],
           conf: "A",
@@ -64,12 +64,12 @@ export const SKILL_COURSES = [
             [
               "game",
               "Lichess: Esipenko–Giri, Candidatos 2026, ronda 4",
-              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb",
+              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb", RECHECKED,
             ],
             [
               "database",
               "The Week in Chess: Candidatos 2026, resultados",
-              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026",
+              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026", RECHECKED,
             ],
           ],
           conf: "A",
@@ -86,11 +86,11 @@ export const SKILL_COURSES = [
             "...Bc6 para apartar el alfil con tiempo y ...Kb8 para esconder el rey.",
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "game",
               "Lichess: Esipenko–Giri, Candidatos 2026, ronda 4",
-              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb",
+              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb", RECHECKED,
             ],
           ],
           conf: "A",
@@ -180,11 +180,11 @@ export const SKILL_COURSES = [
         {
           fen: "2r1r1k1/1p1q1ppp/3p1b2/p2P4/3Q4/5N2/PP2RPPP/4R1K1 w - - 0 18",
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "book",
               "Edward Winter: Adams v Torre – A Sham?",
-              "https://www.chesshistory.com/winter/extra/adamstorre.html",
+              "https://www.chesshistory.com/winter/extra/adamstorre.html", RECHECKED,
             ],
           ],
           conf: "B",
@@ -825,7 +825,7 @@ export const SKILL_COURSES = [
     elo: "500–1900",
     status: "published",
     summary:
-      "Defensa sólida contra 1.e4: menos espacio a cambio de una estructura resistente y ataques claros contra la base de los peones blancos.",
+      "Defensa sólida contra 1.e4: menos espacio a cambio de una estructura resistente y ataques claros contra la base de los peones blancos. Cubre las líneas con 3.Nc3, incluida la Winawer, el Avance, la Tarrasch, el Cambio y las jugadas sin 2.d4.",
     chapters: [
       [
         "La variante Steinitz: 3.Nc3 Nf6 4.e5",
@@ -869,6 +869,115 @@ export const SKILL_COURSES = [
             "Re1, Bg5 y c3; ocupar la columna e.",
             "...Bg4, ...c6 y ...Re8: simetría y cambio de torres.",
           ],
+        },
+      ],
+      [
+        "La Winawer: 3.Nc3 Bb4",
+        "El negro clava el caballo y cambia el alfil para romper los peones blancos. En la línea principal entrega los peones de g7 y h7 y ataca en el centro con ...cxd4 y ...dxc3 mientras el rey blanco sigue sin enrocar. Es aguda: el motor prefiere algo al blanco, pero el juego negro es real.",
+        "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 Bd7",
+        {
+          alts: [
+            [
+              "7.Nf3: la línea posicional",
+              "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Bd7 Bd3 c4 Be2 Ba4",
+              "El blanco desarrolla y guarda la pareja de alfiles. El negro cierra con ...c4 y lleva el alfil a a4, donde ata al blanco a la defensa de c2.",
+            ],
+            [
+              "4.exd5: el cambio",
+              "e4 e6 d4 d5 Nc3 Bb4 exd5 exd5 Bd3 Nc6 a3 Bxc3+ bxc3 Nge7 Qf3 Be6",
+              "La estructura es simétrica y el negro desarrolla sin problemas con ...Nc6 y ...Nge7.",
+            ],
+            [
+              "4.a3: el cambio inmediato",
+              "e4 e6 d4 d5 Nc3 Bb4 a3 Bxc3+ bxc3 dxe4 Qg4 Nf6 Qxg7 Rg8 Qh6 c5 Ne2 Rg6 Qe3 Nc6",
+              "El blanco obliga al cambio y recupera con Qg4. El negro entrega g7, juega ...c5 y tiene contrajuego suficiente.",
+            ],
+          ],
+          plans: [
+            "Avanzar el peón h, usar los dos alfiles y Nxc3; el rey puede quedarse en el centro.",
+            "...O-O-O, ...Nf5 y ...d4: abrir líneas contra el rey blanco.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            ["book", "Wikipedia: French Defence", "https://en.wikipedia.org/wiki/French_Defence", RECHECKED],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "La Clásica: 4.Bg5 Be7",
+        "En lugar de avanzar enseguida, el blanco clava el caballo. ...Be7 deshace la clavada y, tras e5 y el cambio de alfiles, el negro enroca y rompe con ...c5. Pierde el alfil bueno, pero también el blanco se queda sin el suyo de casillas negras.",
+        "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5 Qd2 Nc6 O-O-O a6",
+        {
+          alts: [
+            [
+              "6.h4: el ataque Alekhine–Chatard",
+              "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 Bxg5 hxg5 Qxg5 Nh3 Qe7 Nf4 Nc6",
+              "El blanco entrega un peón para abrir la columna h. Se puede aceptar: la dama vuelve a e7 y ...Nc6 desarrolla. Hay que jugar con cuidado y no enrocar corto.",
+            ],
+            [
+              "5.Bxf6: ceder el alfil",
+              "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 Nf3 O-O Bd3 c5",
+              "El negro queda con la pareja de alfiles y rompe con ...c5. Su posición es cómoda.",
+            ],
+          ],
+          plans: [
+            "Bd3 y h4 contra el enroque corto, o dxc5 y ocupar d4 con un caballo.",
+            "...b5-b4, ...Nb6-c4 y ...f6 para abrir la columna f.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            ["book", "Wikipedia: French Defence", "https://en.wikipedia.org/wiki/French_Defence", RECHECKED],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco evita 2.d4: 2.d3, 2.f4 y 2.Qe2",
+        "Con 2.d3 el blanco monta el ataque Indio de Rey: Nd2, g3, Bg2 y e5 para atacar al rey. El negro no debe esperar: ocupa el ala de dama con ...c5, ...b5 y ...a5 y llega antes. La posición está igualada.",
+        "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7 Nf1 a5",
+        {
+          alts: [
+            [
+              "2.f4: la variante La Bourdonnais",
+              "e4 e6 f4 d5 e5 c5 Nf3 Nc6 c3 Nge7 Na3 Nf5",
+              "El negro contesta igual que en el Avance: ...d5, ...c5 y ...Nc6, con el caballo de rey en f5.",
+            ],
+            [
+              "2.Qe2: la variante Chigorin",
+              "e4 e6 Qe2 c5 g3 Nc6 Bg2 Nge7 Nf3 g6 O-O Bg7",
+              "La dama desaconseja ...d5, porque tras el cambio habría que tomar con la dama. 2...c5 y el fianchetto son lo más sencillo.",
+            ],
+            [
+              "2.Nf3 y 3.Nc3: los Dos Caballos",
+              "e4 e6 Nf3 d5 Nc3 Nf6 e5 Nfd7 d4 c5",
+              "El blanco suele volver a la Francesa normal con d4. ...Nfd7 y ...c5 son las jugadas de siempre.",
+            ],
+          ],
+          plans: [
+            "Nf1, h4, N1h2-g4 y Bf4: acumular piezas contra el enroque.",
+            "...b4, ...a4 y ...a3 para abrir el ala de dama; ...Ba6 presiona d3.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            ["book", "Wikipedia: French Defence", "https://en.wikipedia.org/wiki/French_Defence", RECHECKED],
+          ],
+          conf: "B",
         },
       ],
     ],

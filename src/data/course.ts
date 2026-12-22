@@ -24,7 +24,7 @@ type ChInput = [
     trans?: string[];
     traps?: Array<[string, string]>;
     games?: Array<[string, string]>;
-    sources?: Array<[SourceKind, string, string?]>;
+    sources?: Array<[SourceKind, string, string?, string?]>;
     conf?: Confidence;
   }?,
 ];
@@ -43,11 +43,14 @@ interface CourseInput {
   status?: Course["status"];
 }
 
-/** Fecha de la última comprobación de fuentes de esta tanda de datos. */
+/** Fecha de comprobación de las fuentes que no indican otra. */
 export const SOURCES_CHECKED = "2026-11-06";
 
-function toSource([kind, label, url]: [SourceKind, string, string?]): Source {
-  return url ? { kind, label, url, checked: SOURCES_CHECKED } : { kind, label, checked: SOURCES_CHECKED };
+/** Fecha de la segunda revisión: capítulos corregidos o añadidos entonces. */
+export const RECHECKED = "2026-12-22";
+
+function toSource([kind, label, url, checked = SOURCES_CHECKED]: [SourceKind, string, string?, string?]): Source {
+  return url ? { kind, label, url, checked } : { kind, label, checked };
 }
 
 function toTrap([line, note]: [string, string]): Trap {

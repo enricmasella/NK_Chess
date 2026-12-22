@@ -1,4 +1,4 @@
-import { course } from "./course";
+import { course, RECHECKED } from "./course";
 
 export const BLACK_COURSES = [
   course({
@@ -58,7 +58,7 @@ export const BLACK_COURSES = [
               "Wikipedia: Dutch Defence, variante Ilyin–Zhenevsky",
               "https://en.wikipedia.org/wiki/Dutch_Defence",
             ],
-            ["book", "Wikipedia: Polish Immortal", "https://en.wikipedia.org/wiki/Polish_Immortal"],
+            ["book", "Wikipedia: Polish Immortal", "https://en.wikipedia.org/wiki/Polish_Immortal", RECHECKED],
           ],
           conf: "B",
         },
@@ -350,7 +350,7 @@ export const BLACK_COURSES = [
     elo: "500–2200",
     tags: ["1...c6", "sólida", "Caro-Kann"],
     summary:
-      "Estructura sana, alfil activo fuera de la cadena y finales cómodos: una defensa sólida contra 1.e4 que sirve en todos los niveles.",
+      "Estructura sana, alfil activo fuera de la cadena y finales cómodos: una defensa sólida contra 1.e4 que sirve en todos los niveles. Cubre la Clásica, el Avance en sus versiones tranquila y agresiva, el Cambio, el Panov, los Dos Caballos y la Fantasía.",
     chapters: [
       [
         "La Clásica: 3.Nc3 dxe4 4.Nxe4 Bf5",
@@ -394,6 +394,160 @@ export const BLACK_COURSES = [
             "Bd3, enroque y Ne5: actividad de piezas antes del final.",
             "...dxc4 cuando el alfil ya haya movido, ...Nc6, ...b6 y bloqueo en d5.",
           ],
+        },
+      ],
+      [
+        "El Avance agresivo: 4.h4 y 4.Nc3 con g4",
+        "Muchos blancos intentan cazar el alfil de f5. Contra 4.h4, la respuesta es 4...h5: frena g4 y asegura la casilla g6 para el alfil. Luego ...e6, ...Ne7 y ...Nd7 completan el desarrollo, y ...Qb6 presiona b2 y d4.",
+        "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 Nd7 Ng3 Bg6 Bg5 Qb6",
+        {
+          alts: [
+            [
+              "4.Nc3 e6 5.g4: el ataque Van der Wiel",
+              "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7",
+              "El alfil se retira a g6 y el negro contesta al flanco con el centro: ...c5 y ...h5. La posición es aguda y está igualada.",
+            ],
+            [
+              "4.Bd3: el cambio de alfiles",
+              "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 Qa5+ c3 Qa6",
+              "Sin el alfil blanco de casillas claras, ...Qa5+ y ...Qa6 buscan cambiar también las damas. El negro no tiene problemas.",
+            ],
+          ],
+          plans: [
+            "Presión con Nf4 y ruptura cxd5 o c5; ataque sobre h5 y g6.",
+            "...Qxb2 si se puede, ...dxc4 en el momento justo y ...c5 contra d4.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Los Dos Caballos: 2.Nc3 d5 3.Nf3 Bg4",
+        "El blanco no ocupa d4 y busca juego rápido de piezas. 3...Bg4 es la respuesta lógica: el negro cambia el alfil por el caballo y levanta una pared con ...e6. Con ...Qb6 y ...d4 gana espacio y tiempos sobre las piezas blancas.",
+        "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 d3 e6 Bd2 Qb6 O-O-O d4 Ne2 c5",
+        {
+          alts: [
+            [
+              "4.d4: ofrecer el peón de d4",
+              "e4 c6 Nc3 d5 Nf3 Bg4 d4 e6 h3 Bxf3 Qxf3 dxe4 Nxe4 Qxd4",
+              "El negro cambia en f3, toma en e4 y después en d4. El blanco tiene desarrollo a cambio del peón, pero nada más que igualdad.",
+            ],
+            [
+              "2.d3: el ataque Indio de Rey",
+              "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3 Nf6 Bg2 O-O O-O Re8",
+              "Sin d4 no hay nada que atacar, así que el negro ocupa el centro con ...e5 y desarrolla con ...Bd6 y ...O-O.",
+            ],
+          ],
+          plans: [
+            "g4, Bg2 y f4 para aprovechar la pareja de alfiles.",
+            "...c5, ...Nc6 y ...Be7 con el centro cerrado; mantener la posición bloqueada.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "La Fantasía: 3.f3",
+        "3.f3 sostiene e4 y quiere un centro grande. 3...e6 es la respuesta más sólida: ...Bb4 clava el caballo y recuerda a la Francesa, con el peón de f3 estorbando al caballo blanco. ...b6 y ...Ba6 cambian el alfil malo.",
+        "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 Nge2 Ba6 Qe3 O-O",
+        {
+          alts: [
+            [
+              "5.Bd2 y el jaque en h4",
+              "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bd2 dxe4 fxe4 Bxc3 Bxc3 Qh4+ g3 Qxe4+ Qe2 Qxe2+ Bxe2 Nf6",
+              "Si el blanco rompe la clavada con Bd2, el negro cambia en e4 y en c3 y gana el peón con ...Qh4+ y ...Qxe4+.",
+            ],
+            [
+              "3...dxe4 4.fxe4 e5",
+              "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O Ngf6 c3 Bd6",
+              "La opción más aguda: el negro golpea el centro antes de que el blanco enroque. También iguala.",
+            ],
+          ],
+          plans: [
+            "Nge2, enroque largo y g4; conservar el centro.",
+            "...c5 contra d4, ...Ba6 y ...Nbc6 con presión sobre las casillas claras.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "La opción 4...Nf6 5.Nxf6+ exf6",
+        "Una alternativa a 4...Bf5 con menos teoría. El negro acepta peones doblados y a cambio enroca rápido y abre la columna e. El avance ...h5-h4 molesta al caballo blanco y gana espacio. En un final de peones, la mayoría blanca del ala de dama cuenta: no cambies todo.",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qc2 Re8+ Ne2 h5 O-O h4 h3 Nd7",
+        {
+          alts: [
+            [
+              "5.Ng3 h5",
+              "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng3 h5 Nf3 h4 Ne2 h3",
+              "Si el blanco no cambia, el peón h persigue al caballo. El negro gana espacio sin riesgo.",
+            ],
+            [
+              "6.Nf3 y 7.Be2",
+              "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Nf3 Bd6 Be2 O-O O-O Re8",
+              "El desarrollo tranquilo. El negro juega ...Bd6, ...O-O y ...Re8 y está cerca de la igualdad.",
+            ],
+          ],
+          plans: [
+            "Mayoría de peones en el ala de dama con c4 y d5; cambiar piezas hacia el final.",
+            "...Nf8, ...Be6 y presión en la columna e; ...h3 cuando debilite al rey.",
+          ],
+          games: [
+            [
+              "Víktor Korchnói la usó en su primer campeonato del mundo contra Anatoli Kárpov",
+              "Wikipedia: Caro–Kann Defence",
+            ],
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence", RECHECKED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -477,7 +631,7 @@ export const BLACK_COURSES = [
     elo: "500–2000",
     tags: ["1...d5", "Qa5", "sólida"],
     summary:
-      "Contrajuego desde la primera jugada. La dama en a5, ...Nf6 y ...Bf5 dan una estructura parecida a la Caro-Kann, con planes muy claros.",
+      "Contrajuego desde la primera jugada. La dama en a5 o en d6, ...Nf6 y ...Bf5 dan una estructura parecida a la Caro-Kann, con planes muy claros. También 2...Nf6 y las respuestas raras del blanco.",
     chapters: [
       [
         "La Clásica: 3.Nc3 Qa5",
@@ -510,6 +664,128 @@ export const BLACK_COURSES = [
             "c4 y Nc3 o d5 para ganar espacio; h3 para preguntar al alfil.",
             "...O-O, ...Nc6 y ...Bf6 con presión sobre d4.",
           ],
+        },
+      ],
+      [
+        "La dama en d6: 3...Qd6",
+        "Una alternativa a 3...Qa5 con mucha aceptación. Desde d6 la dama controla el centro, aunque hay que vigilar Nb5 y Bf4: ...c6 evita los dos problemas. El negro cambia el alfil por el caballo de f3 y levanta la pared ...c6 y ...e6. El blanco conserva una ventaja pequeña.",
+        "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 g3 Bg4 Bg2 e6 O-O Be7 h3 Bxf3 Bxf3 O-O",
+        {
+          alts: [
+            [
+              "6.Ne5 Nbd7",
+              "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4 Qc7 Qf3 Nb6",
+              "El blanco salta antes de tiempo. El negro ofrece el cambio y contesta a Nc4 retirando la dama a c7.",
+            ],
+            [
+              "5.Bc4 y Nge2",
+              "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Bc4 c6 Nge2 Bf5 Bf4 Qb4 Bb3 e6",
+              "El blanco guarda f4 para el alfil. ...Bf5 y ...Qb4 ganan un tiempo sobre c4.",
+            ],
+          ],
+          plans: [
+            "Re1, Bf4 y c4 para usar el espacio y la pareja de alfiles.",
+            "...Nbd7, ...Rd8 y ...c5; cambiar piezas para aliviar la falta de espacio.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Scandinavian Defense",
+              "https://en.wikipedia.org/wiki/Scandinavian_Defense", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Tras 2...Nf6: 3.c4, 3.Bb5+ y 3.Nf3",
+        "Si el blanco intenta quedarse el peón con 3.c4, ...c6 lo ofrece de verdad. Lo normal es 4.d4 cxd5, que lleva al ataque Panov de la Caro-Kann: el negro presiona d4 con ...Nc6 y ...Bg4 y llega a una posición igualada.",
+        "e4 d5 exd5 Nf6 c4 c6 d4 cxd5 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Qb3 Bxf3 gxf3 e6",
+        {
+          alts: [
+            [
+              "4.dxc6 Nxc6: aceptar el peón",
+              "e4 d5 exd5 Nf6 c4 c6 dxc6 Nxc6 Nf3 e5 d3 e4 dxe4 Qxd1+ Kxd1 Nxe4",
+              "El blanco gana un peón y pierde el centro. Con ...e5 y ...e4 el negro queda algo mejor.",
+            ],
+            [
+              "3.Bb5+ Bd7 4.Be2",
+              "e4 d5 exd5 Nf6 Bb5+ Bd7 Be2 Nxd5 d4 Bf5 Nf3 e6 O-O Be7",
+              "El alfil vuelve y el de d7 parece mal puesto. El negro recupera en d5 y lo saca a f5.",
+            ],
+            [
+              "3.Nf3 Nxd5",
+              "e4 d5 exd5 Nf6 Nf3 Nxd5 d4 Bf5 Bd3 Bxd3 Qxd3 e6",
+              "Desarrollo tranquilo. ...Bf5 ofrece el cambio de alfiles y ...e6 cierra la posición. El blanco tiene algo más de espacio.",
+            ],
+          ],
+          plans: [
+            "En el Panov, final con peones doblados pero piezas activas y columna g.",
+            "Bloquear d5, terminar el desarrollo y presionar los peones débiles.",
+          ],
+          trans: ["4.d4 cxd5 es el ataque Panov del curso Caro-Kann: repertorio sólido"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Scandinavian Defense",
+              "https://en.wikipedia.org/wiki/Scandinavian_Defense", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Jugadas raras: 3.d4, 3.Nf3, 2.e5 y 2.Nc3",
+        "Si el blanco juega 3.d4 sin atacar a la dama, 3...e5 abre la partida. Al comer y cambiar damas, su rey queda en el centro y el negro enroca largo con jaque: la iniciativa vale más que el peón.",
+        "e4 d5 exd5 Qxd5 d4 e5 dxe5 Qxd1+ Kxd1 Nc6 f4 Bf5 c3 O-O-O+",
+        {
+          alts: [
+            [
+              "3.Nf3 Bg4 4.Be2 Nc6",
+              "e4 d5 exd5 Qxd5 Nf3 Bg4 Be2 Nc6 d4 O-O-O Be3 Nf6 O-O Qf5",
+              "El negro desarrolla con rapidez y enroca largo. La dama se coloca en f5, donde no molesta.",
+            ],
+            [
+              "2.e5: cerrar el centro",
+              "e4 d5 e5 c5 c3 Nc6 d4 Bf5 Nf3 e6",
+              "El negro obtiene una Francesa mejorada: ...c5, ...Nc6 y el alfil fuera, en f5, antes de ...e6.",
+            ],
+            [
+              "2.Nc3 dxe4 3.Nxe4 Bf5",
+              "e4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 d4 Ngf6",
+              "Se parece a la Caro-Kann clásica, pero con un tiempo de más porque el negro no ha gastado ...c6.",
+            ],
+          ],
+          plans: [
+            "Llevar el rey a c2, devolver el peón y desarrollar.",
+            "...Bc5, ...Nge7 y ...f6 para abrir la columna e contra el rey.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Scandinavian Defense",
+              "https://en.wikipedia.org/wiki/Scandinavian_Defense", RECHECKED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -564,11 +840,11 @@ export const BLACK_COURSES = [
             ],
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "database",
               "Lichess chess-openings: C42 Petrov's Defense: Stafford Gambit",
-              "https://github.com/lichess-org/chess-openings",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
             ],
           ],
           conf: "C",
@@ -739,8 +1015,8 @@ export const BLACK_COURSES = [
             ],
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
-            ["book", "Wikipedia: Budapest Gambit", "https://en.wikipedia.org/wiki/Budapest_Gambit"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            ["book", "Wikipedia: Budapest Gambit", "https://en.wikipedia.org/wiki/Budapest_Gambit", RECHECKED],
           ],
           conf: "C",
         },
@@ -755,8 +1031,8 @@ export const BLACK_COURSES = [
             "...a5, ...Ra6-h6 y ...Qh4: ataque de piezas contra el rey blanco.",
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
-            ["book", "Wikipedia: Budapest Gambit", "https://en.wikipedia.org/wiki/Budapest_Gambit"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            ["book", "Wikipedia: Budapest Gambit", "https://en.wikipedia.org/wiki/Budapest_Gambit", RECHECKED],
           ],
           conf: "C",
         },
@@ -1132,7 +1408,7 @@ export const BLACK_COURSES = [
             [
               "book",
               "Wikipedia: Lasker Trap",
-              "https://en.wikipedia.org/wiki/Albin_Countergambit,_Lasker_Trap",
+              "https://en.wikipedia.org/wiki/Albin_Countergambit,_Lasker_Trap", RECHECKED,
             ],
           ],
           conf: "A",
@@ -1177,13 +1453,13 @@ export const BLACK_COURSES = [
             "6...d6 7.Bf4 e5 8.Bg5 transpone a la Sveshnikov",
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "database",
               "Lichess chess-openings: B45 Sicilian Defense: Four Knights Variation",
-              "https://github.com/lichess-org/chess-openings",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
             ],
-            ["book", "Hercules Chess: Four Knights Variation", "https://herculeschess.com/?p=1180"],
+            ["book", "Hercules Chess: Four Knights Variation", "https://herculeschess.com/?p=1180", RECHECKED],
           ],
           conf: "C",
         },
@@ -1198,16 +1474,16 @@ export const BLACK_COURSES = [
             "...Ba6, ...f5 y ...O-O con ...c5: abrir líneas contra el rey del centro.",
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "database",
               "Lichess chess-openings: B45 Four Knights Variation, Exchange Variation",
-              "https://github.com/lichess-org/chess-openings",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
             ],
             [
               "database",
               "Chess.com: Sicilian Defense, Four Knights Variation",
-              "https://www.chess.com/openings/Sicilian-Defense-Four-Knights-Variation...11.Ke2-Ba6-12.Kf3-f5",
+              "https://www.chess.com/openings/Sicilian-Defense-Four-Knights-Variation...11.Ke2-Ba6-12.Kf3-f5", RECHECKED,
             ],
           ],
           conf: "C",
@@ -1270,7 +1546,7 @@ export const BLACK_COURSES = [
     elo: "1000–2200",
     tags: ["1...d5", "QGD", "Janowski"],
     summary:
-      "La defensa clásica contra 1.d4 con un matiz: la variante Janowski, 3...a6, que prepara ...dxc4 y ...b5. Incluye la respuesta al cambio en d5 y al sistema con Bf4.",
+      "La defensa clásica contra 1.d4: la Janowski con 3...a6 y, con 3...Nf6, la Tartakower, la Catalana y la estructura del cambio con su ataque de minorías. Incluye el sistema con Bf4.",
     chapters: [
       [
         "La variante Janowski: 3...a6",
@@ -1303,6 +1579,124 @@ export const BLACK_COURSES = [
             "Bd3, Nf3 y Rc1 con algo más de espacio.",
             "...c5 o ...Nbd7 y ...e5; ...b6 para sacar el alfil de c8.",
           ],
+        },
+      ],
+      [
+        "4.Bg5: la defensa Tartakower con ...b6",
+        "Si el negro juega 3...Nf6, lo más frecuente es 4.Bg5. ...h6 pregunta al alfil y ...b6 resuelve el problema del alfil de c8, que sale a b7. Es una de las defensas más sólidas: tras los cambios el centro negro aguanta y la posición está prácticamente igualada.",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 O-O Nd7",
+        {
+          alts: [
+            [
+              "8.cxd5 Nxd5: simplificar",
+              "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6",
+              "El negro cambia dos pares de piezas y acepta peones colgantes o fijos en d5 y c5. ...Be6 los sostiene.",
+            ],
+            [
+              "7.Bxf6: ceder el alfil",
+              "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 Rc1 c6 Bd3 Nd7 O-O dxc4 Bxc4 e5",
+              "El blanco evita ...b6. El negro juega ...c6, ...Nd7 y ...dxc4 y libera la posición con ...e5.",
+            ],
+          ],
+          plans: [
+            "Presión en la columna c, Qb3 y b4 contra los peones centrales.",
+            "...c5 con piezas activas; el alfil de f6 y el de b7 apuntan al centro.",
+          ],
+          traps: [
+            [
+              "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+",
+              "La trampa del elefante: con ...Nbd7 el peón de d5 parece perdido, pero si el blanco lo toma dos veces, ...Nxd5 entrega la dama y ...Bb4+ la recupera con una pieza de más.",
+            ],
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Queen's Gambit Declined",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Declined", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Elephant Trap",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Declined,_Elephant_Trap", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra la Catalana: g3 y Bg2",
+        "El blanco pone el alfil en g2 y presiona d5 y b7. El negro toma en c4 cuando ya ha enrocado: el blanco recupera el peón con la dama, y ...a6 y ...b5 dan tiempo para colocar el alfil en b7. Desde e4 ese alfil molesta a la dama blanca.",
+        "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7 Bd2 Be4 Qc1 Bb7",
+        {
+          alts: [
+            [
+              "8.a4 Bd7: frenar ...b5",
+              "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5 Bd5",
+              "Si el blanco impide ...b5, el alfil va a c6 por d7 y discute la gran diagonal.",
+            ],
+            [
+              "7.Ne5 Nc6!",
+              "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Ne5 Nc6 Bxc6 bxc6 Nxc6 Qe8",
+              "El negro devuelve el peón: Bxc6 rompe la estructura, pero el blanco se queda sin su mejor alfil y ...Qe8 ataca al caballo.",
+            ],
+          ],
+          plans: [
+            "Presión en la columna c y casilla c5; Rc1 y Nbd2-b3.",
+            "...c5 en cuanto se pueda, ...Nbd7 y ...Be4 para cambiar el alfil de g2.",
+          ],
+          trans: ["También se llega con 1.Nf3 o 1.c4 y g3"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "El cambio clásico y el ataque de minorías",
+        "Con ...Nf6 ya jugado, el cambio en d5 lleva a la estructura Carlsbad. El blanco avanza b4-b5 para debilitar c6: es el ataque de minorías. El negro frena con ...a5, coloca piezas en el ala de rey y usa la casilla e4.",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 Nbd7 Qc2 O-O Nf3 Re8 O-O Nf8 Rab1 a5 a3 g6",
+        {
+          alts: [
+            [
+              "9.Nge2 y f3: el plan central",
+              "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 Nbd7 Qc2 O-O Nge2 Re8 O-O Nf8 f3 Be6 Rad1 Rc8",
+              "El blanco prepara e4 en lugar de b4. El negro presiona con ...Be6 y ...Rc8 y espera el avance para golpear con ...c5.",
+            ],
+            [
+              "8...Nh5: cambiar alfiles",
+              "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Qc2 Nbd7 Bd3 Nh5 Bxe7 Qxe7 Nge2 g6",
+              "El negro cambia los alfiles de casillas negras y alivia la posición. ...g6 cubre f5.",
+            ],
+          ],
+          plans: [
+            "b4-b5 y presión sobre c6, o f3 y e4 si el caballo está en e2.",
+            "...Ne4 o ...Ne6-g7 con ...Bf5 para cambiar el alfil de d3; ataque con piezas en el ala de rey.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
+            ],
+            [
+              "book",
+              "Wikipedia: Queen's Gambit Declined",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Declined", RECHECKED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1417,21 +1811,21 @@ export const BLACK_COURSES = [
           ],
           trans: ["1.c4 g6 2.d4 y 1.d4 c5 2.d5 g6 pueden llegar a la misma estructura"],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "database",
               "Lichess chess-openings: A40 Modern Defense: Beefeater Variation",
-              "https://github.com/lichess-org/chess-openings",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
             ],
             [
               "database",
               "365Chess: A40 Beefeater Defence (847 partidas)",
-              "https://www.365chess.com/eco/A40_Beefeater_defence",
+              "https://www.365chess.com/eco/A40_Beefeater_defence", RECHECKED,
             ],
             [
               "book",
               "Andrew Martin: Master the Modern, the Beefeater Variation (ChessBase)",
-              "https://books.chessbase.com/es/master-the-modern-the-breathtaking-beefeater-/introduction",
+              "https://books.chessbase.com/es/master-the-modern-the-breathtaking-beefeater-/introduction", RECHECKED,
             ],
           ],
           conf: "C",
@@ -1454,16 +1848,16 @@ export const BLACK_COURSES = [
             "...d6, ...O-O y ...Nbd7-e5 o -b6 contra c4; ...e5 para cerrar el centro.",
           ],
           sources: [
-            ["engine", "Stockfish 19, red completa"],
+            ["engine", "Stockfish 19, red completa", undefined, RECHECKED],
             [
               "database",
               "Lichess chess-openings: A40 Modern Defense: Beefeater Variation",
-              "https://github.com/lichess-org/chess-openings",
+              "https://github.com/lichess-org/chess-openings", RECHECKED,
             ],
             [
               "database",
               "365Chess: A40 Beefeater Defence (847 partidas)",
-              "https://www.365chess.com/eco/A40_Beefeater_defence",
+              "https://www.365chess.com/eco/A40_Beefeater_defence", RECHECKED,
             ],
           ],
           conf: "C",
