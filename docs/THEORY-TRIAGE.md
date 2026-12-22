@@ -31,7 +31,7 @@ Database (`chessdb.cn`).
 | Curso | Capítulo | Jugada | Pérdida | Motor | Nota CDB |
 | --- | --- | --- | --- | --- | --- |
 | The Albin Countergambit | El gambito de Lasker: 4.e3?? | Bxb4 | 607 cp | fxe3 | ? (22-01) |
-| The Gotham Dutch | Contra 6.g4: castigar con ...fxg4 | g4 | 269 cp | c4 | ? (05-01) |
+| The Ilyin-Zhenevsky Dutch | Contra 6.g4: castigar con ...fxg4 | g4 | 269 cp | c4 | ? (05-01) |
 | The Albin Countergambit | 5.a3: la partida tranquila | e3 | 252 cp | g3 | ? (09-01) |
 | The Albin Countergambit | El gambito de Lasker: 4.e3?? | Rxg1 | 225 cp | Ke1 | ? (13-01) |
 | Tactics Level One | Piezas colgadas | Nxe5 | 175 cp | Nxd4 | ? (36-01) |
@@ -69,7 +69,7 @@ Database (`chessdb.cn`).
 | Scandinavian Defense | Contra 4.Bd2 y las líneas con 0-0-0 | Qe2 | 73 cp | Ne5 | ? (16-01) |
 | How To Attack | Abrir líneas con sacrificio | Nxd5 | 73 cp | Na5 | ? (37-01) |
 | The b3 French | b3 en la Francesa del avance | Nge7 | 71 cp | Bb4+ | ? (28-03) |
-| The Gotham Dutch | El gambito Krejcik: 2.g4 | g4 | 69 cp | Bg5 | ? (21-02) |
+| The Ilyin-Zhenevsky Dutch | El gambito Krejcik: 2.g4 | g4 | 69 cp | Bg5 | ? (21-02) |
 
 ## Discrepancias motor/teoría (CDB la recomienda, Stockfish la penaliza)
 

@@ -3,8 +3,8 @@
  *
  * 1. Compila el catálogo de datos y lo importa (esbuild) para leer datos reales, no regex.
  * 2. Valida la legalidad de cada línea y de cada variante con chess.js.
- * 3. Compara el catálogo implementado con la lista pública verificada de
- *    chessly.com/public/courses (docs/source-catalogue.txt).
+ * 3. Compara el catálogo implementado con la lista de referencia
+ *    (docs/source-catalogue.txt).
  * 4. Genera docs/course-inventory.md con el inventario real.
  *
  * Sale con código 1 si alguna comprobación falla.
@@ -135,8 +135,8 @@ const rows = COURSES.map((course) => {
 const inventory = `# Inventario de cursos NK_Chess
 
 Generado por \`npm run verify\` a partir de \`src/data/*.ts\`.
-La lista de referencia está en \`docs/source-catalogue.txt\` (73 nombres extraídos de
-chessly.com/public/courses el 2026-11-06).
+La lista de referencia está en \`docs/source-catalogue.txt\` (73 nombres; la base es el catálogo público
+de chessly.com/public/courses del 2026-11-06, con dos cursos renombrados).
 
 | Curso | Categoría | Estado | Capítulos | Líneas | Elo |
 | --- | --- | --- | --- | --- | --- |

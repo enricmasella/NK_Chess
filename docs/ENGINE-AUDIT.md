@@ -53,7 +53,7 @@ Motor: Stockfish.js (`stockfish-19-single.js`).
 | Traxler Counterattack | 5.Nxf7: el contraataque real | Ke2 | 392 cp | Kf1 |
 | Latvian Gambit | 3.Bc4: la versión menos mala | Nf6 | 349 cp | Qg5 |
 | The Albin Countergambit | El gambito de Lasker: 4.e3?? | Rxg1 | 274 cp | Ke1 |
-| The Gotham Dutch | Contra 6.g4: castigar con ...fxg4 | g4 | 251 cp | c4 |
+| The Ilyin-Zhenevsky Dutch | Contra 6.g4: castigar con ...fxg4 | g4 | 251 cp | c4 |
 | The Fried Liver Attack | Nxf7: el sacrificio y su defensa exacta | a3 | 250 cp | O-O |
 | Tactics Level Two | Atrapar una pieza | Rb6 | 218 cp | Bxb3 |
 | Tactics Masterclass | El mate de pasillo: Adams-Torre | Qb5 | 211 cp | Bd4 |
@@ -62,7 +62,7 @@ Motor: Stockfish.js (`stockfish-19-single.js`).
 | 10 Most Common Checkmates | El mate de Legal | g6 | 193 cp | Nf6 |
 | 1.e4 Part 2: Sicilian | Contra 2...g6: doble fianchetto, no b4 | Bb2 | 188 cp | bxc5 |
 | Traxler Counterattack | 5.Nxf7: el contraataque real | b5 | 184 cp | Qe7 |
-| The Gotham Dutch | Contra 6.g4: castigar con ...fxg4 | d5 | 178 cp | fxg4 |
+| The Ilyin-Zhenevsky Dutch | Contra 6.g4: castigar con ...fxg4 | d5 | 178 cp | fxg4 |
 | The Dark Vienna | La defensa correcta: 5...Be7 y el error 6...Nd4 | g6 | 163 cp | Nc6 |
 | 1.e4 Part 2: Sicilian | Contra 2...d5 | Qb6 | 159 cp | Qc6 |
 
@@ -80,7 +80,7 @@ Motor: Stockfish.js (`stockfish-19-single.js`).
 | The Albin Countergambit | 3 | 60 | 5 | 774 cp |
 | Traxler Counterattack | 3 | 50 | 6 | 556 cp |
 | Latvian Gambit | 3 | 30 | 5 | 349 cp |
-| The Gotham Dutch | 3 | 39 | 2 | 251 cp |
+| The Ilyin-Zhenevsky Dutch | 3 | 39 | 2 | 251 cp |
 | The Fried Liver Attack | 3 | 67 | 3 | 250 cp |
 | The Ponziani | 3 | 62 | 6 | 203 cp |
 | 1.e4 Part 2: Sicilian | 3 | 75 | 5 | 188 cp |

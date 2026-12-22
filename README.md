@@ -49,10 +49,9 @@ que se entrena.
 
 ## Estado del contenido
 
-El catálogo replica la cobertura pública identificable de Chessly (nombres, categorías, niveles y
-estado), verificada contra la web pública. Las explicaciones, títulos de capítulo y líneas son
-contenido original de este proyecto, validado en legalidad pero **no** contrastado todavía con una
-base de datos de partidas. La auditoría con Stockfish 19 cubre las líneas principales y las variantes,
+Las explicaciones, los capítulos, las líneas y los ejercicios están hechos para este proyecto. La
+lista de cursos y sus niveles toman como referencia el catálogo público de Chessly. Todas las líneas
+son legales, pero **no** están contrastadas todavía con una base de datos de partidas. La auditoría con Stockfish 19 cubre las líneas principales y las variantes,
 y clasifica las jugadas por pérdida de centipeones; el Lichess Opening Explorer no es accesible desde
 este entorno (HTTP 401).
 

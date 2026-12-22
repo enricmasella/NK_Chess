@@ -2,8 +2,8 @@ import { course } from "./course";
 
 export const BLACK_COURSES = [
   course({
-    id: "dutch-gotham",
-    name: "The Gotham Dutch",
+    id: "dutch-ilyin-zhenevsky",
+    name: "The Ilyin-Zhenevsky Dutch",
     category: "black",
     side: "black",
     levels: ["beginner", "intermediate"],
@@ -35,7 +35,7 @@ export const BLACK_COURSES = [
             "...Nc6 y ...Ne4 para fijar e4, ...e5 solo cuando un caballo lo sostenga, y ...Qh5/...Rf6 mirando a h2.",
           ],
           trans: [
-            "6...c6 y ...d5 es el Holandés clásico (curso The Gotham Dutch, capítulo 1)",
+            "6...c6 y ...d5 es el Holandés clásico (curso The Ilyin-Zhenevsky Dutch, capítulo 1)",
             "...g6 y ...Bg7 es el Holandés de Leningrado (curso The Leningrad Dutch)",
             "...d5 y ...c6 con el alfil en d6 es el Muro de piedra (curso The Stonewall Dutch)",
           ],
@@ -258,7 +258,7 @@ export const BLACK_COURSES = [
             "...Ne4 y ...Nd7 contra el fianchetto, ...Bd6 con la idea ...e5, y ...Qe8-...Qh5 si el blanco enroca corto.",
           ],
           trans: [
-            "La misma estructura que el curso The Gotham Dutch, capítulo 1",
+            "La misma estructura que el curso The Ilyin-Zhenevsky Dutch, capítulo 1",
             "...d5 y ...c6 con el alfil en d6 es el Muro de piedra (curso The Stonewall Dutch)",
           ],
           sources: [
@@ -280,7 +280,7 @@ export const BLACK_COURSES = [
     elo: "500–2200",
     tags: ["1...c6", "sólida", "Caro-Kann"],
     summary:
-      "La defensa que hizo famoso a Levy: estructura sana, alfil activo fuera de la cadena y finales cómodos para toda la escalera de niveles.",
+      "Estructura sana, alfil activo fuera de la cadena y finales cómodos para toda la escalera de niveles.",
     chapters: [
       [
         "La Clásica: 3.Nc3 dxe4 4.Nxe4 Bf5",
@@ -379,8 +379,8 @@ export const BLACK_COURSES = [
     ],
   }),
   course({
-    id: "gotham-gambit",
-    name: "The Gotham Gambit",
+    id: "petroff",
+    name: "The Petroff Defense",
     category: "black",
     side: "black",
     levels: ["intermediate"],

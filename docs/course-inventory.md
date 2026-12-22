@@ -1,8 +1,8 @@
 # Inventario de cursos NK_Chess
 
 Generado por `npm run verify` a partir de `src/data/*.ts`.
-La lista de referencia está en `docs/source-catalogue.txt` (73 nombres extraídos de
-chessly.com/public/courses el 2026-11-06).
+La lista de referencia está en `docs/source-catalogue.txt` (73 nombres; la base es el catálogo público
+de chessly.com/public/courses del 2026-11-06, con dos cursos renombrados).
 
 | Curso | Categoría | Estado | Capítulos | Líneas | Elo |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ chessly.com/public/courses el 2026-11-06).
 | The b3 French | white | published | 3 | 4 | 900–2000 |
 | The b3 Sicilian | white | published | 3 | 7 | 900–2000 |
 | Anti-Sicilian For White | white | published | 3 | 6 | 1000–2100 |
-| The Gotham Dutch | black | published | 3 | 6 | 600–1900 |
+| The Ilyin-Zhenevsky Dutch | black | published | 3 | 6 | 600–1900 |
 | King's Indian Defense | black | published | 3 | 3 | 1000–2200 |
 | Owen's Defense (e6 b6) | black | published | 2 | 2 | 800–1900 |
 | The Stonewall Dutch | black | published | 2 | 2 | 900–2000 |
@@ -39,7 +39,7 @@ chessly.com/public/courses el 2026-11-06).
 | Caro-Kann Bonus Lines | black | published | 2 | 2 | 800–2000 |
 | The Grunfeld Defense | black | published | 2 | 2 | 1200–2200 |
 | Scandinavian Defense | black | published | 3 | 3 | 500–2000 |
-| The Gotham Gambit | black | published | 2 | 2 | 900–2000 |
+| The Petroff Defense | black | published | 2 | 2 | 900–2000 |
 | The Jaenisch Gambit | black | published | 3 | 8 | 1000–2100 |
 | The Budapest Gambit | black | published | 2 | 2 | 700–1900 |
 | The Englund Gambit | black | published | 3 | 5 | 400–1500 |
