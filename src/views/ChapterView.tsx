@@ -1,16 +1,20 @@
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useState } from "react";
 import { Board } from "../components/Board";
-import { DrillRunner, drillKey } from "../components/DrillRunner";
+import { DrillRunner } from "../components/DrillRunner";
 import { StepByStep } from "../components/StepByStep";
 import type { Chapter, Course, StudyStep } from "../data/types";
-import { chapterDrills, parseLine } from "../lib/chess";
+import { parseLine } from "../lib/chess";
+import { drillKey, drillsOf } from "../lib/drills";
 import { explainMove } from "../lib/explain";
 import { useProgress } from "../lib/progress";
 
 interface ChapterViewProps {
   course: Course;
   chapter: Chapter;
+  /** Línea y jugada con las que se abre: 0 y -1 son la principal desde el principio. */
+  initialLine?: number;
+  initialPly?: number;
 }
 
 function safeLine(fen: string | undefined, line: string): StudyStep[] {
@@ -21,10 +25,15 @@ function safeLine(fen: string | undefined, line: string): StudyStep[] {
   }
 }
 
-export function ChapterView({ course, chapter }: ChapterViewProps) {
+export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 }: ChapterViewProps) {
   const [tab, setTab] = useState<"estudio" | "ejercicios">("estudio");
-  const [variation, setVariation] = useState<number>(-1);
-  const [step, setStep] = useState(-1);
+  const [variation, setVariation] = useState(() =>
+    initialLine <= (chapter.alternatives?.length ?? 0) ? initialLine - 1 : -1,
+  );
+  const [step, setStep] = useState(() => {
+    const line = initialLine > 0 ? chapter.alternatives?.[initialLine - 1]?.line : undefined;
+    return Math.min(initialPly, safeLine(chapter.fen, line ?? chapter.line).length - 1);
+  });
   const [autoPlay, setAutoPlay] = useState(false);
   const { progress, markStudied, markSolved, markFailed } = useProgress();
 
@@ -48,7 +57,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
 
   const startFen = useMemo(() => chapter.fen ?? new Chess().fen(), [chapter.fen]);
   const fen = step < 0 ? startFen : (steps[step]?.fen ?? startFen);
-  const lastMove = step >= 0 ? steps[step] : null;
+  const lastMove = steps[step] ?? null;
 
   // FEN anterior a la jugada actual: de ahí salen los cuatro pasos.
   const beforeFen = step <= 0 ? startFen : (steps[step - 1]?.fen ?? startFen);
@@ -58,7 +67,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
     [beforeFen, lastMove, contextNote],
   );
 
-  const drills = useMemo(() => chapterDrills(course, chapter), [course, chapter]);
+  const drills = useMemo(() => drillsOf(course, chapter), [course, chapter]);
   const solvedKeys = progress.chapters[chapter.id]?.solved ?? [];
 
   useEffect(() => {

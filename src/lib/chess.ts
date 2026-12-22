@@ -1,7 +1,5 @@
-import { Chess, type Move, type Square } from "chess.js";
+import { Chess } from "chess.js";
 import type { Chapter, Course, Drill, Side, StudyStep } from "../data/types";
-
-const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 
 export function parseLine(fen: string | undefined, line: string): StudyStep[] {
   const chess = fen ? new Chess(fen) : new Chess();
@@ -21,54 +19,65 @@ export function parseLine(fen: string | undefined, line: string): StudyStep[] {
   return steps;
 }
 
-export function replay(fen: string | undefined, steps: StudyStep[], upto: number): Chess {
-  const chess = fen ? new Chess(fen) : new Chess();
-  for (const step of steps.slice(0, upto)) chess.move(step.san);
-  return chess;
+/** Bando que entrena el alumno. Sin bando fijo, el que mueve primero en el estudio. */
+export function trainedSide(course: Course, chapter: Chapter): Side {
+  return course.side ?? (chapter.fen?.split(" ")[1] === "b" ? "black" : "white");
 }
 
-export function movesFrom(fen: string): Move[] {
-  return new Chess(fen).moves({ verbose: true });
+/** Posición sin contadores de jugadas: iguala las transposiciones. */
+export function positionKey(fen: string): string {
+  return fen.split(" ").slice(0, 4).join(" ");
 }
 
-export function squareColor(square: Square): "light" | "dark" {
-  const file = FILES.indexOf(square[0] as (typeof FILES)[number]);
-  const rank = Number(square[1]) - 1;
-  return (file + rank) % 2 === 0 ? "dark" : "light";
-}
+export const MAIN_LINE = "Línea principal";
 
-/** Drills derived from a chapter: every position where the student must move. */
+/** Ejercicios de un capítulo: cada posición en la que el alumno tiene que mover. */
 export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
   // Las líneas de demostración muestran errores a propósito: no se entrenan.
   if (chapter.demo) return [];
-  // Sin bando fijo, se entrena a quien mueve primero en el estudio.
-  const side: Side = course.side ?? (chapter.fen?.split(" ")[1] === "b" ? "black" : "white");
-  const steps = parseLine(chapter.fen, chapter.line);
+  const side = trainedSide(course, chapter);
+  const start = chapter.fen ?? new Chess().fen();
   const out: Drill[] = [];
-  steps.forEach((step, index) => {
-    if (step.color !== side) return;
-    const before = replay(chapter.fen, steps, index).fen();
+  const seen = new Set<string>();
+
+  const add = (steps: StudyStep[], index: number, from: string, lineName: string, note: string) => {
+    const step = steps[index];
+    if (!step || step.color !== side) return;
+    const previous = steps[index - 1];
+    const fen = previous?.fen ?? from;
+    if (seen.has(positionKey(fen))) return;
+    seen.add(positionKey(fen));
     out.push({
-      fen: before,
+      fen,
       answer: step.san,
-      label: moveLabel(before),
+      label: moveLabel(fen),
+      courseId: course.id,
       chapterId: chapter.id,
       chapterTitle: chapter.title,
+      lineName,
+      note,
+      previous: previous ? { from: previous.from, to: previous.to, san: previous.san } : null,
     });
-  });
+  };
+
+  const main = parseLine(chapter.fen, chapter.line);
+  main.forEach((_, index) => add(main, index, start, MAIN_LINE, chapter.idea));
+
+  for (const alt of chapter.alternatives ?? []) {
+    const steps = parseLine(chapter.fen, alt.line);
+    const fork = steps.findIndex((step, index) => step.san !== main[index]?.san);
+    // Si se desvía el propio alumno, es una opción que el curso comenta (a veces, un error).
+    // Solo se entrenan las variantes que elige el rival.
+    if (fork < 0 || steps[fork]?.color === side) continue;
+    steps.forEach((_, index) => {
+      if (index > fork) add(steps, index, start, alt.name, alt.note);
+    });
+  }
+
   // Las trampas también se entrenan: la última jugada de cada una es el castigo.
   for (const trap of chapter.traps ?? []) {
-    const trapSteps = parseLine(undefined, trap.line);
-    const last = trapSteps[trapSteps.length - 1];
-    if (!last || last.color !== side) continue;
-    const before = replay(undefined, trapSteps, trapSteps.length - 1).fen();
-    out.push({
-      fen: before,
-      answer: last.san,
-      label: moveLabel(before),
-      chapterId: chapter.id,
-      chapterTitle: chapter.title,
-    });
+    const steps = parseLine(undefined, trap.line);
+    add(steps, steps.length - 1, new Chess().fen(), "Trampa", trap.note);
   }
   return out;
 }
@@ -77,29 +86,4 @@ export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
 function moveLabel(fen: string): string {
   const parts = fen.split(" ");
   return `jugada ${parts[5] ?? 1}${parts[1] === "b" ? "..." : ""}`;
-}
-
-export function courseDrills(course: Course): Drill[] {
-  return course.chapters.flatMap((chapter) => chapterDrills(course, chapter));
-}
-
-export interface Position {
-  fen: string;
-  squares: Array<{ square: Square; piece: { color: Side; type: string } | null }>;
-}
-
-export function positionFrom(fen: string): Position {
-  const chess = new Chess(fen);
-  const squares: Position["squares"] = [];
-  for (let rank = 8; rank >= 1; rank--) {
-    for (const file of FILES) {
-      const square = `${file}${rank}` as Square;
-      const piece = chess.get(square);
-      squares.push({
-        square,
-        piece: piece ? { color: piece.color === "w" ? "white" : "black", type: piece.type } : null,
-      });
-    }
-  }
-  return { fen, squares };
 }

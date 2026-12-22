@@ -3,7 +3,7 @@ import { course } from "./course";
 export const SKILL_COURSES = [
   course({
     id: "candidates-2026",
-    name: "Fide Candidates 2026",
+    name: "Candidatos 2026: dos partidas",
     category: "skills",
     side: null,
     stage: "all",
@@ -100,7 +100,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "basics",
-    name: "The Basics For Beginners",
+    name: "Primeros pasos",
     category: "skills",
     side: null,
     stage: "all",
@@ -129,7 +129,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "beginner-tactics",
-    name: "Beginner Tactics",
+    name: "Horquillas y clavadas",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -152,7 +152,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "tactics-masterclass",
-    name: "Tactics Masterclass",
+    name: "Combinaciones y descubiertas",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -194,7 +194,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "endgame-masterclass",
-    name: "Endgame Masterclass",
+    name: "Finales esenciales",
     category: "skills",
     side: null,
     stage: "endgame",
@@ -234,7 +234,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "beginner-openings",
-    name: "Beginner Openings",
+    name: "Abrir bien sin memorizar",
     category: "skills",
     side: null,
     stage: "opening",
@@ -260,7 +260,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "how-to-attack",
-    name: "How To Attack",
+    name: "Atacar al rey",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -283,7 +283,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "beginner-strategy",
-    name: "Beginner Strategy",
+    name: "Piezas malas y casillas débiles",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -306,7 +306,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "beginner-endgames",
-    name: "Beginner Endgames",
+    name: "Finales desde cero",
     category: "skills",
     side: null,
     stage: "endgame",
@@ -337,7 +337,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "how-to-defend",
-    name: "How To Defend",
+    name: "Defender posiciones difíciles",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -366,7 +366,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "how-to-plan",
-    name: "How To Make A Plan",
+    name: "Planes según los peones",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -389,7 +389,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "how-to-use-pieces",
-    name: "How To Use Your Pieces",
+    name: "Alfiles, caballos y torres",
     category: "skills",
     side: null,
     stage: "all",
@@ -412,7 +412,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "queen-vs-pieces",
-    name: "Queen vs Pieces: A Guide to Chess Imbalances",
+    name: "Dama contra piezas",
     category: "skills",
     side: null,
     stage: "all",
@@ -436,7 +436,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "pawn-endgames",
-    name: "Pawn Endgame Masterclass",
+    name: "Finales de peones: la oposición",
     category: "skills",
     side: null,
     stage: "endgame",
@@ -461,7 +461,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "tactics-level-1",
-    name: "Tactics Level One",
+    name: "Táctica I: ganar material",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -485,7 +485,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "tactics-level-2",
-    name: "Tactics Level Two",
+    name: "Táctica II: defensores y encierros",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -510,7 +510,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "tactics-level-3",
-    name: "Tactics Level Three",
+    name: "Táctica III: jugadas intermedias",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -534,7 +534,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "center-game",
-    name: "The Center Game",
+    name: "Apertura del Centro: dama activa",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -569,7 +569,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "exchange-caro",
-    name: "The Exchange Caro-Kann",
+    name: "Caro-Kann del Cambio",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -611,7 +611,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "common-checkmates",
-    name: "10 Most Common Checkmates",
+    name: "Diez patrones de mate",
     category: "skills",
     side: null,
     stage: "middlegame",
@@ -686,7 +686,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "latvian",
-    name: "Latvian Gambit",
+    name: "Gambito Letón: 2...f5",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -772,7 +772,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "kalashnikov",
-    name: "Kalashnikov Sicilian",
+    name: "Siciliana Kalashnikov: ...e5",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -818,7 +818,7 @@ export const SKILL_COURSES = [
   }),
   course({
     id: "french",
-    name: "The French Defense",
+    name: "Francesa: golpear con ...c5",
     category: "black",
     side: "black",
     levels: ["beginner", "intermediate"],

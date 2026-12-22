@@ -86,8 +86,15 @@ export interface Drill {
   answer: string;
   /** Número de jugada, p. ej. "jugada 12...". Nunca la respuesta. */
   label: string;
+  courseId: string;
   chapterId: string;
   chapterTitle: string;
+  /** Línea de la que sale: la principal, una variante o una trampa. */
+  lineName: string;
+  /** Texto del curso sobre esa línea. */
+  note: string;
+  /** Jugada del rival que lleva a la posición. `null` si el estudio empieza aquí. */
+  previous: { from: string; to: string; san: string } | null;
 }
 
 export interface StudyStep {

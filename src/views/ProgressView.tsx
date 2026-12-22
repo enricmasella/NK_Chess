@@ -1,9 +1,18 @@
+import { useRef, useState } from "react";
 import { COURSES, CATEGORY_LABEL } from "../data";
 import type { Category } from "../data/types";
-import { courseProgress, useProgress, xpOf } from "../lib/progress";
+import { dueDrills } from "../lib/drills";
+import { courseProgress, GOALS, useProgress, xpOf, type ProgressState } from "../lib/progress";
+import { accuracy, addDays, dayKey, streak } from "../lib/schedule";
+
+/** Días que muestra el gráfico de actividad. */
+const ACTIVITY_DAYS = 28;
 
 export function ProgressView() {
-  const { progress, reset } = useProgress();
+  const { progress, reset, restore, setGoal } = useProgress();
+  const today = dayKey();
+  const right = accuracy(progress.days, today, 30);
+  const days = streak(progress.days, today);
   const chapters = Object.entries(progress.chapters);
   const studied = chapters.filter(([, value]) => value.studied).length;
   const solved = chapters.reduce((total, [, value]) => total + value.solved.length, 0);
@@ -49,6 +58,37 @@ export function ProgressView() {
           <div className="stat-value">{activeCourses.length}</div>
           <div className="stat-label">Cursos empezados</div>
         </div>
+        <div className="stat-card">
+          <div className="stat-value">{days}</div>
+          <div className="stat-label">{days === 1 ? "Día seguido" : "Días seguidos"}</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-value">{right === null ? "Sin datos" : `${right} %`}</div>
+          <div className="stat-label">A la primera, 30 días</div>
+        </div>
+      </div>
+
+      <div className="section-title">
+        <h2>Entrenamiento</h2>
+        <span>Últimas cuatro semanas</span>
+      </div>
+      <Activity progress={progress} today={today} />
+      <div className="toolbar">
+        <div className="chips" role="group" aria-label="Meta diaria de ejercicios">
+          {GOALS.map((goal) => (
+            <button
+              key={goal}
+              className="chip"
+              aria-pressed={progress.goal === goal}
+              onClick={() => setGoal(goal)}
+            >
+              {goal} al día
+            </button>
+          ))}
+        </div>
+        <a className="btn primary spacer" href="#/train">
+          Entrenar ahora ({dueDrills(progress, today).length} por repasar)
+        </a>
       </div>
 
       <div className="section-title">
@@ -107,6 +147,8 @@ export function ProgressView() {
         })}
       </div>
 
+      <Backup progress={progress} onRestore={restore} />
+
       <button
         className="btn"
         onClick={() => {
@@ -116,5 +158,98 @@ export function ProgressView() {
         Reiniciar progreso
       </button>
     </div>
+  );
+}
+
+/** Ejercicios de cada día; la línea marca la meta diaria. */
+function Activity({ progress, today }: { progress: ProgressState; today: string }) {
+  const days = Array.from({ length: ACTIVITY_DAYS }, (_, i) => {
+    const day = addDays(today, i - ACTIVITY_DAYS + 1);
+    return { day, done: progress.days[day]?.done ?? 0, clean: progress.days[day]?.clean ?? 0 };
+  });
+  const top = Math.max(progress.goal, ...days.map((item) => item.done));
+  const total = days.reduce((sum, item) => sum + item.done, 0);
+
+  return (
+    <figure className="activity">
+      <div className="activity-bars" role="img" aria-label={`${total} ejercicios en ${ACTIVITY_DAYS} días`}>
+        <span className="activity-goal" style={{ bottom: `${(progress.goal / top) * 100}%` }} />
+        {days.map(({ day, done, clean }) => (
+          <span
+            key={day}
+            className={`activity-day${done >= progress.goal ? " met" : ""}`}
+            title={`${day.split("-").reverse().join("/")}: ${done} ejercicios, ${clean} a la primera`}
+          >
+            <span style={{ height: `${(done / top) * 100}%` }} />
+          </span>
+        ))}
+      </div>
+      <figcaption>
+        <span>Hace cuatro semanas</span>
+        <span>Línea: meta de {progress.goal} al día</span>
+        <span>Hoy</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Copia del progreso en un archivo, para guardarla o llevarla a otro dispositivo. */
+function Backup({
+  progress,
+  onRestore,
+}: {
+  progress: ProgressState;
+  onRestore: (raw: string) => boolean;
+}) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(progress)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `nk-chess-progreso-${dayKey()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <section style={{ paddingBottom: 40 }}>
+      <div className="section-title">
+        <h2>Copia de seguridad</h2>
+        <span>Para otro móvil u ordenador</span>
+      </div>
+      <p className="train-help">
+        Descarga tu progreso en un archivo y cárgalo en otro navegador. Al cargarlo sustituye al que haya.
+      </p>
+      <div className="session-actions">
+        <button className="btn" onClick={download}>
+          Descargar copia
+        </button>
+        <button className="btn" onClick={() => fileRef.current?.click()}>
+          Cargar copia
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          aria-label="Archivo de progreso"
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            const raw = await file.text();
+            if (!window.confirm("¿Sustituir el progreso de este navegador por el de la copia?")) return;
+            setMessage(onRestore(raw) ? "Progreso cargado." : "Ese archivo no es una copia de NK_Chess.");
+          }}
+        />
+      </div>
+      {message && (
+        <p className="games-notice" role="status">
+          {message}
+        </p>
+      )}
+    </section>
   );
 }

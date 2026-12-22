@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { getChapter, getCourse, getPath, STATS } from "./data";
-import { useProgress, xpOf } from "./lib/progress";
+import { RENAMED_COURSES, useProgress, xpOf } from "./lib/progress";
 import { ChapterView } from "./views/ChapterView";
 import { CourseView } from "./views/CourseView";
 import { Home } from "./views/Home";
 import { CoursesView } from "./views/CoursesView";
 import { PathView } from "./views/PathView";
 import { ProgressView } from "./views/ProgressView";
-import { TrainView } from "./views/TrainView";
+import { GamesView } from "./views/GamesView";
+import { TrainView, type TrainMode } from "./views/TrainView";
 import { TerminalView } from "./views/TerminalView";
 import { PlayView } from "./views/Play";
 import { BottomBar } from "./components/BottomBar";
@@ -17,12 +18,17 @@ type Route =
   | { name: "play" }
   | { name: "courses" }
   | { name: "course"; courseId: string }
-  | { name: "chapter"; courseId: string; chapterId: string }
+  | { name: "chapter"; courseId: string; chapterId: string; line: number; ply: number }
   | { name: "path"; pathId: string }
-  | { name: "train" }
+  | { name: "train"; mode: TrainMode; courseId: string | null }
+  | { name: "games" }
   | { name: "progress" }
   | { name: "terminal" }
   | { name: "missing" };
+
+/** Número entero de la ruta, o el valor por defecto si falta o no lo es. */
+const index = (part: string | undefined, fallback: number) =>
+  part && /^\d+$/.test(part) ? Number(part) : fallback;
 
 function parseRoute(hash: string): Route {
   const clean = hash.replace(/^#/, "").replace(/^\/+|\/+$/g, "");
@@ -33,14 +39,30 @@ function parseRoute(hash: string): Route {
   } catch {
     return { name: "missing" };
   }
+  // Enlaces guardados a cursos que cambiaron de identificador.
+  const renamed = RENAMED_COURSES[parts[1] ?? ""];
+  if (parts[0] === "curso" && parts[1] && renamed) {
+    if (parts[2]) parts[2] = parts[2].replace(parts[1], renamed);
+    parts[1] = renamed;
+  }
   if (parts[0] === "play" || parts[0] === "jugar") return { name: "play" };
   if (parts[0] === "cursos") return { name: "courses" };
   if (parts[0] === "curso" && parts[1] && parts[2]) {
-    return { name: "chapter", courseId: parts[1], chapterId: parts[2] };
+    return {
+      name: "chapter",
+      courseId: parts[1],
+      chapterId: parts[2],
+      line: index(parts[3], 0),
+      ply: index(parts[4], -1),
+    };
   }
   if (parts[0] === "curso" && parts[1]) return { name: "course", courseId: parts[1] };
   if (parts[0] === "ruta" && parts[1]) return { name: "path", pathId: parts[1] };
-  if (parts[0] === "train") return { name: "train" };
+  if (parts[0] === "train") {
+    const mode = parts[1] === "libre" || parts[1] === "linea" ? parts[1] : "hoy";
+    return { name: "train", mode, courseId: parts[2] ?? null };
+  }
+  if (parts[0] === "partidas") return { name: "games" };
   if (parts[0] === "progreso") return { name: "progress" };
   if (parts[0] === "terminal") return { name: "terminal" };
   return { name: "missing" };
@@ -72,7 +94,9 @@ export function App() {
     } else if (route.name === "courses") {
       document.title = `NK_CHESS // Catálogo de ${STATS.courses} cursos`;
     } else if (route.name === "train") {
-      document.title = "NK_CHESS // Entrenamiento Táctico";
+      document.title = "NK_CHESS // Entrenamiento";
+    } else if (route.name === "games") {
+      document.title = "NK_CHESS // Tus partidas";
     } else if (route.name === "progress") {
       document.title = "NK_CHESS // Telemetría de Progreso";
     } else if (route.name === "terminal") {
@@ -98,7 +122,9 @@ export function App() {
   } else if (route.name === "courses") {
     content = <CoursesView />;
   } else if (route.name === "train") {
-    content = <TrainView />;
+    content = <TrainView mode={route.mode} courseId={route.courseId} />;
+  } else if (route.name === "games") {
+    content = <GamesView />;
   } else if (route.name === "progress") {
     content = <ProgressView />;
   } else if (route.name === "terminal") {
@@ -113,7 +139,13 @@ export function App() {
     const found = getChapter(route.courseId, route.chapterId);
     // La clave reinicia tablero, variante y ejercicios al pasar de capítulo.
     content = found ? (
-      <ChapterView key={found.chapter.id} course={found.course} chapter={found.chapter} />
+      <ChapterView
+        key={`${found.chapter.id}/${route.line}/${route.ply}`}
+        course={found.course}
+        chapter={found.chapter}
+        initialLine={route.line}
+        initialPly={route.ply}
+      />
     ) : (
       <Missing />
     );

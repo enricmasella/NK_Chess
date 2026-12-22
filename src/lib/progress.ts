@@ -1,6 +1,10 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { dayKey, lapsed, reviewed, type DayLog, type ReviewCard } from "./schedule";
 
 const KEY = "nkchess.progress.v1";
+
+export const GOALS = [10, 20, 40] as const;
+const DEFAULT_GOAL = 10;
 
 export interface ChapterProgress {
   studied: boolean;
@@ -11,26 +15,88 @@ export interface ChapterProgress {
 
 export interface ProgressState {
   chapters: Record<string, ChapterProgress>;
+  /** Repaso programado de cada ejercicio, por clave de ejercicio. */
+  cards: Record<string, ReviewCard>;
+  /** Actividad por día, `AAAA-MM-DD`. */
+  days: Record<string, DayLog>;
+  /** Ejercicios que se propone resolver cada día. */
+  goal: number;
 }
-const EMPTY: ProgressState = { chapters: {} };
+export const EMPTY: ProgressState = { chapters: {}, cards: {}, days: {}, goal: DEFAULT_GOAL };
 const NEW_CHAPTER: ChapterProgress = { studied: false, solved: [], failed: [] };
+
+/** Cursos que cambiaron de identificador: su progreso guardado se conserva. */
+export const RENAMED_COURSES: Record<string, string> = {
+  "dutch-gotham": "dutch-classical",
+  "gotham-gambit": "petrov-stafford",
+};
+
+function currentId(id: string): string {
+  for (const [old, next] of Object.entries(RENAMED_COURSES)) {
+    if (id.startsWith(`${old}-`)) return next + id.slice(old.length);
+  }
+  return id;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").map(currentId) : [];
+
+const count = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Lee un progreso guardado o importado. Devuelve null si no lo es; lo que no se entiende se ignora. */
+export function parseProgress(raw: string, today: string): ProgressState | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!isRecord(parsed) || !isRecord(parsed.chapters)) return null;
+
+  const chapters: ProgressState["chapters"] = {};
+  for (const [id, entry] of Object.entries(parsed.chapters)) {
+    if (!isRecord(entry)) continue;
+    chapters[currentId(id)] = {
+      studied: entry.studied === true,
+      solved: strings(entry.solved),
+      failed: strings(entry.failed),
+    };
+  }
+
+  const cards: ProgressState["cards"] = {};
+  if (isRecord(parsed.cards)) {
+    for (const [key, card] of Object.entries(parsed.cards)) {
+      if (!isRecord(card) || typeof card.due !== "string" || !DAY.test(card.due)) continue;
+      cards[currentId(key)] = { box: count(card.box), due: card.due, lapses: count(card.lapses) };
+    }
+  }
+  // Progreso anterior al repaso programado: lo resuelto o fallado entra hoy en la rueda.
+  for (const chapter of Object.values(chapters)) {
+    for (const key of chapter.solved) cards[key] ??= { box: 1, due: today, lapses: 0 };
+    for (const key of chapter.failed) cards[key] ??= { box: 0, due: today, lapses: 1 };
+  }
+
+  const days: ProgressState["days"] = {};
+  if (isRecord(parsed.days)) {
+    for (const [day, log] of Object.entries(parsed.days)) {
+      if (!DAY.test(day) || !isRecord(log)) continue;
+      const done = count(log.done);
+      if (done > 0) days[day] = { done, clean: Math.min(done, count(log.clean)) };
+    }
+  }
+  return { chapters, cards, days, goal: count(parsed.goal) || DEFAULT_GOAL };
+}
 
 function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return EMPTY;
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || !("chapters" in parsed)) return EMPTY;
-    const chapters: ProgressState["chapters"] = {};
-    for (const [id, value] of Object.entries(parsed.chapters ?? {})) {
-      const entry = value as Partial<ChapterProgress> | null;
-      chapters[id] = {
-        studied: entry?.studied === true,
-        solved: Array.isArray(entry?.solved) ? entry.solved : [],
-        failed: Array.isArray(entry?.failed) ? entry.failed : [],
-      };
-    }
-    return { chapters };
+    return (raw && parseProgress(raw, dayKey())) || EMPTY;
   } catch {
     return EMPTY;
   }
@@ -63,6 +129,52 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+/** Estado tras resolver un ejercicio. `clean`: sin fallos ni ayudas; deja de estar pendiente. */
+export function withSolved(
+  current: ProgressState,
+  chapterId: string,
+  key: string,
+  clean: boolean,
+  today: string,
+): ProgressState {
+  const chapter = current.chapters[chapterId] ?? NEW_CHAPTER;
+  const log = current.days[today] ?? { done: 0, clean: 0 };
+  return {
+    ...current,
+    chapters: {
+      ...current.chapters,
+      [chapterId]: {
+        ...chapter,
+        solved: chapter.solved.includes(key) ? chapter.solved : [...chapter.solved, key],
+        failed: clean ? chapter.failed.filter((item) => item !== key) : chapter.failed,
+      },
+    },
+    cards: { ...current.cards, [key]: reviewed(current.cards[key], clean, today) },
+    days: { ...current.days, [today]: { done: log.done + 1, clean: log.clean + (clean ? 1 : 0) } },
+  };
+}
+
+/** Estado tras fallar un ejercicio o mirar su solución. */
+export function withFailed(
+  current: ProgressState,
+  chapterId: string,
+  key: string,
+  today: string,
+): ProgressState {
+  const chapter = current.chapters[chapterId] ?? NEW_CHAPTER;
+  return {
+    ...current,
+    chapters: {
+      ...current.chapters,
+      [chapterId]: {
+        ...chapter,
+        failed: chapter.failed.includes(key) ? chapter.failed : [...chapter.failed, key],
+      },
+    },
+    cards: { ...current.cards, [key]: lapsed(current.cards[key], today) },
+  };
+}
+
 export function useProgress() {
   const snapshot = useSyncExternalStore(subscribe, () => state, () => state);
 
@@ -70,36 +182,32 @@ export function useProgress() {
     const current = state.chapters[chapterId] ?? NEW_CHAPTER;
     if (current.studied) return;
     commit({
+      ...state,
       chapters: { ...state.chapters, [chapterId]: { ...current, studied: true } },
     });
   }, []);
 
-  /** `clean` indica que se resolvió sin fallos ni ayudas: deja de estar pendiente de repaso. */
-  const markSolved = useCallback((chapterId: string, drillKey: string, clean: boolean) => {
-    const current = state.chapters[chapterId] ?? NEW_CHAPTER;
-    const solved = current.solved.includes(drillKey) ? current.solved : [...current.solved, drillKey];
-    const failed =
-      clean && current.failed.includes(drillKey)
-        ? current.failed.filter((key) => key !== drillKey)
-        : current.failed;
-    if (solved === current.solved && failed === current.failed) return;
-    commit({ chapters: { ...state.chapters, [chapterId]: { ...current, solved, failed } } });
+  const markSolved = useCallback((chapterId: string, key: string, clean: boolean) => {
+    commit(withSolved(state, chapterId, key, clean, dayKey()));
   }, []);
 
-  const markFailed = useCallback((chapterId: string, drillKey: string) => {
-    const current = state.chapters[chapterId] ?? NEW_CHAPTER;
-    if (current.failed.includes(drillKey)) return;
-    commit({
-      chapters: {
-        ...state.chapters,
-        [chapterId]: { ...current, failed: [...current.failed, drillKey] },
-      },
-    });
+  const markFailed = useCallback((chapterId: string, key: string) => {
+    commit(withFailed(state, chapterId, key, dayKey()));
+  }, []);
+
+  const setGoal = useCallback((goal: number) => commit({ ...state, goal }), []);
+
+  /** Sustituye el progreso por el de una copia. Devuelve falso si el texto no es una copia válida. */
+  const restore = useCallback((raw: string) => {
+    const next = parseProgress(raw, dayKey());
+    if (!next) return false;
+    commit(next);
+    return true;
   }, []);
 
   const reset = useCallback(() => commit(EMPTY), []);
 
-  return { progress: snapshot, markStudied, markSolved, markFailed, reset };
+  return { progress: snapshot, markStudied, markSolved, markFailed, setGoal, restore, reset };
 }
 
 export function xpOf(progress: ProgressState): number {

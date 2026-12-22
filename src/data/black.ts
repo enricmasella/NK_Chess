@@ -2,8 +2,8 @@ import { course } from "./course";
 
 export const BLACK_COURSES = [
   course({
-    id: "dutch-gotham",
-    name: "The Gotham Dutch",
+    id: "dutch-classical",
+    name: "Holandesa clásica",
     category: "black",
     side: "black",
     levels: ["beginner", "intermediate"],
@@ -35,8 +35,8 @@ export const BLACK_COURSES = [
             "...Qh5, ...Ng4 y ...Bd8 con ...e5: ataque contra h2 con el centro sostenido.",
           ],
           trans: [
-            "...d5 y ...c6 llevan al Muro de piedra (curso The Stonewall Dutch)",
-            "...g6 y ...Bg7 llevan a la Leningrado (curso The Leningrad Dutch)",
+            "...d5 y ...c6 llevan al Muro de piedra (curso Holandesa Stonewall: el muro)",
+            "...g6 y ...Bg7 llevan a la Leningrado (curso Holandesa Leningrado)",
           ],
           traps: [
             [
@@ -118,7 +118,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "kid",
-    name: "King's Indian Defense",
+    name: "India de Rey: ataque con ...f5",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -164,7 +164,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "owen",
-    name: "Owen's Defense (e6 b6)",
+    name: "Defensa Owen: ...b6 contra todo",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -199,7 +199,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "stonewall",
-    name: "The Stonewall Dutch",
+    name: "Holandesa Stonewall: el muro",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -234,7 +234,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "leningrad",
-    name: "The Leningrad Dutch",
+    name: "Holandesa Leningrado",
     category: "black",
     side: "black",
     levels: ["advanced"],
@@ -269,7 +269,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "dutch-sidelines",
-    name: "Dutch Defense Sidelines",
+    name: "Holandesa: gambito Staunton y ...Be7",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -324,7 +324,7 @@ export const BLACK_COURSES = [
             "...Ne4, ...Nd7 y ...Qe8-h5; el alfil de c8 sale por b7 o por d7-e8-h5.",
           ],
           trans: [
-            "Con ...d6 en lugar de ...d5 es la Holandesa clásica (curso The Gotham Dutch)",
+            "Con ...d6 en lugar de ...d5 es la Holandesa clásica (curso Holandesa clásica)",
             "Con el alfil en d6 es la versión moderna del Muro de piedra",
           ],
           sources: [
@@ -343,7 +343,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "caro-kann",
-    name: "Caro-Kann Defense",
+    name: "Caro-Kann: repertorio sólido",
     category: "black",
     side: "black",
     levels: ["beginner", "intermediate", "advanced"],
@@ -400,7 +400,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "caro-bonus",
-    name: "Caro-Kann Bonus Lines",
+    name: "Caro-Kann contra 2.Nf3 y 2.c4",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -435,7 +435,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "grunfeld",
-    name: "The Grunfeld Defense",
+    name: "Grünfeld: atacar el centro",
     category: "black",
     side: "black",
     levels: ["advanced"],
@@ -470,7 +470,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "scandi",
-    name: "Scandinavian Defense",
+    name: "Escandinava: ...d5 desde el principio",
     category: "black",
     side: "black",
     levels: ["beginner", "intermediate"],
@@ -515,15 +515,15 @@ export const BLACK_COURSES = [
     ],
   }),
   course({
-    id: "gotham-gambit",
-    name: "The Gotham Gambit",
+    id: "petrov-stafford",
+    name: "Petrov y Stafford con negras",
     category: "black",
     side: "black",
     levels: ["intermediate"],
     elo: "900–2000",
     tags: ["Petrov", "Stafford", "1...e5"],
     summary:
-      "El Petrov para negras: las dos líneas principales tras 3.Nxe5 d6 y el gambito Stafford como arma sorpresa. «Gotham Gambit» es el nombre del catálogo de referencia, no el de una apertura reconocida.",
+      "El Petrov para negras: las dos líneas principales tras 3.Nxe5 d6 y el gambito Stafford como arma sorpresa.",
     chapters: [
       [
         "Contra 5.Nc3: el ataque Nimzowitsch",
@@ -578,7 +578,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "jaenisch",
-    name: "The Jaenisch Gambit",
+    name: "Española Jaenisch: 3...f5",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -704,7 +704,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "budapest",
-    name: "The Budapest Gambit",
+    name: "Budapest: ...e5 contra 1.d4",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -765,7 +765,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "englund",
-    name: "The Englund Gambit",
+    name: "Englund: trampas y refutación",
     category: "black",
     side: "black",
     levels: ["beginner"],
@@ -874,7 +874,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "traxler",
-    name: "Traxler Counterattack",
+    name: "Traxler: contraataque sobre f2",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -902,7 +902,7 @@ export const BLACK_COURSES = [
           ],
           trans: [
             "5.Nxf7 es el capítulo 3",
-            "4...d5 en lugar de 4...Bc5 lleva al curso The Fried Liver Attack",
+            "4...d5 en lugar de 4...Bc5 lleva al curso Fegatello: sacrificio en f7",
           ],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
@@ -988,7 +988,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "alekhine",
-    name: "Alekhine's Defense",
+    name: "Alekhine: provocar el centro",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1023,7 +1023,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "albin",
-    name: "The Albin Countergambit",
+    name: "Albin: la cuña en d4",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1142,7 +1142,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "four-knights-sicilian",
-    name: "Four Knights Sicilian",
+    name: "Siciliana de los Cuatro Caballos",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1217,7 +1217,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "anti-sicilian-black",
-    name: "Anti-Sicilians For Black",
+    name: "Siciliana: Alapin, Morra y Rossolimo",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1263,7 +1263,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "qgd",
-    name: "Queen's Gambit Declined",
+    name: "Gambito de Dama rehusado",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -1309,7 +1309,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "dragon",
-    name: "The Sicilian Dragon",
+    name: "Siciliana Dragón",
     category: "black",
     side: "black",
     levels: ["intermediate", "advanced"],
@@ -1355,7 +1355,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "modern",
-    name: "The Modern Defense",
+    name: "Moderna: ...g6 flexible",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1390,7 +1390,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "beefeater",
-    name: "The Beefeater Defense",
+    name: "Beefeater: ...Bxc3 y ...f5",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1473,7 +1473,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "czech-benoni",
-    name: "The Czech Benoni",
+    name: "Benoni Checa: el centro cerrado",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1508,7 +1508,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "qga",
-    name: "Queen's Gambit Accepted",
+    name: "Gambito de Dama aceptado",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1543,7 +1543,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "portuguese",
-    name: "The Portuguese Gambit",
+    name: "Escandinava Portuguesa e Islandesa",
     category: "black",
     side: "black",
     levels: ["intermediate"],
@@ -1578,7 +1578,7 @@ export const BLACK_COURSES = [
   }),
   course({
     id: "d4-sidelines-black",
-    name: "d4 Sidelines For Black",
+    name: "Contra el Londres y la Trompowsky",
     category: "black",
     side: "black",
     levels: ["intermediate"],

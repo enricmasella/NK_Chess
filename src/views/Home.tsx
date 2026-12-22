@@ -11,7 +11,7 @@ const LEVEL_TEXT: Record<string, string> = {
 };
 
 // Protocolos destacados para el flujo editorial
-const FEATURED_IDS = ["fried-liver", "dutch-gotham", "smith-morra", "vienna", "dragon", "ruy-lopez"];
+const FEATURED_IDS = ["fried-liver", "dutch-classical", "smith-morra", "vienna", "dragon", "ruy-lopez"];
 
 interface BoardStudy {
   id: string;

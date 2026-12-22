@@ -10,6 +10,7 @@ const NAV_ITEMS: Array<{ id: string; label: string; href: string; also?: string[
   { id: "play", label: "jugar", href: "#/play" },
   { id: "courses", label: "cursos", href: "#/cursos", also: ["course", "chapter", "path"] },
   { id: "train", label: "entrenar", href: "#/train" },
+  { id: "games", label: "partidas", href: "#/partidas" },
   { id: "progress", label: "progreso", href: "#/progreso" },
   { id: "terminal", label: "terminal", href: "#/terminal" },
 ];

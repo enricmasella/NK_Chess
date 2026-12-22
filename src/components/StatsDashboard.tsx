@@ -1,5 +1,7 @@
 import { COURSES, STATS } from "../data";
+import { dueDrills } from "../lib/drills";
 import { courseProgress, useProgress } from "../lib/progress";
+import { dayKey } from "../lib/schedule";
 
 /** Resumen del progreso y acceso directo al curso que quedó a medias. */
 export function StatsDashboard() {
@@ -8,6 +10,8 @@ export function StatsDashboard() {
   const studied = chapters.filter((chapter) => chapter.studied).length;
   const solved = chapters.reduce((total, chapter) => total + chapter.solved.length, 0);
   const percent = Math.round((studied / STATS.chapters) * 100);
+
+  const due = dueDrills(progress, dayKey()).length;
 
   const current = COURSES.find((course) => {
     const done = courseProgress(progress, course.chapters.map((chapter) => chapter.id));
@@ -30,6 +34,11 @@ export function StatsDashboard() {
         <span>
           <strong>{percent}%</strong> completado
         </span>
+        {due > 0 && (
+          <a className="btn" href="#/train">
+            Repasar hoy ({due})
+          </a>
+        )}
         {current && next && (
           <a className="btn primary" href={`#/curso/${current.id}/${next.id}`}>
             Continuar: {next.title}

@@ -3,7 +3,7 @@ import { course } from "./course";
 export const WHITE_COURSES = [
   course({
     id: "vienna",
-    name: "1.e4 Part 1: The Vienna",
+    name: "Vienesa: ataque desde la jugada dos",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -172,7 +172,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "dark-vienna",
-    name: "The Dark Vienna",
+    name: "La trampa vienesa 4.Qh5",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -268,7 +268,7 @@ export const WHITE_COURSES = [
     ],
   }),
   course({    id: "london",
-    name: "The London System",
+    name: "Sistema Londres a fondo",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -415,7 +415,7 @@ export const WHITE_COURSES = [
 
   }),
   course({    id: "kings-knight",
-    name: "King's Knight Opening",
+    name: "2.Nf3 contra Petrov y Philidor",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -520,7 +520,7 @@ export const WHITE_COURSES = [
 
   }),
   course({    id: "larsen",
-    name: "Larsen's Opening: 1.b3",
+    name: "La Larsen: control desde b2",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -629,7 +629,7 @@ export const WHITE_COURSES = [
 
   }),
   course({    id: "english",
-    name: "The English Opening",
+    name: "Inglesa: el centro desde el flanco",
     category: "white",
     side: "white",
     levels: ["intermediate", "advanced"],
@@ -726,7 +726,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "scotch",
-    name: "The Scotch Game",
+    name: "Escocesa: abrir el centro pronto",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -844,7 +844,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "italian-aggressive",
-    name: "Aggressive Italian Game",
+    name: "Italiana: gambitos y Max Lange",
     category: "white",
     side: "white",
     levels: ["intermediate", "advanced"],
@@ -969,7 +969,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "ruy-lopez",
-    name: "Aggressive Ruy Lopez",
+    name: "Española: presión y centro",
     category: "white",
     side: "white",
     levels: ["intermediate", "advanced"],
@@ -1089,7 +1089,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "danish",
-    name: "The Danish Gambit",
+    name: "Gambitos Danés y Göring",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -1208,7 +1208,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "e4-sicilian",
-    name: "1.e4 Part 2: Sicilian",
+    name: "Siciliana: el gambito de flanco 2.a3",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -1321,7 +1321,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "e4-parts3",
-    name: "1.e4 Part 3: Caro etc",
+    name: "1.e4 contra Caro-Kann, Francesa y Pirc",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -1449,7 +1449,7 @@ export const WHITE_COURSES = [
     ],
   }),
   course({    id: "trompowsky",
-    name: "The Trompowsky Attack",
+    name: "Trompowsky: el alfil sale primero",
     category: "white",
     side: "white",
     levels: ["intermediate", "advanced"],
@@ -1561,7 +1561,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "smith-morra",
-    name: "The Smith-Morra Gambit",
+    name: "Smith-Morra: un peón por desarrollo",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -1657,7 +1657,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "ponziani",
-    name: "The Ponziani",
+    name: "Ponziani: centro con c3 y d4",
     category: "white",
     side: "white",
     levels: ["beginner"],
@@ -1778,7 +1778,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "hillbilly",
-    name: "The Hillbilly Attack",
+    name: "Caro-Kann con 2.Bc4",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -1839,7 +1839,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "alapin",
-    name: "The Alapin Sicilian",
+    name: "Siciliana Alapin: 2.c3",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -1954,7 +1954,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "fried-liver",
-    name: "The Fried Liver Attack",
+    name: "Fegatello: sacrificio en f7",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -1982,7 +1982,7 @@ export const WHITE_COURSES = [
             [
               "4.d4 en lugar de 4.Ng5",
               "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5",
-              "Si no quieres depender del sacrificio, 4.d4 lleva al Max Lange del curso Aggressive Italian Game.",
+              "Si no quieres depender del sacrificio, 4.d4 lleva al Max Lange del curso Italiana: gambitos y Max Lange.",
             ],
           ],
           keys: [11, 15],
@@ -2030,7 +2030,7 @@ export const WHITE_COURSES = [
             "d5 y Re1 para abrir líneas contra el rey y recuperar el material de e4.",
             "Tomar en c3 con el alfil, responder a d5 con ...Bf6 y enrocar.",
           ],
-          trans: ["Es la misma posición que el capítulo 1 del curso Italian Center Attack"],
+          trans: ["Es la misma posición que el capítulo 1 del curso Italiana: del Giuoco Piano al Evans"],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
             ["database", "Chess Cloud Database (chessdb.cn)", "https://www.chessdb.cn/"],
@@ -2043,7 +2043,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "italian-center",
-    name: "Italian Center Attack",
+    name: "Italiana: del Giuoco Piano al Evans",
     category: "white",
     side: "white",
     levels: ["beginner", "intermediate"],
@@ -2089,7 +2089,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "bird",
-    name: "The Bird Opening",
+    name: "Apertura Bird: 1.f4",
     category: "white",
     side: "white",
     levels: ["intermediate", "advanced"],
@@ -2135,7 +2135,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "b3-french",
-    name: "The b3 French",
+    name: "Francesa con b3",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -2226,7 +2226,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "b3-sicilian",
-    name: "The b3 Sicilian",
+    name: "Siciliana con b3",
     category: "white",
     side: "white",
     levels: ["intermediate"],
@@ -2338,7 +2338,7 @@ export const WHITE_COURSES = [
   }),
   course({
     id: "anti-sicilian-white",
-    name: "Anti-Sicilian For White",
+    name: "Siciliana abierta con blancas",
     category: "white",
     side: "white",
     levels: ["intermediate"],

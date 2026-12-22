@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { COURSES, STATS } from "../data";
+import { COURSES, searchCourses, STATS } from "../data";
 import { ENGINE_NAME } from "../lib/chessEngine";
+import { dueDrills } from "../lib/drills";
 import { useProgress, xpOf } from "../lib/progress";
+import { dayKey, streak } from "../lib/schedule";
 
 interface HistoryItem {
   cmd: string;
@@ -50,6 +52,12 @@ export function TerminalView() {
             <span style={{ color: "var(--text-muted)" }}>Muestra esta lista de comandos.</span>
             <span style={{ color: "var(--text)" }}>courses</span>
             <span style={{ color: "var(--text-muted)" }}>Muestra estadísticas y muestras del catálogo.</span>
+            <span style={{ color: "var(--text)" }}>search texto</span>
+            <span style={{ color: "var(--text-muted)" }}>Busca cursos por nombre, tema o capítulo.</span>
+            <span style={{ color: "var(--text)" }}>train</span>
+            <span style={{ color: "var(--text-muted)" }}>Abre la sesión de entrenamiento de hoy.</span>
+            <span style={{ color: "var(--text)" }}>games</span>
+            <span style={{ color: "var(--text-muted)" }}>Compara tus partidas con los cursos.</span>
             <span style={{ color: "var(--text)" }}>status</span>
             <span style={{ color: "var(--text-muted)" }}>Motor, catálogo y progreso guardado.</span>
             <span style={{ color: "var(--text)" }}>random</span>
@@ -84,9 +92,41 @@ export function TerminalView() {
             <div>MOTOR: {ENGINE_NAME} (WebAssembly, en este navegador)</div>
             <div>CATÁLOGO: {STATS.lines} líneas, {STATS.plies} jugadas</div>
             <div>PROGRESO: {xpOf(progress)} XP guardados en este navegador</div>
+            <div>
+              ENTRENAMIENTO: {dueDrills(progress, dayKey()).length} por repasar, racha de{" "}
+              {streak(progress.days, dayKey())} días
+            </div>
           </div>
         );
         break;
+
+      case "search": {
+        const query = parts.slice(1).join(" ");
+        const found = query ? searchCourses(query, "all") : [];
+        output = !query ? (
+          <div>Escribe qué buscas, por ejemplo: search siciliana</div>
+        ) : found.length === 0 ? (
+          <div>Ningún curso coincide con "{query}".</div>
+        ) : (
+          <div>
+            {found.slice(0, 10).map((c) => (
+              <div key={c.id}>
+                • <a href={`#/curso/${c.id}`} style={{ textDecoration: "underline" }}>{c.name}</a> [{c.elo}]
+              </div>
+            ))}
+            {found.length > 10 && <div>...y {found.length - 10} más. Afina la búsqueda.</div>}
+          </div>
+        );
+        break;
+      }
+
+      case "train":
+        window.location.hash = "#/train";
+        return;
+
+      case "games":
+        window.location.hash = "#/partidas";
+        return;
 
       case "random": {
         const rand = COURSES[Math.floor(Math.random() * COURSES.length)];

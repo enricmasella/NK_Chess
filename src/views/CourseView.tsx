@@ -1,4 +1,5 @@
 import { CATEGORY_LABEL, LEVEL_LABEL } from "../data";
+import { drillsOf } from "../lib/drills";
 import type { Course } from "../data/types";
 import { courseProgress, useProgress } from "../lib/progress";
 
@@ -12,6 +13,9 @@ export function CourseView({ course }: { course: Course }) {
     (total, chapter) => total + 1 + (chapter.alternatives?.length ?? 0),
     0,
   );
+
+  const drills = course.chapters.map((chapter) => drillsOf(course, chapter).length);
+  const totalDrills = drills.reduce((total, count) => total + count, 0);
 
   const nextChapter =
     course.chapters.find((chapter) => !progress.chapters[chapter.id]?.studied) ?? course.chapters[0];
@@ -58,6 +62,10 @@ export function CourseView({ course }: { course: Course }) {
               <dd>{lines}</dd>
             </div>
             <div>
+              <dt>Ejercicios</dt>
+              <dd>{totalDrills}</dd>
+            </div>
+            <div>
               <dt>Completado</dt>
               <dd>{percent}%</dd>
             </div>
@@ -73,6 +81,16 @@ export function CourseView({ course }: { course: Course }) {
             >
               {percent === 100 ? "Repasar curso" : percent > 0 ? "Continuar" : "Empezar curso"}
             </a>
+          )}
+          {totalDrills > 0 && (
+            <div className="course-train">
+              <a className="btn" href={`#/train/libre/${course.id}`}>
+                Ejercicios
+              </a>
+              <a className="btn" href={`#/train/linea/${course.id}`}>
+                Línea completa
+              </a>
+            </div>
           )}
         </aside>
       </header>
