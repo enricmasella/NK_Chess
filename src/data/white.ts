@@ -61,7 +61,7 @@ export const WHITE_COURSES = [
             [
               "3...exf4 (aceptar el gambito)",
               "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Be7",
-              "Si el negro acepta y juega ...d5, la partida transpone al Gambito de Rey aceptado: el blanco tiene la columna f y el negro el peón de más.",
+              "Si el negro acepta y juega ...d5, la partida transpone al Gambito de Rey aceptado, con igualdad. Es más fuerte 4.e5, la variante siguiente.",
             ],
             [
               "3...exf4 4.e5 (la refutación práctica)",
@@ -502,8 +502,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "...d5 en lugar de ...Bd6",
-              "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Nf3",
-              "El negro cierra la diagonal con ...Bd7 y prepara ...e4. Motor: 0,15 para el negro, la única línea del capítulo en la que el negro está algo mejor.",
+              "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5",
+              "El negro defiende el caballo, pero no el peón: tras cambiar en c6 cae e5 y el blanco tiene un peón de más (cerca de +0,9). Lo correcto es ...Bd6.",
             ],
           ],
           plans: [
@@ -1133,8 +1133,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "3...d5 antes de ...cxb4",
-              "e4 c5 a3 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 Bc4 e6 O-O Be7",
-              "Si el negro golpea el centro primero, la partida va al capítulo 3: dama a d8, Nc3 y Bc4 contra la dama expuesta.",
+              "e4 c5 a3 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 d4 cxd4 Qxd4 Qxd4 Nxd4",
+              "Si el negro golpea el centro primero, la partida va al capítulo 3. Con la dama en d8, d4 abre el centro y el blanco llega a un final con más desarrollo.",
             ],
             [
               "2...g6: doble fianchetto blanco",
@@ -1193,8 +1193,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "4...Qd6 en lugar de ...Qd8",
-              "e4 c5 a3 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 Bg4 Be2",
-              "La dama en d6 se expone a d4 y Be3: el motor da +0,9 al blanco. Por eso la principal es ...Qd8.",
+              "e4 c5 a3 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nb5 Qb6 dxc5",
+              "La dama en d6 se expone a d4 y Nb5: si el negro desarrolla con ...Nf6, el caballo gana tiempos y material. Por eso la principal es ...Qd8.",
             ],
             [
               "5.d3 (versión sólida)",
@@ -1287,8 +1287,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "6.Nf3 en lugar de 6.f3",
-              "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 Nf3 b5 O-O-O",
-              "La misma idea sin debilitar e3: el blanco enroca largo y juega Bh6.",
+              "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 Nf3 b5 Bd3 Nbd7",
+              "Desarrollo sin debilitar e3: Bd3 protege e4, frena ...b4 y deja elegir el enroque según lo que haga el negro.",
             ],
           ],
           keys: [11],
@@ -1494,9 +1494,9 @@ export const WHITE_COURSES = [
         {
           alts: [
             [
-              "5.Nf3 sin recuperar d4",
-              "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 Nf3 Nf6 Be2 Nc6",
-              "El blanco no recupera d4 de inmediato: Be2, Nc3 y presión sobre d4. Motor: +0,16, igualdad.",
+              "5.Nf3 antes de recuperar d4",
+              "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 Nf3 Nf6 cxd4 e6 Nc3",
+              "El blanco desarrolla primero y recupera d4 en la jugada siguiente. Nc3 gana un tiempo sobre la dama. Posición cómoda, cerca de la igualdad.",
             ],
           ],
           keys: [9],
@@ -1667,8 +1667,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "3...Nf6 sin ...d5",
-              "e4 c6 Bc4 Nf6 Nc3 d5 Bb3 dxe4 Nge2",
-              "Si el negro desarrolla antes de ocupar el centro, Nge2 recupera e4 y el blanco conserva la iniciativa.",
+              "e4 c6 Bc4 Nf6 e5 d5 Bb3 Nfd7 d4",
+              "Si el negro desarrolla antes de ocupar el centro, e5 gana espacio con tiempo sobre el caballo y d4 lo sostiene.",
             ],
           ],
           keys: [7],
@@ -1802,14 +1802,19 @@ export const WHITE_COURSES = [
     chapters: [
       [
         "Nxf7: el sacrificio y su defensa exacta",
-        "El caballo en g5 ataca f7 y el rey negro acaba en el centro, pero la defensa moderna es 8...Ncb4: si 9.a3, ...Nxc2+ obliga a Kd1 y el negro tiene contrajuego en vez de perder. El motor da igualdad (0,0): el ataque es práctico, no una ventaja. Si el negro se defiende con ...Nce7, en cambio, el blanco gana.",
-        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ncb4 a3 Nxc2+ Kd1 Nd4",
+        "El caballo en g5 ataca f7 y el rey negro acaba en el centro. La mejor defensa es 8...Ncb4, que sostiene d5. El blanco no debe tener prisa: 9.O-O y d4 abren el centro y mantienen el ataque (+0,8). La codiciosa 9.a3 pierde toda la ventaja.",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ncb4 O-O c6 d4 Qf6",
         {
           alts: [
             [
+              "9.a3? (la jugada codiciosa)",
+              "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ncb4 a3 Nxc2+ Kd1 Nxa1",
+              "Echar el caballo parece natural, pero ...Nxc2+ obliga a Kd1 y cae la torre de a1: la ventaja pasa al negro.",
+            ],
+            [
               "8...Nce7 (la defensa floja)",
               "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nce7 d4",
-              "Con ...Nce7 el blanco queda ganando (+2,5): es el error que castiga el Fried Liver y el que se ve en partidas rápidas.",
+              "Con ...Nce7 el blanco queda claramente mejor (cerca de +1,7): es el error que castiga el Fried Liver y el que se ve en partidas rápidas.",
             ],
             [
               "4.d4 en lugar de 4.Ng5",
@@ -1964,8 +1969,8 @@ export const WHITE_COURSES = [
           alts: [
             [
               "5...Bd7 sin ...Qb6",
-              "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 b3 cxd4 cxd4",
-              "Si la dama no presiona b3, el blanco desarrolla Be2 y Bb2 con aún menos riesgo; la posición es simétrica y cómoda.",
+              "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Nge7 O-O",
+              "Si la dama no ataca b2, no hace falta b3: Be2 y enroque corto son más precisos y mantienen una pequeña ventaja.",
             ],
           ],
           keys: [7, 11],

@@ -1,229 +1,162 @@
-export interface MultiplayerGameState {
+/**
+ * Partidas entre dos pestañas o ventanas del mismo navegador.
+ *
+ * La sala vive en localStorage y cada cambio avisa a las demás pestañas mediante el
+ * evento `storage`. No hay servidor: dos dispositivos distintos no pueden verse.
+ */
+import { gameFromHistory, gameResult } from "./game";
+
+export type Color = "w" | "b";
+
+export interface Room {
   roomId: string;
-  creatorSide: "w" | "b";
-  fen: string;
+  creatorSide: Color;
   history: string[];
   lastMove: { from: string; to: string } | null;
-  turn: "w" | "b";
-  whiteTime: number; // segundos restantes
-  blackTime: number;
-  status: "waiting" | "active" | "checkmate" | "draw" | "resigned" | "timeout";
-  winner: "w" | "b" | "draw" | null;
-  drawOffer: "w" | "b" | null;
-  connectedPlayers: number;
+  /** Segundos que le quedaban a cada bando al empezar el turno actual. */
+  clocks: Record<Color, number>;
+  /** Momento (ms) en que empezó el turno actual. `null` hasta que entra el rival. */
+  turnStartedAt: number | null;
+  status: "waiting" | "active" | "finished";
+  winner: Color | null;
+  reason: string | null;
+  drawOffer: Color | null;
+  createdAt: number;
 }
 
-export type MultiplayerMessage =
-  | { type: "JOIN_ROOM"; roomId: string; clientId: string }
-  | { type: "ROOM_STATE"; state: MultiplayerGameState }
-  | { type: "MAKE_MOVE"; roomId: string; from: string; to: string; promotion?: string; fen: string; history: string[] }
-  | { type: "OFFER_DRAW"; roomId: string; fromSide: "w" | "b" }
-  | { type: "ACCEPT_DRAW"; roomId: string }
-  | { type: "RESIGN"; roomId: string; side: "w" | "b" };
-
-const CHANNEL_NAME = "nk_chess_multiplayer_bus";
 const STORAGE_PREFIX = "nk_chess_room_";
+const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
 
-export class MultiplayerClient {
-  private channel: BroadcastChannel | null = null;
-  private onStateChange: ((state: MultiplayerGameState) => void) | null = null;
-  private currentRoomId: string | null = null;
-  public clientId: string;
+export const other = (side: Color): Color => (side === "w" ? "b" : "w");
+export const turnOf = (room: Room): Color => (room.history.length % 2 === 0 ? "w" : "b");
 
-  constructor() {
-    this.clientId = "user_" + Math.random().toString(36).substring(2, 9);
-    if (typeof window !== "undefined" && "BroadcastChannel" in window) {
-      this.channel = new BroadcastChannel(CHANNEL_NAME);
-      this.channel.onmessage = (event: MessageEvent<MultiplayerMessage>) => {
-        this.handleMessage(event.data);
-      };
-    }
+export function newRoom(roomId: string, creatorSide: Color, minutes: number, now: number): Room {
+  return {
+    roomId,
+    creatorSide,
+    history: [],
+    lastMove: null,
+    clocks: { w: minutes * 60, b: minutes * 60 },
+    turnStartedAt: null,
+    status: "waiting",
+    winner: null,
+    reason: null,
+    drawOffer: null,
+    createdAt: now,
+  };
+}
 
-    if (typeof window !== "undefined") {
-      window.addEventListener("storage", (e) => {
-        if (e.key && e.key.startsWith(STORAGE_PREFIX) && e.newValue) {
-          try {
-            const state = JSON.parse(e.newValue) as MultiplayerGameState;
-            if (this.currentRoomId && state.roomId === this.currentRoomId) {
-              this.onStateChange?.(state);
-            }
-          } catch {
-            // Ignore malformed storage events
-          }
-        }
-      });
-    }
+/** Segundos que le quedan a cada bando en el instante `now`. */
+export function clocksAt(room: Room, now: number): Record<Color, number> {
+  if (room.status !== "active" || room.turnStartedAt === null) return room.clocks;
+  const turn = turnOf(room);
+  const elapsed = Math.max(0, (now - room.turnStartedAt) / 1000);
+  return { ...room.clocks, [turn]: Math.max(0, room.clocks[turn] - elapsed) };
+}
+
+function finish(room: Room, winner: Color | null, reason: string, now: number): Room {
+  return {
+    ...room,
+    clocks: clocksAt(room, now),
+    turnStartedAt: null,
+    status: "finished",
+    winner,
+    reason,
+    drawOffer: null,
+  };
+}
+
+export function join(room: Room, now: number): Room | null {
+  return room.status === "waiting" ? { ...room, status: "active", turnStartedAt: now } : null;
+}
+
+export function expire(room: Room, now: number): Room {
+  const turn = turnOf(room);
+  if (room.status !== "active" || clocksAt(room, now)[turn] > 0) return room;
+  const winner = other(turn);
+  return finish(room, winner, `Tiempo agotado: ganan las ${winner === "w" ? "blancas" : "negras"}`, now);
+}
+
+/** Aplica una jugada en SAN. Devuelve la misma sala si no es legal o no es el turno de `side`. */
+export function play(room: Room, side: Color, san: string, now: number): Room {
+  const current = expire(room, now);
+  if (current.status !== "active" || turnOf(current) !== side) return current;
+  const chess = gameFromHistory(current.history);
+  let move;
+  try {
+    move = chess.move(san);
+  } catch {
+    return current;
   }
+  const next: Room = {
+    ...current,
+    clocks: clocksAt(current, now),
+    history: [...current.history, move.san],
+    lastMove: { from: move.from, to: move.to },
+    turnStartedAt: now,
+    // Mover rechaza la oferta del rival; la propia sigue en pie.
+    drawOffer: current.drawOffer === side ? side : null,
+  };
+  const result = gameResult(chess);
+  return result ? finish(next, result.winner, result.reason, now) : next;
+}
 
-  public subscribe(callback: (state: MultiplayerGameState) => void): () => void {
-    this.onStateChange = callback;
-    return () => {
-      this.onStateChange = null;
-    };
+export function resign(room: Room, side: Color, now: number): Room {
+  if (room.status !== "active") return room;
+  return finish(room, other(side), `Abandono: ganan las ${side === "w" ? "negras" : "blancas"}`, now);
+}
+
+/** Ofrece tablas, o las acepta si el rival ya las había ofrecido. */
+export function offerDraw(room: Room, side: Color, now: number): Room {
+  if (room.status !== "active") return room;
+  if (room.drawOffer === other(side)) return finish(room, null, "Tablas de mutuo acuerdo", now);
+  return { ...room, drawOffer: side };
+}
+
+const keyOf = (roomId: string) => `${STORAGE_PREFIX}${roomId}`;
+
+function parseRoom(raw: string | null): Room | null {
+  if (!raw) return null;
+  try {
+    const room = JSON.parse(raw) as Room;
+    return Array.isArray(room.history) && room.clocks ? room : null;
+  } catch {
+    return null;
   }
+}
 
-  public createRoom(creatorSide: "w" | "b" = "w", initialTimeMinutes: number = 10): MultiplayerGameState {
-    const code = Math.floor(1000 + Math.random() * 9000).toString();
-    const roomId = `NK-${code}`;
-    this.currentRoomId = roomId;
+export function readRoom(roomId: string): Room | null {
+  return parseRoom(localStorage.getItem(keyOf(roomId)));
+}
 
-    const initialState: MultiplayerGameState = {
-      roomId,
-      creatorSide,
-      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-      history: [],
-      lastMove: null,
-      turn: "w",
-      whiteTime: initialTimeMinutes * 60,
-      blackTime: initialTimeMinutes * 60,
-      status: "waiting",
-      winner: null,
-      drawOffer: null,
-      connectedPlayers: 1,
-    };
+export function saveRoom(room: Room): void {
+  localStorage.setItem(keyOf(room.roomId), JSON.stringify(room));
+}
 
-    this.saveState(initialState);
-    return initialState;
+/** Crea una sala con un código libre y borra las que llevan más de un día guardadas. */
+export function createRoom(creatorSide: Color, minutes: number): Room {
+  const now = Date.now();
+  for (const key of Object.keys(localStorage)) {
+    if (!key.startsWith(STORAGE_PREFIX)) continue;
+    const old = parseRoom(localStorage.getItem(key));
+    if (!old || now - old.createdAt > ROOM_TTL_MS) localStorage.removeItem(key);
   }
+  let roomId: string;
+  do {
+    roomId = `NK-${Math.floor(1000 + Math.random() * 9000)}`;
+  } while (localStorage.getItem(keyOf(roomId)));
+  const room = newRoom(roomId, creatorSide, minutes, now);
+  saveRoom(room);
+  return room;
+}
 
-  public joinRoom(roomId: string): MultiplayerGameState | null {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${roomId}`);
-    if (!raw) return null;
-    this.currentRoomId = roomId;
-    const state = JSON.parse(raw) as MultiplayerGameState;
-    state.connectedPlayers = 2;
-    state.status = "active";
-    this.saveState(state);
-    this.broadcast({ type: "JOIN_ROOM", roomId, clientId: this.clientId });
-    return state;
-  }
-
-  public getRoom(roomId: string): MultiplayerGameState | null {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${roomId}`);
-    if (!raw) return null;
-    try {
-      return JSON.parse(raw) as MultiplayerGameState;
-    } catch {
-      return null;
-    }
-  }
-
-  public sendMove(from: string, to: string, promotion: string | undefined, newFen: string, history: string[]): void {
-    if (!this.currentRoomId) return;
-    const state = this.getRoom(this.currentRoomId);
-    if (!state) return;
-
-    state.fen = newFen;
-    state.history = history;
-    state.lastMove = { from, to };
-    state.turn = state.turn === "w" ? "b" : "w";
-    this.saveState(state);
-
-    this.broadcast({
-      type: "MAKE_MOVE",
-      roomId: this.currentRoomId,
-      from,
-      to,
-      promotion,
-      fen: newFen,
-      history,
-    });
-  }
-
-  public resign(side: "w" | "b"): void {
-    if (!this.currentRoomId) return;
-    const state = this.getRoom(this.currentRoomId);
-    if (!state) return;
-    state.status = "resigned";
-    state.winner = side === "w" ? "b" : "w";
-    this.saveState(state);
-    this.broadcast({ type: "RESIGN", roomId: this.currentRoomId, side });
-  }
-
-  public offerDraw(side: "w" | "b"): void {
-    if (!this.currentRoomId) return;
-    const state = this.getRoom(this.currentRoomId);
-    if (!state) return;
-    state.drawOffer = side;
-    this.saveState(state);
-    this.broadcast({ type: "OFFER_DRAW", roomId: this.currentRoomId, fromSide: side });
-  }
-
-  public acceptDraw(): void {
-    if (!this.currentRoomId) return;
-    const state = this.getRoom(this.currentRoomId);
-    if (!state) return;
-    state.status = "draw";
-    state.winner = "draw";
-    state.drawOffer = null;
-    this.saveState(state);
-    this.broadcast({ type: "ACCEPT_DRAW", roomId: this.currentRoomId });
-  }
-
-  private saveState(state: MultiplayerGameState): void {
-    try {
-      localStorage.setItem(`${STORAGE_PREFIX}${state.roomId}`, JSON.stringify(state));
-    } catch {
-      // Storage quota or blocked
-    }
-    this.onStateChange?.(state);
-    this.broadcast({ type: "ROOM_STATE", state });
-  }
-
-  private broadcast(message: MultiplayerMessage): void {
-    try {
-      this.channel?.postMessage(message);
-    } catch {
-      // Ignored
-    }
-  }
-
-  private handleMessage(msg: MultiplayerMessage): void {
-    if (!this.currentRoomId || ("roomId" in msg && msg.roomId !== this.currentRoomId)) return;
-
-    if (msg.type === "ROOM_STATE") {
-      this.onStateChange?.(msg.state);
-    } else if (msg.type === "JOIN_ROOM") {
-      const state = this.getRoom(this.currentRoomId);
-      if (state) {
-        state.connectedPlayers = 2;
-        state.status = "active";
-        this.saveState(state);
-      }
-    } else if (msg.type === "MAKE_MOVE") {
-      const state = this.getRoom(this.currentRoomId);
-      if (state) {
-        state.fen = msg.fen;
-        state.history = msg.history;
-        state.lastMove = { from: msg.from, to: msg.to };
-        state.turn = state.turn === "w" ? "b" : "w";
-        this.saveState(state);
-      }
-    } else if (msg.type === "OFFER_DRAW") {
-      const state = this.getRoom(this.currentRoomId);
-      if (state) {
-        state.drawOffer = msg.fromSide;
-        this.saveState(state);
-      }
-    } else if (msg.type === "ACCEPT_DRAW") {
-      const state = this.getRoom(this.currentRoomId);
-      if (state) {
-        state.status = "draw";
-        state.winner = "draw";
-        state.drawOffer = null;
-        this.saveState(state);
-      }
-    } else if (msg.type === "RESIGN") {
-      const state = this.getRoom(this.currentRoomId);
-      if (state) {
-        state.status = "resigned";
-        state.winner = msg.side === "w" ? "b" : "w";
-        this.saveState(state);
-      }
-    }
-  }
-
-  public destroy(): void {
-    this.channel?.close();
-  }
+/** Avisa cuando otra pestaña cambia la sala. */
+export function watchRoom(roomId: string, onChange: (room: Room) => void): () => void {
+  const listener = (event: StorageEvent) => {
+    if (event.key !== keyOf(roomId)) return;
+    const room = parseRoom(event.newValue);
+    if (room) onChange(room);
+  };
+  window.addEventListener("storage", listener);
+  return () => window.removeEventListener("storage", listener);
 }

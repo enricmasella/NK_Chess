@@ -1,4 +1,12 @@
 import { Chess, type Move } from "chess.js";
+import {
+  centipawnLoss,
+  classifyLoss,
+  explainVerdict,
+  parseInfo,
+  type EngineScore,
+  type MoveClassification,
+} from "./analysis";
 
 export type BotDifficulty = "Muy fácil" | "Fácil" | "Intermedio" | "Avanzado" | "Experto" | "Máximo";
 
@@ -9,8 +17,8 @@ export interface BotProfile {
   difficulty: BotDifficulty;
   style: string;
   description: string;
-  depth: number;
-  blunderRate: number; // Probabilidad 0.0 - 1.0 de cometer imprecisión
+  /** Probabilidad 0-1 de jugar al azar. Stockfish no baja de 1320 Elo por sí solo. */
+  blunderRate: number;
 }
 
 export const BOTS: BotProfile[] = [
@@ -19,9 +27,8 @@ export const BOTS: BotProfile[] = [
     name: "01 — Novato",
     elo: 400,
     difficulty: "Muy fácil",
-    style: "Caótico / Impulsivo",
-    description: "Mueve sin plan definido. Cuelga piezas frecuentemente y no calcula amenazas a 1 jugada.",
-    depth: 1,
+    style: "Caótico",
+    description: "Juega al azar casi la mitad de las veces. Cuelga piezas con frecuencia.",
     blunderRate: 0.45,
   },
   {
@@ -29,9 +36,8 @@ export const BOTS: BotProfile[] = [
     name: "02 — Principiante",
     elo: 600,
     difficulty: "Muy fácil",
-    style: "Pasivo",
-    description: "Desarrollo elemental. Cede material ante capturas directas y descuida su rey.",
-    depth: 1,
+    style: "Despistado",
+    description: "Una de cada tres jugadas no tiene plan. Descuida su rey.",
     blunderRate: 0.32,
   },
   {
@@ -39,9 +45,8 @@ export const BOTS: BotProfile[] = [
     name: "03 — Aficionado",
     elo: 800,
     difficulty: "Fácil",
-    style: "Básico",
-    description: "Respeta principios básicos de apertura pero comete errores tácticos de dos jugadas.",
-    depth: 2,
+    style: "Irregular",
+    description: "Alterna jugadas razonables con errores de una jugada.",
     blunderRate: 0.22,
   },
   {
@@ -49,9 +54,8 @@ export const BOTS: BotProfile[] = [
     name: "04 — Aprendiz",
     elo: 1000,
     difficulty: "Fácil",
-    style: "Agresivo lineal",
-    description: "Captura piezas desprotegidas y busca jaques directos, pero olvida la defensa.",
-    depth: 2,
+    style: "Básico",
+    description: "Captura lo que dejas suelto, pero todavía regala alguna pieza.",
     blunderRate: 0.14,
   },
   {
@@ -60,29 +64,26 @@ export const BOTS: BotProfile[] = [
     elo: 1200,
     difficulty: "Intermedio",
     style: "Equilibrado",
-    description: "Enroca rápido, disputa el centro y no regala piezas con facilidad en la apertura.",
-    depth: 3,
-    blunderRate: 0.07,
+    description: "Se desarrolla bien y rara vez regala material.",
+    blunderRate: 0.06,
   },
   {
     id: "bot-06",
     name: "06 — Estratega",
     elo: 1400,
     difficulty: "Intermedio",
-    style: "Posicional",
-    description: "Busca casillas fuertes para sus caballos y aprovecha columnas abiertas con torres.",
-    depth: 3,
-    blunderRate: 0.03,
+    style: "Sólido",
+    description: "No regala piezas. Hay que ganarle con un plan.",
+    blunderRate: 0,
   },
   {
     id: "bot-07",
     name: "07 — Táctico",
     elo: 1600,
     difficulty: "Avanzado",
-    style: "Táctico / Dinámico",
-    description: "Especialista en clavadas, tenedores y ataques calculados hacia la posición del rey.",
-    depth: 4,
-    blunderRate: 0.01,
+    style: "Táctico",
+    description: "Ve clavadas y horquillas sencillas. Castiga las piezas sueltas.",
+    blunderRate: 0,
   },
   {
     id: "bot-08",
@@ -90,9 +91,8 @@ export const BOTS: BotProfile[] = [
     elo: 1800,
     difficulty: "Avanzado",
     style: "Castigador",
-    description: "Castiga severamente imprecisiones de desarrollo y posee buena técnica de finales.",
-    depth: 4,
-    blunderRate: 0.0,
+    description: "Aprovecha los errores de apertura y convierte bien los finales.",
+    blunderRate: 0,
   },
   {
     id: "bot-09",
@@ -100,349 +100,181 @@ export const BOTS: BotProfile[] = [
     elo: 2100,
     difficulty: "Experto",
     style: "Universal",
-    description: "Profundidad táctica sólida, armonía de piezas y dominación de estructuras de peones.",
-    depth: 5,
-    blunderRate: 0.0,
+    description: "Calcula varias jugadas y casi no comete errores.",
+    blunderRate: 0,
   },
   {
     id: "bot-10",
     name: "10 — Élite",
     elo: 2500,
     difficulty: "Máximo",
-    style: "Stockfish Implacable",
-    description: "Cálculo táctico sin concesiones. Detección inmediata de cualquier fallo posicional.",
-    depth: 6,
-    blunderRate: 0.0,
+    style: "Implacable",
+    description: "Nivel de gran maestro. Un solo error suele bastarle.",
+    blunderRate: 0,
   },
 ];
 
-// Valores de piezas en centipeones
-const PIECE_VALUES: Record<string, number> = {
-  p: 100,
-  n: 320,
-  b: 330,
-  r: 500,
-  q: 900,
-  k: 20000,
-};
+export const ENGINE_NAME = "Stockfish 19";
+const ANALYSIS_DEPTH = 14;
+/** Mínimo que admite la opción UCI_Elo de Stockfish 19. */
+const MIN_UCI_ELO = 1320;
+const LOAD_TIMEOUT_MS = 30_000;
+const SEARCH_TIMEOUT_MS = 20_000;
 
-// Tablas de valores posicionales por casilla (desde perspectiva blanca)
-const PAWN_TABLE: readonly number[] = [
-  0,  0,  0,  0,  0,  0,  0,  0,
-  50, 50, 50, 50, 50, 50, 50, 50,
-  10, 10, 20, 30, 30, 20, 10, 10,
-   5,  5, 10, 25, 25, 10,  5,  5,
-   0,  0,  0, 20, 20,  0,  0,  0,
-   5, -5,-10,  0,  0,-10, -5,  5,
-   5, 10, 10,-20,-20, 10, 10,  5,
-   0,  0,  0,  0,  0,  0,  0,  0,
-];
-
-const KNIGHT_TABLE: readonly number[] = [
-  -50,-40,-30,-30,-30,-30,-40,-50,
-  -40,-20,  0,  0,  0,  0,-20,-40,
-  -30,  0, 10, 15, 15, 10,  0,-30,
-  -30,  5, 15, 20, 20, 15,  5,-30,
-  -30,  0, 15, 20, 20, 15,  0,-30,
-  -30,  5, 10, 15, 15, 10,  5,-30,
-  -40,-20,  0,  5,  5,  0,-20,-40,
-  -50,-40,-30,-30,-30,-30,-40,-50,
-];
-
-const BISHOP_TABLE: readonly number[] = [
-  -20,-10,-10,-10,-10,-10,-10,-20,
-  -10,  0,  0,  0,  0,  0,  0,-10,
-  -10,  0,  5, 10, 10,  5,  0,-10,
-  -10,  5,  5, 10, 10,  5,  5,-10,
-  -10,  0, 10, 10, 10, 10,  0,-10,
-  -10, 10, 10, 10, 10, 10, 10,-10,
-  -10,  5,  0,  0,  0,  0,  5,-10,
-  -20,-10,-10,-10,-10,-10,-10,-20,
-];
-
-const ROOK_TABLE: readonly number[] = [
-  0,  0,  0,  0,  0,  0,  0,  0,
-  5, 10, 10, 10, 10, 10, 10,  5,
- -5,  0,  0,  0,  0,  0,  0, -5,
- -5,  0,  0,  0,  0,  0,  0, -5,
- -5,  0,  0,  0,  0,  0,  0, -5,
- -5,  0,  0,  0,  0,  0,  0, -5,
- -5,  0,  0,  0,  0,  0,  0, -5,
-  0,  0,  0,  5,  5,  0,  0,  0,
-];
-
-const QUEEN_TABLE: readonly number[] = [
-  -20,-10,-10, -5, -5,-10,-10,-20,
-  -10,  0,  0,  0,  0,  0,  0,-10,
-  -10,  0,  5,  5,  5,  5,  0,-10,
-   -5,  0,  5,  5,  5,  5,  0, -5,
-    0,  0,  5,  5,  5,  5,  0, -5,
-  -10,  5,  5,  5,  5,  5,  0,-10,
-  -10,  0,  5,  0,  0,  0,  0,-10,
-  -20,-10,-10, -5, -5,-10,-10,-20,
-];
-
-const KING_TABLE: readonly number[] = [
-  -30,-40,-40,-50,-50,-40,-40,-30,
-  -30,-40,-40,-50,-50,-40,-40,-30,
-  -30,-40,-40,-50,-50,-40,-40,-30,
-  -30,-40,-40,-50,-50,-40,-40,-30,
-  -20,-30,-30,-40,-40,-30,-30,-20,
-  -10,-20,-20,-20,-20,-20,-20,-10,
-   20, 20,  0,  0,  0,  0, 20, 20,
-   20, 30, 10,  0,  0, 10, 30, 20,
-];
-
-/**
- * Evalúa estáticamente una posición desde el punto de vista de las Blancas en centipeones.
- * Positivo = ventaja blanca, Negativo = ventaja negra.
- */
-export function evaluateBoard(chess: Chess): number {
-  if (chess.isCheckmate()) {
-    return chess.turn() === "w" ? -30000 : 30000;
-  }
-  if (chess.isDraw()) {
-    return 0;
-  }
-
-  let score = 0;
-  const board = chess.board();
-
-  for (let r = 0; r < 8; r++) {
-    const row = board[r];
-    if (!row) continue;
-    for (let c = 0; c < 8; c++) {
-      const piece = row[c];
-      if (!piece) continue;
-
-      const val = PIECE_VALUES[piece.type] ?? 0;
-      let posVal = 0;
-      const idx = r * 8 + c;
-      const flipIdx = (7 - r) * 8 + c;
-
-      if (piece.type === "p") {
-        posVal = (piece.color === "w" ? PAWN_TABLE[idx] : PAWN_TABLE[flipIdx]) ?? 0;
-      } else if (piece.type === "n") {
-        posVal = (piece.color === "w" ? KNIGHT_TABLE[idx] : KNIGHT_TABLE[flipIdx]) ?? 0;
-      } else if (piece.type === "b") {
-        posVal = (piece.color === "w" ? BISHOP_TABLE[idx] : BISHOP_TABLE[flipIdx]) ?? 0;
-      } else if (piece.type === "r") {
-        posVal = (piece.color === "w" ? ROOK_TABLE[idx] : ROOK_TABLE[flipIdx]) ?? 0;
-      } else if (piece.type === "q") {
-        posVal = (piece.color === "w" ? QUEEN_TABLE[idx] : QUEEN_TABLE[flipIdx]) ?? 0;
-      } else if (piece.type === "k") {
-        posVal = (piece.color === "w" ? KING_TABLE[idx] : KING_TABLE[flipIdx]) ?? 0;
-      }
-
-      const total = val + posVal;
-      score += piece.color === "w" ? total : -total;
-    }
-  }
-
-  return score;
+interface SearchResult {
+  bestmove: string | null;
+  score: EngineScore;
 }
 
-/**
- * Búsqueda de quietud (Quiescence Search) para resolver capturas pendientes
- */
-function quiescence(chess: Chess, alpha: number, beta: number, depth: number): number {
-  const standPat = evaluateBoard(chess) * (chess.turn() === "w" ? 1 : -1);
-  if (depth === 0) return standPat;
-  if (standPat >= beta) return beta;
-  if (alpha < standPat) alpha = standPat;
+/** Cliente UCI mínimo sobre un Web Worker. Atiende las búsquedas de una en una. */
+class StockfishClient {
+  private worker: Worker | null = null;
+  private ready: Promise<void> | null = null;
+  private queue: Promise<unknown> = Promise.resolve();
+  private onLine: ((line: string) => void) | null = null;
+  private onFail: ((error: Error) => void) | null = null;
 
-  const captures = chess.moves({ verbose: true }).filter((m) => m.captured);
-  for (const move of captures) {
-    chess.move(move);
-    const score = -quiescence(chess, -beta, -alpha, depth - 1);
-    chess.undo();
-
-    if (score >= beta) return beta;
-    if (score > alpha) alpha = score;
-  }
-  return alpha;
-}
-
-/**
- * Minimax con poda Alpha-Beta para cálculo táctico de los bots
- */
-function minimax(
-  chess: Chess,
-  depth: number,
-  alpha: number,
-  beta: number,
-  isMaximizing: boolean
-): { score: number; bestMove?: Move } {
-  if (depth === 0 || chess.isGameOver()) {
-    const sideFactor = chess.turn() === "w" ? 1 : -1;
-    const qScore = quiescence(chess, alpha, beta, 2) * sideFactor;
-    return { score: qScore };
+  load(): Promise<void> {
+    this.ready ??= this.start().catch((error: unknown) => {
+      this.dispose();
+      throw error;
+    });
+    return this.ready;
   }
 
-  const moves = chess.moves({ verbose: true });
-  if (moves.length === 0) {
-    return { score: evaluateBoard(chess) };
+  private async start() {
+    const url = new URL(
+      `${import.meta.env.BASE_URL}engine/stockfish-19-lite-single.js`,
+      document.baseURI,
+    );
+    const worker = new Worker(url);
+    this.worker = worker;
+    worker.onmessage = (event: MessageEvent<unknown>) => {
+      if (typeof event.data === "string") this.onLine?.(event.data);
+    };
+    worker.onerror = () => this.fail(new Error("El motor se ha detenido"));
+    await this.exchange(["uci"], (line) => line === "uciok", LOAD_TIMEOUT_MS);
+    await this.exchange(["isready"], (line) => line === "readyok", LOAD_TIMEOUT_MS);
   }
 
-  // Ordenar jugadas: capturas y jaques primero para optimizar la poda
-  moves.sort((a, b) => {
-    const scoreA = (a.captured ? 100 : 0) + (a.san.includes("+") ? 50 : 0);
-    const scoreB = (b.captured ? 100 : 0) + (b.san.includes("+") ? 50 : 0);
-    return scoreB - scoreA;
-  });
+  private fail(error: Error) {
+    const reject = this.onFail;
+    this.dispose();
+    reject?.(error);
+  }
 
-  const firstMove = moves[0];
-  if (!firstMove) return { score: evaluateBoard(chess) };
+  private dispose() {
+    this.worker?.terminate();
+    this.worker = null;
+    this.ready = null;
+    this.onLine = null;
+    this.onFail = null;
+  }
 
-  let bestMove: Move = firstMove;
+  /** Envía comandos y espera hasta la línea que cumple `done`. */
+  private exchange(commands: string[], done: (line: string) => boolean, timeoutMs: number) {
+    return new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => this.fail(new Error("El motor no responde")), timeoutMs);
+      this.onFail = (error) => {
+        clearTimeout(timer);
+        reject(error);
+      };
+      this.onLine = (line) => {
+        if (!done(line)) return;
+        clearTimeout(timer);
+        this.onLine = null;
+        this.onFail = null;
+        resolve();
+      };
+      for (const command of commands) this.worker?.postMessage(command);
+    });
+  }
 
-  if (isMaximizing) {
-    let maxEval = -Infinity;
-    for (const move of moves) {
-      chess.move(move);
-      const evaluation = minimax(chess, depth - 1, alpha, beta, false).score;
-      chess.undo();
-
-      if (evaluation > maxEval) {
-        maxEval = evaluation;
-        bestMove = move;
-      }
-      alpha = Math.max(alpha, evaluation);
-      if (beta <= alpha) break;
-    }
-    return { score: maxEval, bestMove };
-  } else {
-    let minEval = Infinity;
-    for (const move of moves) {
-      chess.move(move);
-      const evaluation = minimax(chess, depth - 1, alpha, beta, true).score;
-      chess.undo();
-
-      if (evaluation < minEval) {
-        minEval = evaluation;
-        bestMove = move;
-      }
-      beta = Math.min(beta, evaluation);
-      if (beta <= alpha) break;
-    }
-    return { score: minEval, bestMove };
+  search(fen: string, go: string, options: Record<string, string | number>): Promise<SearchResult> {
+    const run = async (): Promise<SearchResult> => {
+      await this.load();
+      const turn = fen.split(" ")[1] === "b" ? "b" : "w";
+      let bestmove: string | null = null;
+      let score: EngineScore = { cp: 0, mate: null };
+      const setup = Object.entries(options).map(([name, value]) => `setoption name ${name} value ${value}`);
+      await this.exchange(
+        [...setup, `position fen ${fen}`, `go ${go}`],
+        (line) => {
+          const info = parseInfo(line, turn);
+          if (info) score = info.score;
+          if (!line.startsWith("bestmove")) return false;
+          const move = line.split(/\s+/)[1];
+          bestmove = move && move !== "(none)" ? move : null;
+          return true;
+        },
+        SEARCH_TIMEOUT_MS,
+      );
+      return { bestmove, score };
+    };
+    const result = this.queue.then(run, run);
+    this.queue = result.catch(() => undefined);
+    return result;
   }
 }
 
-/**
- * Calcula la mejor jugada para un bot según su perfil y nivel Elo
- */
-export function getBotMove(fen: string, bot: BotProfile): { move: Move; evalCp: number } | null {
+const engine = new StockfishClient();
+
+/** Descarga y arranca el motor. Rechaza si el navegador no puede ejecutarlo. */
+export function loadEngine(): Promise<void> {
+  return engine.load();
+}
+
+const fromUci = (uci: string) => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+
+/** Jugada del bot. Devuelve null si no hay jugadas legales. */
+export async function getBotMove(fen: string, bot: BotProfile): Promise<Move | null> {
   const chess = new Chess(fen);
   const moves = chess.moves({ verbose: true });
   if (moves.length === 0) return null;
-
-  const isWhite = chess.turn() === "w";
-  const defaultMove = moves[0]!;
-
-  // Inyección de errores para bots de menor nivel
-  if (Math.random() < bot.blunderRate && moves.length > 1) {
-    const randomIndex = Math.floor(Math.random() * moves.length);
-    const blunderedMove = moves[randomIndex] ?? defaultMove;
-    chess.move(blunderedMove);
-    const evalCp = evaluateBoard(chess);
-    chess.undo();
-    return { move: blunderedMove, evalCp };
+  if (Math.random() < bot.blunderRate) {
+    return moves[Math.floor(Math.random() * moves.length)] ?? null;
   }
-
-  // Cálculo por minimax con profundidad según bot
-  const result = minimax(
-    chess,
-    bot.depth,
-    -Infinity,
-    Infinity,
-    isWhite
-  );
-
-  const chosenMove = result.bestMove ?? defaultMove;
-  return {
-    move: chosenMove,
-    evalCp: result.score,
-  };
+  const result = await engine.search(fen, "movetime 400", {
+    UCI_LimitStrength: "true",
+    UCI_Elo: Math.max(MIN_UCI_ELO, bot.elo),
+  });
+  return result.bestmove ? chess.move(fromUci(result.bestmove)) : null;
 }
-
-export type MoveClassification = "BEST" | "EXCELLENT" | "GOOD" | "INACCURACY" | "MISTAKE" | "BLUNDER";
 
 export interface LiveCorrectionResult {
   classification: MoveClassification;
   centipawnLoss: number;
-  evalBefore: number;
-  evalAfter: number;
+  evalAfter: EngineScore;
   bestMove: { from: string; to: string; san: string };
-  playedMove: { from: string; to: string; san: string };
+  playedSan: string;
   explanation: string;
 }
 
-/**
- * Analiza en tiempo real la jugada ejecutada por el usuario comparándola con la mejor jugada del motor.
- */
-export function analyzeLiveMove(
-  beforeFen: string,
-  playedMove: { from: string; to: string; san: string; promotion?: string }
-): LiveCorrectionResult {
+function finalScore(chess: Chess): EngineScore | null {
+  if (chess.isCheckmate()) {
+    return chess.turn() === "w" ? { cp: -1000, mate: null } : { cp: 1000, mate: null };
+  }
+  return chess.isDraw() ? { cp: 0, mate: null } : null;
+}
+
+/** Compara la jugada del usuario con la mejor del motor, ambas a la misma profundidad. */
+export async function analyzeMove(beforeFen: string, san: string): Promise<LiveCorrectionResult> {
+  const full = { UCI_LimitStrength: "false" };
+  const before = await engine.search(beforeFen, `depth ${ANALYSIS_DEPTH}`, full);
   const chess = new Chess(beforeFen);
-  const turn = chess.turn();
-  const isWhite = turn === "w";
-  const legalMoves = chess.moves({ verbose: true });
-  const fallbackMove = legalMoves[0] ?? { from: playedMove.from, to: playedMove.to, san: playedMove.san };
-
-  // 1. Evaluar posición previa y encontrar mejor jugada
-  const bestSearch = minimax(chess, 3, -Infinity, Infinity, isWhite);
-  const bestMove = bestSearch.bestMove ?? fallbackMove;
-  const evalBefore = bestSearch.score;
-
-  // 2. Ejecutar la jugada jugada por el usuario y evaluar
-  try {
-    chess.move({ from: playedMove.from, to: playedMove.to, promotion: playedMove.promotion || "q" });
-  } catch {
-    // Si ya era el estado siguiente
-  }
-  const evalAfter = evaluateBoard(chess);
-
-  // 3. Pérdida de evaluación desde la perspectiva del jugador
-  const evalPlayerBefore = isWhite ? evalBefore : -evalBefore;
-  const evalPlayerAfter = isWhite ? evalAfter : -evalAfter;
-  const centipawnLoss = Math.max(0, evalPlayerBefore - evalPlayerAfter);
-
-  // 4. Clasificación según centipawn loss
-  let classification: MoveClassification = "BEST";
-  let explanation = "";
-
-  if (bestMove.from === playedMove.from && bestMove.to === playedMove.to) {
-    classification = "BEST";
-    explanation = "Jugada óptima de máxima precisión táctica y posicional.";
-  } else if (centipawnLoss <= 25) {
-    classification = "BEST";
-    explanation = "Excelente elección. Conserva la armonía de la posición.";
-  } else if (centipawnLoss <= 65) {
-    classification = "EXCELLENT";
-    explanation = "Muy sólida. Mantiene la ventaja y la iniciativa en el tablero.";
-  } else if (centipawnLoss <= 130) {
-    classification = "GOOD";
-    explanation = "Jugada correcta, aunque la alternativa recomendada presionaba con mayor precisión.";
-  } else if (centipawnLoss <= 260) {
-    classification = "INACCURACY";
-    explanation = `Imprecisión leve. La alternativa ${bestMove.san} ofrecía un control superior sobre casillas clave.`;
-  } else if (centipawnLoss <= 480) {
-    classification = "MISTAKE";
-    explanation = `Error táctico. Permite al rival contrarrestar la posición. La jugada crítica era ${bestMove.san}.`;
-  } else {
-    classification = "BLUNDER";
-    explanation = `Error grave. Cede material o iniciativa decisiva. La defensa obligada era ${bestMove.san}.`;
-  }
-
+  const mover = chess.turn();
+  const played = chess.move(san);
+  const best = before.bestmove ? new Chess(beforeFen).move(fromUci(before.bestmove)) : played;
+  const evalAfter =
+    finalScore(chess) ?? (await engine.search(chess.fen(), `depth ${ANALYSIS_DEPTH}`, full)).score;
+  const loss = centipawnLoss(before.score, evalAfter, mover);
+  const classification = classifyLoss(loss, best.san === played.san);
   return {
     classification,
-    centipawnLoss,
-    evalBefore,
+    centipawnLoss: classification === "BEST" ? 0 : loss,
     evalAfter,
-    bestMove: { from: bestMove.from, to: bestMove.to, san: bestMove.san },
-    playedMove,
-    explanation,
+    bestMove: { from: best.from, to: best.to, san: best.san },
+    playedSan: played.san,
+    explanation: explainVerdict(classification, best.san),
   };
 }

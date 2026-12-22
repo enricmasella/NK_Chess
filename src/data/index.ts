@@ -30,6 +30,10 @@ export function getChapter(courseId: string, chapterId: string) {
   return course && chapter ? { course, chapter } : undefined;
 }
 
+export function getPath(id: string): LearningPath | undefined {
+  return LEARNING_PATHS.find((path) => path.id === id);
+}
+
 export function searchCourses(query: string, category: Category | "all"): Course[] {
   const q = query.trim().toLowerCase();
   return COURSES.filter((course) => {
@@ -49,6 +53,15 @@ export const STATS = {
   lines: COURSES.reduce(
     (total, course) =>
       total + course.chapters.reduce((sum, chapter) => sum + 1 + (chapter.alternatives?.length ?? 0), 0),
+    0,
+  ),
+  /** Jugadas de todas las líneas y variantes. */
+  plies: COURSES.reduce(
+    (total, course) =>
+      total +
+      course.chapters
+        .flatMap((chapter) => [chapter.line, ...(chapter.alternatives ?? []).map((alt) => alt.line)])
+        .reduce((sum, line) => sum + line.trim().split(/\s+/).length, 0),
     0,
   ),
 };

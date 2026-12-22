@@ -84,7 +84,7 @@ export interface Drill {
   fen: string;
   /** Expected move in SAN. */
   answer: string;
-  /** Move number label, e.g. "12...". */
+  /** Número de jugada, p. ej. "jugada 12...". Nunca la respuesta. */
   label: string;
   chapterId: string;
   chapterTitle: string;

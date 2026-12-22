@@ -9,27 +9,12 @@
  *
  * Sale con código 1 si alguna comprobación falla.
  */
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { Chess } from "chess.js";
+import { importTs } from "./lib/tools.mjs";
 
-const OUT = ".tmp/data.mjs";
-mkdirSync(".tmp", { recursive: true });
-const bundle = (entry, out) =>
-  execFileSync(process.execPath, [
-    "node_modules/esbuild/bin/esbuild",
-    entry,
-    "--bundle",
-    "--format=esm",
-    "--platform=node",
-    "--outfile=" + out,
-  ], { stdio: "inherit" });
-
-bundle("src/data/index.ts", OUT);
-bundle("src/lib/chess.ts", ".tmp/chess.mjs");
-
-const { COURSES, STATS } = await import("../.tmp/data.mjs");
-const { chapterDrills } = await import("../.tmp/chess.mjs");
+const { COURSES, STATS, LEARNING_PATHS } = await importTs("src/data/index.ts", "data");
+const { chapterDrills } = await importTs("src/lib/chess.ts", "chess");
 const errors = [];
 let chapters = 0;
 let lines = 0;
@@ -128,6 +113,14 @@ for (const name of source) {
 }
 for (const course of COURSES) {
   if (!expected.has(normalize(course.name))) errors.push(`No está en la fuente: ${course.name}`);
+}
+
+// Las rutas de aprendizaje solo pueden enlazar cursos que existen.
+const courseIds = new Set(COURSES.map((course) => course.id));
+for (const path of LEARNING_PATHS) {
+  for (const id of path.courseIds) {
+    if (!courseIds.has(id)) errors.push(`Ruta ${path.title}: no existe el curso "${id}"`);
+  }
 }
 
 // Inventario.

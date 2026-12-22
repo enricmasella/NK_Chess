@@ -51,3 +51,6 @@ Comprobadas además: `5.Nbd2 f6` (Janowski, +1,10 blanco), `4.e4` (variante Spas
 - Wikipedia, *Albin Countergambit* — https://en.wikipedia.org/wiki/Albin_Countergambit
 - Chess Cloud Database — https://www.chessdb.cn/
 - Stockfish 19, profundidad 18 en todas las líneas del curso.
+
+> **Actualización 2026-12-22.** La igualdad en `5.a3 Bg4` dependía de `7.e3`; con `7.h3` el blanco
+> llega a +1,2 (Stockfish 19, red completa, profundidad 16). El capítulo pasa a `5...Nge7` y `...Ng6`.

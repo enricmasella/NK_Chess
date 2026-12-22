@@ -115,7 +115,7 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
             </g>
           </svg>
         )}
-        <span className="bar__clockZone">CET</span>
+        <span className="bar__clockZone">LOCAL</span>
         <i className="bar__clockMark" aria-hidden="true" />
         <span className="bar__clockTime">{timeStr || "00:00:00"}</span>
       </div>

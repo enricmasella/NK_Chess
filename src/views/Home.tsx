@@ -1,7 +1,8 @@
+import { Chess } from "chess.js";
 import { useState } from "react";
 import { AsciiSculpture } from "../components/AsciiSculpture";
-import { COURSES, LEARNING_PATHS } from "../data";
-import { useProgress, courseProgress } from "../lib/progress";
+import { CourseCard } from "../components/CourseCard";
+import { COURSES, LEARNING_PATHS, STATS } from "../data";
 
 const LEVEL_TEXT: Record<string, string> = {
   beginner: "Principiante",
@@ -10,98 +11,75 @@ const LEVEL_TEXT: Record<string, string> = {
 };
 
 // Protocolos destacados para el flujo editorial
-const FEATURED_IDS = ["fried-liver", "dutch-gotham", "smith-morra", "vienna", "sicilian-dragon", "ruy-lopez"];
+const FEATURED_IDS = ["fried-liver", "dutch-gotham", "smith-morra", "vienna", "dragon", "ruy-lopez"];
 
 interface BoardStudy {
   id: string;
   name: string;
+  courseId: string;
   moves: string[];
+  /** Stockfish 19 a profundidad 20 en la posición final. */
   evalScore: string;
   commentary: string;
-  boardAscii: string[];
 }
 
-const DEFAULT_STUDY: BoardStudy = {
-  id: "dragon",
-  name: "SICILIANA DRAGÓN",
-  moves: ["1.e4", "c5", "2.Nf3", "d6", "3.d4", "cxd4", "4.Nxd4", "Nf6", "5.Nc3", "g6"],
-  evalScore: "= (0.15)",
-  commentary: "El fianchetto en g7 desata el Dragón. La diagonal h8-a1 apunta directamente al flanco de dama blanco.",
-  boardAscii: [
-    "  +---+---+---+---+---+---+---+---+",
-    "8 | r | . | b | q | k | . | . | r |",
-    "7 | p | p | . | . | p | p | b | p |  <-- DRAGÓN: Alfil activo en g7",
-    "6 | . | . | n | p | . | n | p | . |      Tensión máxima en el centro",
-    "5 | . | . | . | . | . | . | . | . |      Presión en la columna c",
-    "4 | . | . | B | P | P | . | . | . |",
-    "3 | . | . | N | . | . | N | . | . |",
-    "2 | P | P | P | . | . | P | P | P |",
-    "1 | R | . | B | Q | K | . | . | R |",
-    "  +---+---+---+---+---+---+---+---+",
-    "    a   b   c   d   e   f   g   h  ",
-  ],
-};
-
-const TACTICAL_STUDIES: Record<string, BoardStudy> = {
-  dragon: DEFAULT_STUDY,
-  fried: {
+const TACTICAL_STUDIES: [BoardStudy, ...BoardStudy[]] = [
+  {
+    id: "dragon",
+    name: "SICILIANA DRAGÓN",
+    courseId: "dragon",
+    moves: ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "g6"],
+    evalScore: "+0.63",
+    commentary:
+      "Con ...g6 el negro prepara el fianchetto en g7. Desde ahí el alfil apunta al flanco de dama blanco.",
+  },
+  {
     id: "fried",
     name: "ATAQUE FRIED LIVER",
-    moves: ["1.e4", "e5", "2.Nf3", "Nc6", "3.Bc4", "Nf6", "4.Ng5", "d5", "5.exd5", "Nxd5", "6.Nxf7!"],
-    evalScore: "+1.65 (Stockfish 16.1)",
-    commentary: "El sacrificio de caballo en f7 destrona al rey negro. La dama y el alfil coordinan una cacería decisiva.",
-    boardAscii: [
-      "  +---+---+---+---+---+---+---+---+",
-      "8 | r | . | b | q | . | . | . | r |",
-      "7 | p | p | p | . | . | k | p | p |  <-- REY EXPUESTO EN f7 TRAS 6.Nxf7!",
-      "6 | . | . | . | . | . | . | . | . |      Ataque fulgurante con Df3+",
-      "5 | . | . | b | . | p | . | . | . |      Iniciativa táctica arrolladora",
-      "4 | . | . | B | . | . | . | . | . |",
-      "3 | . | . | . | . | . | Q | . | . |",
-      "2 | P | P | P | P | . | P | P | P |",
-      "1 | R | N | B | . | K | . | . | R |",
-      "  +---+---+---+---+---+---+---+---+",
-      "    a   b   c   d   e   f   g   h  ",
-    ],
+    courseId: "fried-liver",
+    moves: ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6", "Ng5", "d5", "exd5", "Nxd5", "Nxf7"],
+    evalScore: "+1.05",
+    commentary:
+      "El caballo se entrega en f7 para sacar al rey negro al centro. La dama llega a f3 con jaque.",
   },
-  vienna: {
+  {
     id: "vienna",
     name: "GAMBITO VIENA",
-    moves: ["1.e4", "e5", "2.Nc3", "Nf6", "3.f4", "d5", "4.fxe5", "Nxe4"],
-    evalScore: "+0.80 (Stockfish 16.1)",
-    commentary: "El golpe 3.f4 demuele la estructura negra. El caballo blanco en c3 apuntala el centro mientras se abre la columna f.",
-    boardAscii: [
-      "  +---+---+---+---+---+---+---+---+",
-      "8 | r | n | b | q | k | b | . | r |",
-      "7 | p | p | p | . | . | p | p | p |  <-- 3.f4 DESAFÍA EL CENTRO",
-      "6 | . | . | . | . | . | . | . | . |      Columna f semiabierta para la torre",
-      "5 | . | . | . | p | . | . | . | . |      Desarrollo dinámico acelerado",
-      "4 | . | . | . | . | P | P | . | . |",
-      "3 | . | . | N | . | . | . | . | . |",
-      "2 | P | P | P | P | . | . | P | P |",
-      "1 | R | . | B | Q | K | B | N | R |",
-      "  +---+---+---+---+---+---+---+---+",
-      "    a   b   c   d   e   f   g   h  ",
-    ],
+    courseId: "vienna",
+    moves: ["e4", "e5", "Nc3", "Nf6", "f4", "d5", "fxe5", "Nxe4"],
+    evalScore: "-0.13",
+    commentary:
+      "3.f4 abre la columna f y disputa el centro. El negro iguala si responde con 3...d5.",
   },
-};
+];
+
+/** Dibuja en ASCII la posición real tras las primeras `plies` jugadas. */
+function asciiBoard(moves: string[], plies: number): string {
+  const chess = new Chess();
+  for (const san of moves.slice(0, plies)) chess.move(san);
+  const border = `  +${"---+".repeat(8)}`;
+  const ranks = chess.board().map((rank, index) => {
+    const cells = rank.map((piece) =>
+      piece ? (piece.color === "w" ? piece.type.toUpperCase() : piece.type) : ".",
+    );
+    return `${8 - index} | ${cells.join(" | ")} |`;
+  });
+  return [border, ...ranks, border, "    a   b   c   d   e   f   g   h"].join("\n");
+}
 
 export function Home() {
-  const { progress } = useProgress();
-  const [activeStudy, setActiveStudy] = useState<string>("dragon");
-  const [stepIndex, setStepIndex] = useState<number>(3);
-
-  const study = TACTICAL_STUDIES[activeStudy] ?? DEFAULT_STUDY;
+  const [study, setStudy] = useState<BoardStudy>(TACTICAL_STUDIES[0]);
+  const [stepIndex, setStepIndex] = useState<number>(TACTICAL_STUDIES[0].moves.length - 1);
   const featuredCourses = COURSES.filter((c) => FEATURED_IDS.includes(c.id));
 
   return (
     <div className="stream-canvas">
       {/* Ticker Superior de Telemetría */}
       <div className="cyber-ticker">
-        <span className="ticker-badge">[LIVE]</span>
+        <span className="ticker-badge">[*]</span>
         <span>
-          NK_CHESS // 73 REPERTORIOS VERIFICADOS · MOTOR STOCKFISH 16.1 (PROFUNDIDAD 35) ·
-          SIN VÍDEOS · ENTRENAMIENTO ACTIVO INTERACTIVO · ARQUITECTURA MONOCROMO
+          NK_CHESS // {STATS.courses} CURSOS · {STATS.lines} LÍNEAS · STOCKFISH 19 EN TU NAVEGADOR · SIN VÍDEOS ·
+          SIN CUENTA
         </span>
       </div>
 
@@ -129,13 +107,13 @@ export function Home() {
 
               <p className="hero-lede">
                 Aprende ajedrez como se domina un lenguaje: <strong>decidiendo</strong>. Sin vídeos
-                de 40 minutos ni explicaciones pasivas. 73 repertorios completos analizados jugada a
-                jugada con Stockfish 16.1 donde cada imprecisión se refuta al instante.
+                de 40 minutos ni explicaciones pasivas. {STATS.courses} cursos con líneas
+                revisadas con Stockfish 19 y ejercicios que se corrigen al instante.
               </p>
 
               <div className="hero-actions">
                 <a href="#/cursos" className="btn-awwwards primary">
-                  <span>EXPLORAR 73 CURSOS</span>
+                  <span>EXPLORAR {STATS.courses} CURSOS</span>
                   <svg viewBox="0 0 10 10" fill="none" className="arrow-icon" aria-hidden="true">
                     <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" strokeWidth="1.5" />
                   </svg>
@@ -150,23 +128,23 @@ export function Home() {
 
               <div className="telemetry-bar">
                 <div className="telemetry-cell">
-                  <span className="t-label">REPERTORIOS</span>
-                  <span className="t-val">73</span>
+                  <span className="t-label">CURSOS</span>
+                  <span className="t-val">{STATS.courses}</span>
                 </div>
                 <div className="t-divider">/</div>
                 <div className="telemetry-cell">
                   <span className="t-label">CAPÍTULOS</span>
-                  <span className="t-val">181</span>
+                  <span className="t-val">{STATS.chapters}</span>
                 </div>
                 <div className="t-divider">/</div>
                 <div className="telemetry-cell">
-                  <span className="t-label">PLIES VERIFICADOS</span>
-                  <span className="t-val">3.976</span>
+                  <span className="t-label">JUGADAS</span>
+                  <span className="t-val">{STATS.plies.toLocaleString("es-ES", { useGrouping: true })}</span>
                 </div>
                 <div className="t-divider">/</div>
                 <div className="telemetry-cell">
                   <span className="t-label">MOTOR</span>
-                  <span className="t-val">STOCKFISH 16.1</span>
+                  <span className="t-val">STOCKFISH 19</span>
                 </div>
               </div>
             </div>
@@ -216,15 +194,15 @@ export function Home() {
             {/* Consola Interactiva del Estudio */}
             <div className="tactical-widget-box card-aw">
               <div className="widget-header">
-                <span className="widget-tag">// ESTUDIO TÁCTICO // STOCKFISH 16.1</span>
+                <span className="widget-tag">// ESTUDIO TÁCTICO // STOCKFISH 19</span>
                 <div className="study-tabs">
-                  {Object.values(TACTICAL_STUDIES).map((s) => (
+                  {TACTICAL_STUDIES.map((s) => (
                     <button
                       key={s.id}
-                      className={`s-tab ${activeStudy === s.id ? "active" : ""}`}
+                      className={`s-tab ${study.id === s.id ? "active" : ""}`}
                       onClick={() => {
-                        setActiveStudy(s.id);
-                        setStepIndex(3);
+                        setStudy(s);
+                        setStepIndex(s.moves.length - 1);
                       }}
                     >
                       {s.name}
@@ -235,7 +213,7 @@ export function Home() {
 
               {/* Tablero ASCII reactivo */}
               <pre className="ascii-board-display">
-                {study.boardAscii.join("\n")}
+                {asciiBoard(study.moves, stepIndex + 1)}
               </pre>
 
               {/* Línea de jugadas interactiva */}
@@ -249,7 +227,7 @@ export function Home() {
                       onClick={() => setStepIndex(idx)}
                       title={`Ver posición tras ${move}`}
                     >
-                      {move}
+                      {idx % 2 === 0 ? `${idx / 2 + 1}.${move}` : move}
                     </button>
                   ))}
                 </div>
@@ -258,10 +236,10 @@ export function Home() {
               <div className="widget-footer">
                 <div className="eval-pill">
                   <span className="eval-dot" />
-                  <span>EVAL: {study.evalScore}</span>
+                  <span>EVALUACIÓN FINAL: {study.evalScore}</span>
                 </div>
                 <span className="commentary-text">{study.commentary}</span>
-                <a href="#/cursos" className="study-link">
+                <a href={`#/curso/${study.courseId}`} className="study-link">
                   <span>ESTUDIAR CURSO COMPLETO</span>
                   <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
                     <path d="M6 3l6 5-6 5V3z" />
@@ -276,7 +254,7 @@ export function Home() {
             BLOQUE 3: PROTOCOLOS EMBLEMÁTICOS (BLOQUE 1: 1.e4 Y LÍNEAS MAESTRAS)
             ==================================================================== */}
         <div className="flow-block catalog-flow">
-          <div className="stream-spine-marker">03 // PROTOCOLOS SELECCIONADOS</div>
+          <div className="stream-spine-marker">03 // CURSOS SELECCIONADOS</div>
 
           <div className="flow-header">
             <div>
@@ -284,7 +262,7 @@ export function Home() {
               <h2 className="flow-title">BLOQUE 1: LÍNEAS MAESTRAS Y 1.e4</h2>
             </div>
             <a href="#/cursos" className="see-more-link">
-              <span>VER CATÁLOGO COMPLETO (73 PROTOCOLOS)</span>
+              <span>VER CATÁLOGO COMPLETO ({STATS.courses} CURSOS)</span>
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M6 3l6 5-6 5V3z" />
               </svg>
@@ -292,44 +270,9 @@ export function Home() {
           </div>
 
           <div className="grid">
-            {featuredCourses.map((course) => {
-              const percent = courseProgress(
-                progress,
-                course.chapters.map((ch) => ch.id),
-              );
-              return (
-                <a className="card card-aw" key={course.id} href={`#/curso/${course.id}`}>
-                  <div className="card-top">
-                    <span>
-                      {course.category === "white"
-                        ? "Blancas"
-                        : course.category === "black"
-                          ? "Negras"
-                          : "Habilidades"}
-                    </span>
-                    <span className="dot" />
-                    <span>
-                      {course.stage === "endgame"
-                        ? "Final"
-                        : course.stage === "middlegame"
-                          ? "Medio juego"
-                          : "Apertura"}
-                    </span>
-                  </div>
-                  <h3>{course.name}</h3>
-                  <p>{course.summary}</p>
-                  <div className="card-foot">
-                    <span>
-                      {course.chapters.length} cap. · {course.elo}
-                    </span>
-                    <span>{LEVEL_TEXT[course.levels[0] ?? "beginner"]}</span>
-                  </div>
-                  <div className="progress-track" aria-hidden="true">
-                    <div className="progress-fill" style={{ width: `${percent}%` }} />
-                  </div>
-                </a>
-              );
-            })}
+            {featuredCourses.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
           </div>
         </div>
 
@@ -344,7 +287,7 @@ export function Home() {
               <span className="mono-sub">// PLANES DE ESTUDIO INTEGRADOS</span>
               <h2 className="flow-title">MATRICES DE MAESTRÍA</h2>
             </div>
-            <span className="mono-label">[4 REPERTORIOS COMPLETOS]</span>
+            <span className="mono-label">[{LEARNING_PATHS.length} RUTAS]</span>
           </div>
 
           <div className="grid">
@@ -363,9 +306,9 @@ export function Home() {
                 <p>{path.description}</p>
                 <div className="card-foot" style={{ marginTop: "1.2rem" }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-                    {path.courseIds.length} PROTOCOLOS VINCULADOS
+                    {path.courseIds.length} CURSOS
                   </span>
-                  <a href="#/cursos" className="inline-arrow-link">
+                  <a href={`#/ruta/${path.id}`} className="inline-arrow-link">
                     <span>INICIAR RUTA</span>
                     <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
                       <path d="M6 3l6 5-6 5V3z" />
@@ -403,10 +346,10 @@ export function Home() {
             <div className="principle-card card-aw">
               <span className="principle-num">02</span>
               <div className="corner-mark top-right">+</div>
-              <h3>CERTIFICACIÓN STOCKFISH 16.1</h3>
+              <h3>REVISIÓN CON STOCKFISH 19</h3>
               <p>
-                Cada variante y ejercicio ha sido verificado con el motor de referencia mundial a
-                profundidad de torneo. Cero jugadas dudosas o recomendaciones engañosas.
+                Las líneas principales pasan por el motor a profundidad 16. Las jugadas que el
+                motor discute, como las de muchos gambitos, quedan anotadas en la auditoría.
               </p>
             </div>
             <div className="principle-card card-aw">
@@ -423,7 +366,7 @@ export function Home() {
               <div className="corner-mark top-right">+</div>
               <h3>DOMINIO DEL REPERTORIO</h3>
               <p>
-                73 protocolos completos diseñados para que sepas exactamente qué responder en cada
+                {STATS.courses} cursos pensados para que sepas exactamente qué responder en cada
                 fase de la partida: desde la primera jugada hasta el final de torres.
               </p>
             </div>
@@ -456,7 +399,7 @@ export function Home() {
                 Comienza ahora tu entrenamiento táctico con el catálogo completo de repertorios.
               </p>
               <a href="#/cursos" className="btn-awwwards primary" style={{ display: "inline-flex" }}>
-                <span>ACCEDER AL CATÁLOGO (73 CURSOS)</span>
+                <span>ACCEDER AL CATÁLOGO ({STATS.courses} CURSOS)</span>
                 <svg viewBox="0 0 10 10" fill="none" className="arrow-icon" aria-hidden="true">
                   <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" strokeWidth="1.5" />
                 </svg>

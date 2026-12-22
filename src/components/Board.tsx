@@ -2,18 +2,16 @@ import { Chess } from "chess.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Side } from "../data/types";
 
-const PIECE_URL: Record<string, string> = {
-  kw: "/pieces/kw.svg", kb: "/pieces/kb.svg",
-  qw: "/pieces/qw.svg", qb: "/pieces/qb.svg",
-  rw: "/pieces/rw.svg", rb: "/pieces/rb.svg",
-  bw: "/pieces/bw.svg", bb: "/pieces/bb.svg",
-  nw: "/pieces/nw.svg", nb: "/pieces/nb.svg",
-  pw: "/pieces/pw.svg", pb: "/pieces/pb.svg",
-};
-
 function Piece({ type, color }: { type: string; color: "w" | "b" }) {
-  const url = PIECE_URL[`${type}${color}`];
-  return <img src={url} alt={`${type}${color}`} className="piece-img" draggable={false} />;
+  // El botón de la casilla ya anuncia la pieza, así que la imagen es decorativa.
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}pieces/${type}${color}.svg`}
+      alt=""
+      className="piece-img"
+      draggable={false}
+    />
+  );
 }
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
@@ -222,11 +220,18 @@ export function Board({
     };
 
     window.addEventListener("pointermove", onPointerMove);
+    const onPointerCancel = () => {
+      setDragState(null);
+      setHoverSquare(null);
+    };
+
     window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerCancel);
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
     };
   }, [dragState, hoverSquare, targets, files, orientation]);
 
@@ -263,6 +268,18 @@ export function Board({
     setSelected(null);
   };
 
+  // Mismo gesto que el toque, con Intro o espacio.
+  const handleSquareKeyDown = (
+    event: React.KeyboardEvent,
+    square: string,
+    color: "w" | "b" | null
+  ) => {
+    if (!interactive || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    if (selected && targets.has(square)) moveTo(selected, square);
+    else setSelected(color === chess.turn() && selected !== square ? square : null);
+  };
+
   // Coordenadas en porcentaje (0 a 100) para flechas SVG
   const getSquareCenter = (sq: string) => {
     const f = sq[0] ?? "a";
@@ -278,8 +295,8 @@ export function Board({
   return (
     <div
       ref={boardRef}
-      className="board"
-      role="grid"
+      className={`board${interactive ? " interactive" : ""}`}
+      role="group"
       aria-label="Tablero de ajedrez"
     >
       {ordered.map((row, rowIndex) =>
@@ -312,6 +329,8 @@ export function Board({
                   piece ? { color: piece.color, type: piece.type } : null
                 )
               }
+              onKeyDown={(e) => handleSquareKeyDown(e, sn, piece?.color ?? null)}
+              tabIndex={interactive ? 0 : -1}
               aria-label={`${sn}${piece ? `, ${PIECE_NAME[piece.type]} ${piece.color === "w" ? "blanca" : "negra"}` : ", vacía"}`}
               aria-pressed={isSelected}
               style={{
@@ -375,8 +394,9 @@ export function Board({
           <defs>
             <marker
               id="arrowhead"
-              markerWidth="6"
-              markerHeight="6"
+              markerWidth="3.5"
+              markerHeight="3.5"
+              viewBox="0 0 6 6"
               refX="4"
               refY="3"
               orient="auto"
@@ -394,7 +414,7 @@ export function Board({
                 x2={end.x}
                 y2={end.y}
                 stroke="var(--gold, #f59e0b)"
-                strokeWidth="2.8"
+                strokeWidth="1.6"
                 strokeDasharray="4 2"
                 opacity="0.9"
                 markerEnd="url(#arrowhead)"

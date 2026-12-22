@@ -49,3 +49,6 @@ Eso no invalida el sacrificio: sigue siendo una excelente arma práctica de club
 - Wikipedia, *Italian Game* — https://en.wikipedia.org/wiki/Italian_Game
 - Chess Cloud Database — https://www.chessdb.cn/
 - Stockfish 19, profundidad 20 en la línea principal.
+
+> **Actualización 2026-12-22.** Stockfish 19 (red completa, profundidad 16) da −1,1 a `9.a3` y +0,8 a
+> `9.O-O`. La línea principal pasa a ser `9.O-O c6 10.d4 Qf6`; `9.a3` queda como variante de error.

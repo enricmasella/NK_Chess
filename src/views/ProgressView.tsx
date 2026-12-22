@@ -85,7 +85,7 @@ export function ProgressView() {
       <div className="breakdown" style={{ paddingBottom: 40 }}>
         {activeCourses.length === 0 && (
           <div className="empty">
-            Aún no has estudiado ningún capítulo. <a href="#/" style={{ color: "var(--gold)" }}>Elige un curso</a>.
+            Aún no has estudiado ningún capítulo. <a href="#/cursos" style={{ color: "var(--gold)" }}>Elige un curso</a>.
           </div>
         )}
         {activeCourses.map((course) => {

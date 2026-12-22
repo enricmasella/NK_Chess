@@ -2,27 +2,16 @@
 // o da mate. Así una trampa no puede quedarse con una "línea bonita" que no funciona.
 //
 // Uso: node scripts/trap-check.mjs [depth]
-import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { Chess } from "chess.js";
+import { engineCommand, importTs } from "./lib/tools.mjs";
 
 const depth = Number(process.argv[2] ?? 16);
 
-execFileSync(process.execPath, [
-  "node_modules/esbuild/bin/esbuild",
-  "src/data/index.ts",
-  "--bundle",
-  "--format=esm",
-  "--platform=node",
-  "--outfile=.tmp/data.mjs",
-  "--log-level=error",
-]);
-const { COURSES } = await import(`../.tmp/data.mjs?${Date.now()}`);
+const { COURSES } = await importTs("src/data/index.ts", "data");
 
-const dir = ".engine/stockfish";
-const file = readdirSync(dir).find((f) => f.endsWith(".exe") || f === "stockfish");
-const proc = spawn(`${dir}/${file}`, [], { stdio: ["pipe", "pipe", "inherit"] });
+const engine = engineCommand();
+const proc = spawn(engine.path, engine.args, { stdio: ["pipe", "pipe", "inherit"] });
 
 function analyse(fen) {
   return new Promise((resolve) => {

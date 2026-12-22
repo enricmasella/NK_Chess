@@ -1,13 +1,15 @@
-// Auditoría con Stockfish de todas las líneas del catálogo.
-// Uso: node scripts/engine-audit.mjs [--depth 10] [--after-depth 8] [--limit N] [--timeout 8000]
+// Auditoría con Stockfish de todas las líneas y variantes del catálogo.
+// Uso: node scripts/engine-audit.mjs [--depth 10] [--after-depth 8] [--limit N] [--timeout 8000] [--workers 4]
 //
 // Para cada posición: busca las mejores jugadas (MultiPV) y evalúa la posición resultante
 // después de la jugada del repertorio, de modo que se puede medir la pérdida en centipeones.
 // Si una posición no responde en `--timeout` ms se manda `stop`, se espera el `bestmove` y, si
 // el motor no vuelve, se reinicia el proceso. Una posición problemática nunca detiene la auditoría.
-import { execFileSync, spawn } from "node:child_process";
-import { readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { Chess } from "chess.js";
+import { engineCommand, importTs } from "./lib/tools.mjs";
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -17,13 +19,14 @@ const DEPTH = arg("depth", 10);
 const AFTER_DEPTH = arg("after-depth", 8);
 const LIMIT = arg("limit", Infinity);
 const TIMEOUT = arg("timeout", 8000);
+const WORKERS = arg("workers", Math.min(4, availableParallelism()));
 const MULTIPV = 3;
 
 class TimeoutError extends Error {}
 
 class Engine {
-  constructor(path, { threads = 2, hash = 128 } = {}) {
-    this.path = path;
+  constructor(command, { threads = 1, hash = 64 } = {}) {
+    this.command = command;
     this.threads = threads;
     this.hash = hash;
     this.proc = null;
@@ -37,7 +40,7 @@ class Engine {
     this.buffer = "";
     this.queue = [];
     this.pending = null;
-    this.proc = spawn(this.path, [], { stdio: ["pipe", "pipe", "inherit"] });
+    this.proc = spawn(this.command.path, this.command.args, { stdio: ["pipe", "pipe", "inherit"] });
     this.proc.on("exit", () => {
       this.dead = true;
     });
@@ -93,8 +96,9 @@ class Engine {
 
   async search(fen, depth, multipv, timeoutMs) {
     const started = Date.now();
+    this.write(`setoption name MultiPV value ${multipv}`);
     this.write(`position fen ${fen}`);
-    this.write(`go depth ${depth} multipv ${multipv}`);
+    this.write(`go depth ${depth}`);
     const lines = new Map();
     const result = { status: "ok", lines: [], bestmove: null, ms: 0 };
     try {
@@ -164,22 +168,10 @@ const classify = (loss) => {
   return "error grave";
 };
 
-mkdirSync(".tmp", { recursive: true });
-execFileSync(process.execPath, [
-  "node_modules/esbuild/bin/esbuild",
-  "src/data/index.ts",
-  "--bundle",
-  "--format=esm",
-  "--platform=node",
-  "--outfile=.tmp/data.mjs",
-]);
-const { COURSES } = await import("../.tmp/data.mjs");
-
-const engineDir = ".engine/stockfish";
-const engineFile = readdirSync(engineDir).find((f) => f.endsWith(".exe") || f === "stockfish");
-if (!engineFile) throw new Error("No se encontró el binario de Stockfish en " + engineDir);
-const engine = new Engine(`${engineDir}/${engineFile}`);
-await engine.start();
+const { COURSES } = await importTs("src/data/index.ts", "data");
+const command = engineCommand();
+const engines = Array.from({ length: WORKERS }, () => new Engine(command));
+await Promise.all(engines.map((engine) => engine.start()));
 
 const uciToSan = (fen, uci) => {
   if (!uci || uci === "(none)") return uci ?? "?";
@@ -192,89 +184,113 @@ const uciToSan = (fen, uci) => {
   }
 };
 
-const rows = [];
 const skipped = [];
-let analysed = 0;
-let engineMs = 0;
-let positions = 0;
-
-const total = COURSES.reduce(
-  (n, c) => n + c.chapters.reduce((m, ch) => m + ch.line.split(/\s+/).filter(Boolean).length, 0),
-  0,
-);
-console.log(`Posiciones a analizar: ${total} · depth ${DEPTH}/${AFTER_DEPTH} · timeout ${TIMEOUT} ms`);
-
-outer: for (const course of COURSES) {
+const jobs = [];
+for (const course of COURSES) {
   for (const chapter of course.chapters) {
-    const startFen = chapter.fen ?? new Chess().fen();
-    const moves = chapter.line.split(/\s+/).filter(Boolean);
-    const chess = new Chess(startFen);
-    for (let i = 0; i < moves.length; i++) {
-      if (analysed >= LIMIT) break outer;
-      const fen = chess.fen();
-      let played;
-      try {
-        played = chess.move(moves[i].replace(/[+#!?]/g, ""));
-      } catch {
-        skipped.push({ course: course.name, chapter: chapter.title, san: moves[i], reason: "ilegal" });
-        break;
-      }
-      if (!played) break;
-      positions++;
-
-      let search = await engine.search(fen, DEPTH, MULTIPV, TIMEOUT);
-      if (search.status !== "ok") {
-        search = await engine.search(fen, DEPTH, MULTIPV, TIMEOUT);
-      }
-      if (search.status !== "ok" || search.lines.length === 0) {
-        skipped.push({ course: course.name, chapter: chapter.title, san: played.san, reason: search.status });
-        continue;
-      }
-      engineMs += search.ms;
-
-      const best = search.lines[0];
-      const bestCp = toCp(best);
-      const uciPlayed = `${played.from}${played.to}${played.promotion ?? ""}`;
-      const rank = search.lines.findIndex((l) => l.move === uciPlayed);
-      const rankCp = rank === -1 ? null : toCp(search.lines[rank]);
-
-      // Evaluación de la posición resultante: sirve cuando la jugada no está en el MultiPV.
-      let playedCp = rankCp;
-      if (playedCp === null) {
-        const after = await engine.search(chess.fen(), AFTER_DEPTH, 1, TIMEOUT);
-        engineMs += after.ms;
-        if (after.status === "ok" && after.lines.length) {
-          const opponent = toCp(after.lines[0]);
-          playedCp = opponent === null ? null : -opponent;
+    const lines = [
+      { name: null, line: chapter.line },
+      ...(chapter.alternatives ?? []).map((alt) => ({ name: alt.name, line: alt.line })),
+    ];
+    // Las variantes repiten el inicio de la línea principal: cada jugada se cuenta una vez.
+    const seen = new Set();
+    for (const { name, line } of lines) {
+      const chess = new Chess(chapter.fen ?? undefined);
+      for (const [index, raw] of line.trim().split(/\s+/).entries()) {
+        const fen = chess.fen();
+        const info = {
+          course: course.id,
+          courseName: course.name,
+          chapter: chapter.id,
+          chapterTitle: chapter.title,
+          variation: name,
+          demo: chapter.demo === true,
+          ply: index + 1,
+        };
+        let played;
+        try {
+          played = chess.move(raw.replace(/[+#!?]/g, ""));
+        } catch {
+          skipped.push({ course: course.name, chapter: chapter.title, san: raw, reason: "ilegal" });
+          break;
         }
-      }
-
-      const loss = bestCp !== null && playedCp !== null ? Math.max(0, bestCp - playedCp) : null;
-      const row = {
-        course: course.id,
-        courseName: course.name,
-        chapter: chapter.id,
-        chapterTitle: chapter.title,
-        ply: i + 1,
-        san: played.san,
-        fen,
-        best: uciToSan(fen, best.move),
-        bestCp,
-        rank: rank === -1 ? null : rank + 1,
-        playedCp,
-        loss,
-        verdict: classify(loss),
-      };
-      rows.push(row);
-      analysed++;
-      if (analysed % 250 === 0) {
-        console.log(`${analysed}/${total} posiciones · motor ${(engineMs / 1000).toFixed(0)}s · reinicios ${engine.restarts}`);
+        const key = `${fen}|${played.san}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        jobs.push({
+          info,
+          fen,
+          san: played.san,
+          uci: `${played.from}${played.to}${played.promotion ?? ""}`,
+          afterFen: chess.fen(),
+          over: chess.isCheckmate() ? "mate" : chess.isDraw() ? "tablas" : null,
+        });
       }
     }
   }
 }
+jobs.length = Math.min(jobs.length, LIMIT);
+const total = jobs.length;
+console.log(`${command.label}\nJugadas a analizar: ${total} · depth ${DEPTH}/${AFTER_DEPTH} · ${WORKERS} motores`);
 
-engine.stop();
+let engineMs = 0;
+const cache = new Map();
+
+/** Evalúa una jugada. Las posiciones repetidas entre cursos se analizan una sola vez. */
+async function evaluate(engine, job) {
+  let search = await engine.search(job.fen, DEPTH, MULTIPV, TIMEOUT);
+  if (search.status !== "ok") search = await engine.search(job.fen, DEPTH, MULTIPV, TIMEOUT);
+  if (search.status !== "ok" || search.lines.length === 0) return { error: search.status };
+  engineMs += search.ms;
+
+  const best = search.lines[0];
+  const bestCp = toCp(best);
+  const rank = search.lines.findIndex((line) => line.move === job.uci);
+  // Si la jugada no está en el MultiPV, se evalúa la posición resultante.
+  let playedCp = rank === -1 ? null : toCp(search.lines[rank]);
+  if (job.over === "mate") playedCp = 10000;
+  else if (job.over === "tablas") playedCp = 0;
+  else if (playedCp === null) {
+    const after = await engine.search(job.afterFen, AFTER_DEPTH, 1, TIMEOUT);
+    engineMs += after.ms;
+    const opponent = after.status === "ok" ? toCp(after.lines[0]) : null;
+    playedCp = opponent === null ? null : -opponent;
+  }
+  const loss = bestCp !== null && playedCp !== null ? Math.max(0, bestCp - playedCp) : null;
+  return {
+    best: uciToSan(job.fen, best.move),
+    bestCp,
+    rank: rank === -1 ? null : rank + 1,
+    playedCp,
+    loss,
+    verdict: classify(loss),
+  };
+}
+
+const results = new Array(total);
+let nextJob = 0;
+let analysed = 0;
+await Promise.all(
+  engines.map(async (engine) => {
+    while (nextJob < total) {
+      const index = nextJob++;
+      const job = jobs[index];
+      const key = `${job.fen}|${job.uci}`;
+      if (!cache.has(key)) cache.set(key, evaluate(engine, job));
+      const result = await cache.get(key);
+      if (result.error) {
+        skipped.push({ course: job.info.courseName, chapter: job.info.chapterTitle, san: job.san, reason: result.error });
+        continue;
+      }
+      results[index] = { ...job.info, san: job.san, fen: job.fen, ...result };
+      analysed++;
+      if (analysed % 500 === 0) console.log(`${analysed}/${total}`);
+    }
+  }),
+);
+const rows = results.filter(Boolean);
+const restarts = engines.reduce((sum, engine) => sum + engine.restarts, 0);
+for (const engine of engines) engine.stop();
 
 const bucket = (r) => r.verdict;
 const counts = { correcta: 0, imprecisión: 0, error: 0, "error grave": 0, "sin evaluar": 0 };
@@ -284,6 +300,7 @@ const withLoss = rows.filter((r) => r.loss !== null);
 const meanLoss = withLoss.length ? withLoss.reduce((n, r) => n + r.loss, 0) / withLoss.length : null;
 
 const payload = {
+  engine: command.label,
   generatedAt: new Date().toISOString(),
   depth: DEPTH,
   afterDepth: AFTER_DEPTH,
@@ -292,7 +309,7 @@ const payload = {
   analysed,
   skipped,
   engineMs,
-  restarts: engine.restarts,
+  restarts: restarts,
   counts,
   inTop3,
   meanLoss,
@@ -306,7 +323,7 @@ console.log(`En el top ${MULTIPV}: ${inTop3} (${pct(inTop3, analysed)}%)`);
 console.log(
   `Correctas ${counts.correcta} · imprecisiones ${counts["imprecisión"]} · errores ${counts.error} · errores graves ${counts["error grave"]} · sin evaluar ${counts["sin evaluar"]}`,
 );
-console.log(`Pérdida media: ${meanLoss === null ? "?" : meanLoss.toFixed(1)} cp · motor ${(engineMs / 1000).toFixed(1)}s · reinicios ${engine.restarts}`);
+console.log(`Pérdida media: ${meanLoss === null ? "?" : meanLoss.toFixed(1)} cp · motor ${(engineMs / 1000).toFixed(1)}s · reinicios ${restarts}`);
 const worst = rows.filter((r) => r.loss !== null).sort((a, b) => b.loss - a.loss).slice(0, 12);
 for (const w of worst) {
   console.log(` - ${w.courseName} / ${w.chapterTitle} ${w.san} (${w.loss} cp, motor: ${w.best})`);

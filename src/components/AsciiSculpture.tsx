@@ -246,7 +246,7 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
         <span>
           {model === "knight"
             ? "El caballo salta casillas: alteración no-lineal del espacio táctico."
-            : "Tensión central proyectada en e4, d4, e5, d5 con Stockfish 16.1."}
+            : "Tensión central proyectada en e4, d4, e5 y d5."}
         </span>
         <span style={{ color: "var(--text-muted)", letterSpacing: "0.06em" }}>
           [PARALLAX AL RATÓN]

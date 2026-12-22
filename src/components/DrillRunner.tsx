@@ -1,25 +1,25 @@
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useState } from "react";
 import { Board } from "./Board";
-import type { Drill, Side } from "../data/types";
+import type { Drill } from "../data/types";
 
 interface DrillRunnerProps {
   drills: Drill[];
-  side?: Side | null;
   onSolved?: (drill: Drill) => void;
   solvedKeys?: string[];
 }
 
 const strip = (san: string) => san.replace(/[+#!?]/g, "");
 
-export function DrillRunner({ drills, side = null, onSolved, solvedKeys = [] }: DrillRunnerProps) {
+export function DrillRunner({ drills, onSolved, solvedKeys = [] }: DrillRunnerProps) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<"idle" | "good" | "bad" | "shown">("idle");
   const [attempt, setAttempt] = useState<string | null>(null);
   const [hint, setHint] = useState<string | undefined>();
 
   const drill = drills[index];
-  const orientation = side === "black" ? "black" : "white";
+  // Juega quien tiene el turno: al mezclar cursos conviven ejercicios de los dos bandos.
+  const orientation = drill?.fen.split(" ")[1] === "b" ? "black" : "white";
   const key = useMemo(() => (drill ? `${drill.chapterId}:${drill.fen}` : ""), [drill]);
   const solvedSignature = solvedKeys.join("|");
 
@@ -44,8 +44,9 @@ export function DrillRunner({ drills, side = null, onSolved, solvedKeys = [] }: 
     setAttempt(san);
     if (strip(san) === strip(drill.answer)) {
       setStatus("good");
-      onSolved?.(drill);
-    } else {
+      // Repetir la solución sirve para practicar, pero no puntúa.
+      if (status !== "shown") onSolved?.(drill);
+    } else if (status !== "shown") {
       setStatus("bad");
     }
   };
@@ -66,7 +67,7 @@ export function DrillRunner({ drills, side = null, onSolved, solvedKeys = [] }: 
           <Board
             fen={drill.fen}
             orientation={orientation}
-            interactive={status === "idle" || status === "bad"}
+            interactive={status !== "good"}
             onMove={(from, to, promotion) => solve(from, to, promotion)}
             hintSquare={hint}
           />
@@ -119,10 +120,9 @@ export function DrillRunner({ drills, side = null, onSolved, solvedKeys = [] }: 
           )}
           {status === "shown" && (
             <div className="drill-feedback">
-              La jugada correcta es <strong>{drill.answer}</strong>. Repítela en el tablero la próxima vez.
+              La jugada correcta es <strong>{drill.answer}</strong>. Repítela en el tablero para fijarla (sin XP).
             </div>
           )}
-          {status === "shown" && <span className="solution-pill">{drill.answer}</span>}
         </div>
       </aside>
     </div>

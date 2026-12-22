@@ -17,20 +17,20 @@ for (const row of rows) {
 }
 
 const worst = rows
-  .filter((r) => r.loss !== null)
+  .filter((r) => r.loss !== null && !r.demo)
   .sort((a, b) => b.loss - a.loss)
   .slice(0, 25);
 
 const md = `# NK_Chess · auditoría con Stockfish
 
 Generado automáticamente por \`scripts/engine-report.mjs\` el ${new Date().toISOString().slice(0, 10)}.
-Motor: Stockfish 19 (binario oficial, en \`.engine/\`, fuera de git).
+Motor: ${data.engine}.
 
 ## Método
 
-1. \`scripts/engine-audit.mjs\` compila los datos reales con esbuild y reproduce cada línea del
-   catálogo.
-2. Para cada posición consulta al motor con \`go depth ${depth} multipv 3\` y guarda las tres mejores
+1. \`scripts/engine-audit.mjs\` compila los datos reales con esbuild y reproduce cada línea y
+   variante del catálogo.
+2. Para cada posición consulta al motor con \`go depth ${depth}\` y \`MultiPV 3\` y guarda las tres mejores
    jugadas.
 3. Evalúa también la posición resultante de la jugada del repertorio (\`depth ${afterDepth}\`) para
    calcular la **pérdida en centipeones** desde el punto de vista de quien mueve.
@@ -59,7 +59,7 @@ Motor: Stockfish 19 (binario oficial, en \`.engine/\`, fuera de git).
 | Error grave | ${counts["error grave"]} |
 | Sin evaluar | ${counts["sin evaluar"]} |
 
-## Posiciones con mayor pérdida
+## Jugadas con mayor pérdida (sin contar los capítulos \`demo\`)
 
 | Curso | Capítulo | Jugada | Pérdida | Motor |
 | --- | --- | --- | --- | --- |

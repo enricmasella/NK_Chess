@@ -9,8 +9,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
     "verify": "node scripts/verify.mjs",
-    "engine:audit": "node scripts/engine-audit.mjs --depth 16 --after-depth 12",
+    "engine:audit": "node scripts/engine-audit.mjs --depth 16 --after-depth 14",
     "engine:report": "node scripts/engine-report.mjs",
     "theory:check": "node scripts/theory-check.mjs",
     "theory:triage": "node scripts/theory-triage.mjs",
@@ -25,8 +26,13 @@
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.2",
-    "vite": "^5.4.11"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

@@ -23,7 +23,7 @@ chessly.com/public/courses el 2026-11-06).
 | The Ponziani | white | published | 3 | 9 | 400–1600 |
 | The Hillbilly Attack | white | published | 2 | 3 | 900–2000 |
 | The Alapin Sicilian | white | published | 3 | 8 | 600–1900 |
-| The Fried Liver Attack | white | published | 3 | 6 | 600–1800 |
+| The Fried Liver Attack | white | published | 3 | 7 | 600–1800 |
 | Italian Center Attack | white | published | 3 | 3 | 500–1700 |
 | The Bird Opening | white | published | 3 | 3 | 900–2000 |
 | The b3 French | white | published | 3 | 4 | 900–2000 |
@@ -59,12 +59,12 @@ chessly.com/public/courses el 2026-11-06).
 | Fide Candidates 2026 | skills | published | 2 | 2 | 1600–2400 |
 | The Basics For Beginners | skills | published | 2 | 2 | 0–800 |
 | Beginner Tactics | skills | published | 2 | 2 | 0–1200 |
-| Tactics Masterclass | skills | published | 3 | 4 | 800–2200 |
+| Tactics Masterclass | skills | published | 3 | 3 | 800–2200 |
 | Endgame Masterclass | skills | published | 3 | 4 | 900–2200 |
 | Beginner Openings | skills | published | 2 | 2 | 0–900 |
 | How To Attack | skills | published | 2 | 2 | 600–1800 |
 | Beginner Strategy | skills | published | 2 | 2 | 0–1200 |
-| Beginner Endgames | skills | published | 2 | 2 | 0–1100 |
+| Beginner Endgames | skills | published | 3 | 3 | 0–1100 |
 | How To Defend | skills | published | 2 | 2 | 600–1800 |
 | How To Make A Plan | skills | published | 2 | 2 | 800–1900 |
 | How To Use Your Pieces | skills | published | 2 | 2 | 400–1600 |
@@ -73,11 +73,11 @@ chessly.com/public/courses el 2026-11-06).
 | Tactics Level One | skills | published | 2 | 2 | 0–1000 |
 | Tactics Level Two | skills | published | 2 | 2 | 700–1600 |
 | Tactics Level Three | skills | published | 2 | 2 | 1200–2200 |
-| The Center Game | white | published | 1 | 1 | 600–1600 |
+| The Center Game | white | published | 2 | 2 | 600–1600 |
 | The Exchange Caro-Kann | white | published | 1 | 2 | 400–1800 |
-| 10 Most Common Checkmates | skills | published | 1 | 1 | 0–1200 |
+| 10 Most Common Checkmates | skills | published | 10 | 10 | 0–1200 |
 | Latvian Gambit | black | published | 3 | 4 | 800–1800 |
-| Kalashnikov Sicilian | black | published | 1 | 1 | 1000–2100 |
-| The French Defense | black | published | 1 | 1 | 500–1900 |
+| Kalashnikov Sicilian | black | published | 3 | 3 | 1000–2100 |
+| The French Defense | black | published | 4 | 4 | 500–1900 |
 
-**Totales:** 73 cursos publicados, 0 en preparación, 181 capítulos, 286 líneas.
+**Totales:** 73 cursos publicados, 0 en preparación, 197 capítulos, 302 líneas.

@@ -41,7 +41,8 @@ export function squareColor(square: Square): "light" | "dark" {
 export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
   // Las líneas de demostración muestran errores a propósito: no se entrenan.
   if (chapter.demo) return [];
-  const side: Side = course.side ?? "white";
+  // Sin bando fijo, se entrena a quien mueve primero en el estudio.
+  const side: Side = course.side ?? (chapter.fen?.split(" ")[1] === "b" ? "black" : "white");
   const steps = parseLine(chapter.fen, chapter.line);
   const out: Drill[] = [];
   steps.forEach((step, index) => {
@@ -50,7 +51,7 @@ export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
     out.push({
       fen: before,
       answer: step.san,
-      label: moveLabel(before, step.san),
+      label: moveLabel(before),
       chapterId: chapter.id,
       chapterTitle: chapter.title,
     });
@@ -64,7 +65,7 @@ export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
     out.push({
       fen: before,
       answer: last.san,
-      label: moveLabel(before, last.san),
+      label: moveLabel(before),
       chapterId: chapter.id,
       chapterTitle: chapter.title,
     });
@@ -72,11 +73,10 @@ export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
   return out;
 }
 
-export function moveLabel(fen: string, san: string): string {
+/** Número de la jugada que toca. No incluye la jugada: es la solución del ejercicio. */
+function moveLabel(fen: string): string {
   const parts = fen.split(" ");
-  const number = Number(parts[5] ?? 1);
-  const black = parts[1] === "b";
-  return `${number}${black ? "..." : "."} ${san}`;
+  return `jugada ${parts[5] ?? 1}${parts[1] === "b" ? "..." : ""}`;
 }
 
 export function courseDrills(course: Course): Drill[] {

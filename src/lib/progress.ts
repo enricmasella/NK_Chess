@@ -17,10 +17,16 @@ function read(): ProgressState {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed: unknown = JSON.parse(raw);
-    if (parsed && typeof parsed === "object" && "chapters" in parsed) {
-      return parsed as ProgressState;
+    if (!parsed || typeof parsed !== "object" || !("chapters" in parsed)) return EMPTY;
+    const chapters: ProgressState["chapters"] = {};
+    for (const [id, value] of Object.entries(parsed.chapters ?? {})) {
+      const entry = value as Partial<ChapterProgress> | null;
+      chapters[id] = {
+        studied: entry?.studied === true,
+        solved: Array.isArray(entry?.solved) ? entry.solved : [],
+      };
     }
-    return EMPTY;
+    return { chapters };
   } catch {
     return EMPTY;
   }
@@ -37,6 +43,15 @@ function commit(next: ProgressState) {
     /* storage full or disabled: progress stays in memory */
   }
   listeners.forEach((listener) => listener());
+}
+
+// Otra pestaña ha guardado progreso: se relee para no pisarlo.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key !== KEY && event.key !== null) return;
+    state = read();
+    listeners.forEach((listener) => listener());
+  });
 }
 
 function subscribe(listener: () => void) {

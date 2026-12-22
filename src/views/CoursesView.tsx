@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useProgress, courseProgress } from "../lib/progress";
+import { CourseCard } from "../components/CourseCard";
 import { CATEGORY_LABEL, STATS, searchCourses, LEARNING_PATHS } from "../data";
 import { StatsDashboard } from "../components/StatsDashboard";
 import type { Category } from "../data/types";
@@ -15,7 +15,6 @@ const LEVEL_TEXT: Record<string, string> = {
 export function CoursesView() {
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
-  const { progress } = useProgress();
 
   const courses = useMemo(() => searchCourses(query, category), [query, category]);
 
@@ -26,7 +25,7 @@ export function CoursesView() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
           <div>
             <div className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-              // ARCHIVO_CENTRAL · 73 PROTOCOLOS DISPONIBLES
+              // ARCHIVO_CENTRAL · {STATS.courses} CURSOS DISPONIBLES
             </div>
             <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, letterSpacing: "-0.02em" }}>
               CATÁLOGO DE ENTRENAMIENTO
@@ -74,7 +73,7 @@ export function CoursesView() {
               // RUTAS DE APRENDIZAJE RECOMENDADAS
             </h2>
             <span style={{ fontSize: "0.8rem", color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
-              [4 MATRICES ESTRUCTURADAS]
+              [{LEARNING_PATHS.length} RUTAS]
             </span>
           </div>
           <div className="grid">
@@ -93,8 +92,11 @@ export function CoursesView() {
                 <p>{path.description}</p>
                 <div className="card-foot" style={{ marginTop: "1rem" }}>
                   <span style={{ fontSize: "0.85rem", opacity: 0.8, fontFamily: "var(--font-mono)" }}>
-                    {path.courseIds.length} CURSOS ASIGNADOS
+                    {path.courseIds.length} CURSOS
                   </span>
+                  <a href={`#/ruta/${path.id}`} className="inline-arrow-link">
+                    <span>VER RUTA</span>
+                  </a>
                 </div>
               </div>
             ))}
@@ -105,45 +107,13 @@ export function CoursesView() {
       {/* Grid de cursos con el efecto hover que le gusta al usuario */}
       {courses.length === 0 ? (
         <div className="empty" style={{ padding: "4rem 2rem", textAlign: "center", border: "1px dashed var(--line)" }}>
-          Ningún protocolo coincide con “{query}”.
+          Ningún curso coincide con “{query}”.
         </div>
       ) : (
         <div className="grid">
-          {courses.map((course) => {
-            const percent = courseProgress(
-              progress,
-              course.chapters.map((chapter) => chapter.id),
-            );
-            return (
-              <a className="card card-aw" key={course.id} href={`#/curso/${course.id}`}>
-                <div className="card-top">
-                  <span>{CATEGORY_LABEL[course.category]}</span>
-                  <span className="dot" />
-                  <span>
-                    {course.stage === "endgame"
-                      ? "Final"
-                      : course.stage === "middlegame"
-                      ? "Medio juego"
-                      : course.stage === "all"
-                      ? "Todo el juego"
-                      : "Apertura"}
-                  </span>
-                  {course.status === "soon" && <span className="badge soon">En preparación</span>}
-                </div>
-                <h3>{course.name}</h3>
-                <p>{course.summary}</p>
-                <div className="card-foot">
-                  <span>
-                    {course.chapters.length} cap. · {course.elo}
-                  </span>
-                  <span>{LEVEL_TEXT[course.levels[0] ?? "beginner"]}</span>
-                </div>
-                <div className="progress-track" aria-hidden="true">
-                  <div className="progress-fill" style={{ width: `${percent}%` }} />
-                </div>
-              </a>
-            );
-          })}
+          {courses.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
         </div>
       )}
     </div>

@@ -7,9 +7,9 @@
 //
 // Uso: node scripts/theory-check.mjs [--refresh]
 // Guarda .tmp/explorer.json y resume qué jugadas del repertorio tienen respaldo en partidas.
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { Chess } from "chess.js";
+import { importTs } from "./lib/tools.mjs";
 
 const REFRESH = process.argv.includes("--refresh");
 const PING = process.argv.includes("--ping");
@@ -38,16 +38,7 @@ if (!TOKEN) {
   process.exit(2);
 }
 
-mkdirSync(".tmp", { recursive: true });
-execFileSync(process.execPath, [
-  "node_modules/esbuild/bin/esbuild",
-  "src/data/index.ts",
-  "--bundle",
-  "--format=esm",
-  "--platform=node",
-  "--outfile=.tmp/data.mjs",
-]);
-const { COURSES } = await import("../.tmp/data.mjs");
+const { COURSES } = await importTs("src/data/index.ts", "data");
 
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

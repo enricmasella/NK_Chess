@@ -611,10 +611,21 @@ p {
   font-size: clamp(24px, 4.6vw, 40px);
   line-height: 1;
   transition: background 0.12s ease;
-  touch-action: none;
   overflow: hidden;
-  cursor: pointer;
+  cursor: default;
   -webkit-user-drag: none;
+}
+
+/* Solo se bloquea el desplazamiento táctil cuando se pueden arrastrar piezas. */
+.board.interactive .sq {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.sq:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  z-index: 2;
 }
 
 .sq.light {
@@ -2554,7 +2565,7 @@ p {
 
 @media (max-width: 860px) {
   .play-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3249,18 +3260,19 @@ p {
 /* Layout del Estudio: Tablero a la izquierda, Entrenador a la derecha */
 .study-layout {
   display: grid;
-  grid-template-columns: minmax(360px, 540px) minmax(340px, 1fr);
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
 
 @media (max-width: 960px) {
   .study-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .study-board-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -3579,3 +3591,20 @@ p {
   margin-bottom: 4px;
 }
 
+
+.room-error {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #f87171;
+}
+
+.bot-item-btn:disabled,
+.btn-opt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.footer a {
+  text-decoration: underline;
+}

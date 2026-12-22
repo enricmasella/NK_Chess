@@ -123,7 +123,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
   return (
     <div className="wrap">
       <nav className="crumbs" aria-label="Migas de pan">
-        <a href="#/">Catálogo</a>
+        <a href="#/cursos">Catálogo</a>
         <span>/</span>
         <a href={`#/curso/${course.id}`}>{course.name}</a>
         <span>/</span>
@@ -211,7 +211,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
                 <button
                   className={`btn ${autoPlay ? "btn-active-play" : ""}`}
                   onClick={() => {
-                    if (step >= steps.length - 1) setStep(0);
+                    if (!autoPlay && step >= steps.length - 1) setStep(-1);
                     setAutoPlay((playing) => !playing);
                   }}
                   title="Reproducción automática jugada a jugada (barra espaciadora)"
@@ -257,8 +257,10 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
                   Inicio
                 </button>
                 {steps.map((s, idx) => {
-                  const isWhite = idx % 2 === 0;
-                  const moveNum = Math.floor(idx / 2) + 1;
+                  // Número y turno salen del FEN: hay estudios que no empiezan en la jugada 1.
+                  const parts = (idx === 0 ? startFen : (steps[idx - 1]?.fen ?? startFen)).split(" ");
+                  const prefix =
+                    s.color === "white" ? `${parts[5]}.` : idx === 0 ? `${parts[5]}...` : "";
                   return (
                     <button
                       key={`${idx}-${s.san}`}
@@ -267,7 +269,7 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
                       aria-current={step === idx}
                       onClick={() => jump(idx)}
                     >
-                      {isWhite ? `${moveNum}.` : ""}
+                      {prefix}
                       <span className="tape-san">{s.san}</span>
                     </button>
                   );
@@ -407,7 +409,6 @@ export function ChapterView({ course, chapter }: ChapterViewProps) {
         <div style={{ paddingBottom: 60 }}>
           <DrillRunner
             drills={drills}
-            side={course.side}
             solvedKeys={solvedKeys}
             onSolved={(drill) => markSolved(chapter.id, `${drill.chapterId}:${drill.fen}`)}
           />

@@ -780,8 +780,8 @@ export const BLACK_COURSES = [
             ],
             [
               "4.e4 (variante Spassky)",
-              "d4 d5 c4 e5 dxe5 d4 e4 dxe3 Bxe3",
-              "El blanco intenta jugar e4 con ganancia de tiempo, pero ...Qxd1+ y ...Nc6 igualan: +0,23 negro. Buena noticia para el repertorio.",
+              "d4 d5 c4 e5 dxe5 d4 e4 Nc6 Nf3 Bg4",
+              "El blanco deja un peón pasado negro en d4. ...Nc6 y ...Bg4 ganan tiempos contra e5 y la posición queda igualada. Capturar con 4...dxe3 es peor.",
             ],
           ],
           keys: [7, 15],
@@ -813,13 +813,13 @@ export const BLACK_COURSES = [
       ],
       [
         "5.a3: la partida tranquila",
-        "Con 5.a3 el blanco quita a b4 su casilla natural y la posición se iguala: el motor da 0,00. Es la línea que más conviene al negro, porque el peón de d4 sobrevive y las piezas blancas no encuentran plan.",
-        "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3 Bg4 Nbd2 Qe7 e3 O-O-O",
+        "Con 5.a3 el blanco prepara b4 y Bb2 contra el peón de d4. El negro lleva el caballo a g6 para recuperar e5 y frena el flanco con ...a5. El blanco conserva una ventaja de +0,7: menos que en la línea principal, pero no es igualdad.",
+        "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3 Nge7 b4 Ng6 Bb2 a5 b5 Ncxe5 Nxe5 Nxe5 e3 Be6",
         {
           keys: [11],
           plans: [
-            "Jugar contra d4 con Nbd2 y b4, cambiar en d4 en el momento justo y aprovechar el peón de e5 como compensación.",
-            "...Bg4 para clavar, ...Qe7 y ...0-0-0; ...f6 contra e5 y ...Nge7-...g6 si el blanco no hace nada.",
+            "b4 y Bb2 para atacar d4, e3 en el momento justo y espacio en el flanco de dama.",
+            "...Nge7-g6 para recuperar e5, ...a5 contra b4 y ...Be6 con presión sobre c4.",
           ],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
@@ -1011,7 +1011,7 @@ export const BLACK_COURSES = [
             [
               "5...Be7 en lugar de ...d5",
               "d4 c6 c4 e5 Nf3 e4 Nfd2 Be7",
-              "Desarrollo tranquilo: el negro reserva ...d5 para cuando el blanco haya definido el centro.",
+              "Parece desarrollo tranquilo, pero deja el peón de e4 sin defensa: 6.Nxe4 lo gana (+1,5). Por eso ...d5 va primero.",
             ],
           ],
           keys: [6],
@@ -1090,8 +1090,8 @@ export const BLACK_COURSES = [
       ],
       [
         "Contra 3.e4 (el centro grande)",
-        "Las blancas ocupan el centro de inmediato. El negro responde ...Nf6, ...e6 y ...c5 para minar d4 y e4.",
-        "d4 d5 c4 dxc4 e4 Nf6 Nc3 e6 Bxc4 c5",
+        "Las blancas ocupan el centro de inmediato. 3...Nf6 provoca 4.e5; después el caballo va a b6, ganando un tiempo al alfil, y ...Nc6 y ...Bg4 atacan el peón de d4.",
+        "d4 d5 c4 dxc4 e4 Nf6 e5 Nd5 Bxc4 Nb6 Bd3 Nc6 Ne2 Bg4",
       ],
     ],
   }),

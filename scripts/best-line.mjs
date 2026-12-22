@@ -1,16 +1,15 @@
 // Imprime la línea principal de Stockfish para un FEN.
 // Uso: node scripts/best-line.mjs "<fen>" [depth]
-import { readdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { Chess } from "chess.js";
+import { engineCommand } from "./lib/tools.mjs";
 
 const fen = process.argv[2];
 const depth = Number(process.argv[3] ?? 18);
 if (!fen) throw new Error('Falta el FEN: node scripts/best-line.mjs "<fen>" [depth]');
 
-const dir = ".engine/stockfish";
-const file = readdirSync(dir).find((f) => f.endsWith(".exe") || f === "stockfish");
-const proc = spawn(`${dir}/${file}`, [], { stdio: ["pipe", "pipe", "inherit"] });
+const engine = engineCommand();
+const proc = spawn(engine.path, engine.args, { stdio: ["pipe", "pipe", "inherit"] });
 
 let buffer = "";
 let pv = [];

@@ -1,5 +1,8 @@
 # NK_Chess · auditoría de contenido
 
+> Las cifras de este documento son las del 2026-11-06. Las actuales están en
+> [`course-inventory.md`](./course-inventory.md) y [`ENGINE-AUDIT.md`](./ENGINE-AUDIT.md).
+
 Fecha de auditoría: **2026-11-06**. Fuente de referencia: `https://chessly.com/public/courses`.
 
 ## 1. Método

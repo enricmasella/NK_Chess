@@ -13,10 +13,13 @@ export function CourseView({ course }: { course: Course }) {
     0,
   );
 
+  const nextChapter =
+    course.chapters.find((chapter) => !progress.chapters[chapter.id]?.studied) ?? course.chapters[0];
+
   return (
     <div className="wrap">
       <nav className="crumbs" aria-label="Migas de pan">
-        <a href="#/">Catálogo</a>
+        <a href="#/cursos">Catálogo</a>
         <span>/</span>
         <span>{CATEGORY_LABEL[course.category]}</span>
       </nav>
@@ -62,13 +65,13 @@ export function CourseView({ course }: { course: Course }) {
           <div className="progress-track" style={{ marginTop: 16 }}>
             <div className="progress-fill" style={{ width: `${percent}%` }} />
           </div>
-          {course.chapters[0] && (
+          {nextChapter && (
             <a
               className="btn primary"
               style={{ marginTop: 18, width: "100%", justifyContent: "center" }}
-              href={`#/curso/${course.id}/${course.chapters[0].id}`}
+              href={`#/curso/${course.id}/${nextChapter.id}`}
             >
-              {percent > 0 ? "Continuar" : "Empezar curso"}
+              {percent === 100 ? "Repasar curso" : percent > 0 ? "Continuar" : "Empezar curso"}
             </a>
           )}
         </aside>
