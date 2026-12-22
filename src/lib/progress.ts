@@ -15,11 +15,18 @@ export interface ProgressState {
 const EMPTY: ProgressState = { chapters: {} };
 const NEW_CHAPTER: ChapterProgress = { studied: false, solved: [], failed: [] };
 
+/** Cursos que han cambiado de identificador: el progreso guardado con el antiguo se conserva. */
+export function renameCourses(raw: string): string {
+  return raw
+    .replaceAll('"dutch-gotham-', '"dutch-ilyin-zhenevsky-')
+    .replaceAll('"gotham-gambit-', '"petroff-');
+}
+
 function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(renameCourses(raw));
     if (!parsed || typeof parsed !== "object" || !("chapters" in parsed)) return EMPTY;
     const chapters: ProgressState["chapters"] = {};
     for (const [id, value] of Object.entries(parsed.chapters ?? {})) {

@@ -55,8 +55,6 @@ El inventario completo, generado a partir de los datos reales, está en
   **reconstrucción original**: teoría de ajedrez escrita para este proyecto. Chessly no publica
   esos capítulos sin cuenta, así que no se copiaron ni se atribuyen a su catálogo.
 - No se ha reproducido vídeo, texto de lección, base de datos ni material protegido.
-- Las frases sobre el autor que aparecen en las descripciones (por ejemplo, qué apertura se asocia
-  a Levy) provienen de las descripciones públicas de los cursos, no de invención.
 
 ## 5. Limitaciones y siguientes pasos
 
