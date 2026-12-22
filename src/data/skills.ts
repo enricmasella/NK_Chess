@@ -9,18 +9,92 @@ export const SKILL_COURSES = [
     stage: "all",
     levels: ["advanced"],
     elo: "1600–2400",
+    tags: ["partidas reales", "Candidatos 2026"],
     summary:
-      "Lecciones de las partidas del ciclo de Candidatos: cómo se convierte una ventaja pequeña y cómo se defienden las posiciones pasivas durante horas.",
+      "Dos partidas reales del Torneo de Candidatos de 2026 (Chipre, del 29 de marzo al 16 de abril). Lo ganó Javokhir Sindarov con 10 de 14, invicto, y en diciembre se proclamó campeón del mundo ante Gukesh.",
     chapters: [
       [
-        "Convertir la ventaja de espacio",
-        "Los mejores jugadores no buscan mate en cada posición: mejoran piezas, evitan cambios favorables al rival y esperan la imprecisión.",
-        "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5",
+        "Sindarov–Caruana, ronda 4: atacar con el rey rival en el centro",
+        "Un Gambito de Dama Aceptado jugado el 1 de abril de 2026. Con 14.c6 el blanco devuelve el peón para abrir líneas mientras el rey negro no ha enrocado. Después cambia el alfil fuerte de d5 y rompe con 27.d5. Caruana se rindió tras 36.Rc5.",
+        "d4 d5 c4 e6 Nf3 dxc4 e3 Nf6 Bxc4 c5 O-O Nc6 Qe2 a6 Nc3 b5 Bd3 Bb7 a4 b4 Ne4 Na5 Nxf6+ gxf6 dxc5 Nb3 c6 Bxc6 Nd4 Nxd4 exd4 Rg8 g3 f5 Bc4 Rg4 Be3 Bd5 Rac1 Be7 Bxa6 Kf8 Bb5 Bf6 Rfd1 Kg7 Bc6 Ra5 Bxd5 Rxd5 Rc5 Rd7 d5 exd5 Qf3 Bxb2 Rcxd5 Rxd5 Rxd5 Qe8 Rxf5 Rg6 h4 Bc3 h5 Ra6 Qg4+ Kh8 Bd4+ f6 Rc5",
+        {
+          demo: true,
+          plans: [
+            "Abrir el centro antes de que el rey negro encuentre refugio, cambiar al mejor defensor y entrar por la columna c.",
+            "Usar la columna g y el alfil de d5 contra el rey blanco: el contrajuego llegó tarde.",
+          ],
+          games: [
+            [
+              "Sindarov–Caruana, Candidatos 2026, ronda 4, 1 de abril de 2026 (1-0, 36 jugadas)",
+              "Lichess (partida completa) y The Week in Chess (resultado)",
+            ],
+          ],
+          sources: [
+            [
+              "game",
+              "Lichess: Sindarov–Caruana, Candidatos 2026, ronda 4",
+              "https://lichess.org/study/embed/L5mZq8u7/SvencduR",
+            ],
+            [
+              "database",
+              "The Week in Chess: Candidatos 2026, resultados",
+              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026",
+            ],
+          ],
+          conf: "A",
+        },
       ],
       [
-        "La defensa precisa en posiciones inferiores",
-        "Cuando la posición es peor, el recurso es cambiar piezas y buscar fortalezas: bloqueo, peones dobles del rival y actividad de torre.",
-        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+        "Esipenko–Giri, ronda 4: defenderse con el rey en el centro",
+        "Una Najdorf del 1 de abril de 2026. El negro pierde el enroque con 11.Nxg7+ Kd7, pero lleva el rey a b8 a pie, cambia las piezas que lo atacan y convierte el peón c en el arma decisiva. El error decisivo fue 18.Qxd3: con 18.Rxd3 el blanco estaba mejor (capítulo 3).",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 Bd3 Be7 Qe2 Nxe4 Nxe4 Bxg5 Nf5 Be7 Nxg7+ Kd7 O-O Nc6 c4 Kc7 Nh5 Bd7 Rfd1 Rc8 b4 Nxb4 Rab1 Nxd3 Qxd3 Ba4 Rd2 Kb8 Rdb2 Bc6 c5 dxc5 Qxa6 Qd5 f3 Rc7 Nhg3 Rd8 Nf2 c4 Nge4 f5 Nc3 Qc5 Re2 Bf6 Na4 Bxa4 Qxa4 c3 Qc2 Bg5 Kf1 Qc4 Rd1 Rd2 Rxd2 cxd2",
+        {
+          demo: true,
+          plans: [
+            "Abrir líneas con b4 y c5 antes de que el rey llegue a b8.",
+            "Rey a b8, cambiar en d3, bloquear con ...Bc6 y ...Qd5 y avanzar el peón c.",
+          ],
+          games: [
+            [
+              "Esipenko–Giri, Candidatos 2026, ronda 4, 1 de abril de 2026 (0-1, 34 jugadas)",
+              "Lichess (partida completa)",
+            ],
+          ],
+          sources: [
+            [
+              "game",
+              "Lichess: Esipenko–Giri, Candidatos 2026, ronda 4",
+              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb",
+            ],
+            [
+              "database",
+              "The Week in Chess: Candidatos 2026, resultados",
+              "https://theweekinchess.com/chessnews/events/fide-candidates-tournaments-2026",
+            ],
+          ],
+          conf: "A",
+        },
+      ],
+      [
+        "Tu turno: la jugada 18 de Esipenko",
+        "Giri acaba de tomar en d3. Esipenko recuperó con la dama y permitió ...Ba4, que gana tiempo contra la torre de d1. Recuperar con la torre evita ese golpe, conserva la dama en la columna e y deja listo c5 contra el rey de c7. El motor da ventaja al blanco con la torre y ventaja al negro con la dama.",
+        "Rxd3 Bc6 c5",
+        {
+          fen: "2rq3r/1pkbbp1p/p2pp3/7N/2P1N3/3n4/P3QPPP/1R1R2K1 w - - 0 18",
+          plans: [
+            "Abrir la columna c con c5 y llevar la segunda torre a b1.",
+            "...Bc6 para apartar el alfil con tiempo y ...Kb8 para esconder el rey.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa"],
+            [
+              "game",
+              "Lichess: Esipenko–Giri, Candidatos 2026, ronda 4",
+              "https://lichess.org/study/embed/L5mZq8u7/WC6JutZb",
+            ],
+          ],
+          conf: "A",
+        },
       ],
     ],
   }),
@@ -39,6 +113,12 @@ export const SKILL_COURSES = [
         "Desarrolla y enroca",
         "Cada pieza cuenta. Sacar caballos y alfiles, enrocar temprano y conectar las torres es el plan de las primeras diez jugadas en casi cualquier apertura.",
         "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 O-O O-O",
+        {
+          plans: [
+            "Re1, h3 y el salto Nd5 cuando sea útil.",
+            "Lo mismo: terminar el desarrollo y buscar ...Nd4 o ...Be6.",
+          ],
+        },
       ],
       [
         "El centro y el valor de las piezas",
@@ -60,7 +140,7 @@ export const SKILL_COURSES = [
     chapters: [
       [
         "La horquilla del caballo",
-        "El caballo ataca dos piezas a la vez. Con 5...Nxd5 el negro permite 6.Nxf7, que ataca la dama y la torre; si el rey captura, queda expuesto en el centro. Por eso los maestros prefieren 5...Na5.",
+        "El caballo ataca dos piezas a la vez. Con 5...Nxd5 el negro permite 6.Nxf7, que ataca la dama y la torre; si el rey captura, queda expuesto en el centro. Por eso la teoría recomienda 5...Na5.",
         "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7",
       ],
       [
@@ -94,10 +174,21 @@ export const SKILL_COURSES = [
         { fen: "5rk1/1q3ppp/8/8/3B4/6RP/5PP1/6K1 w - - 0 1" },
       ],
       [
-        "El mate de pasillo: Adams-Torre",
-        "Combinación atribuida a la partida Adams-Torre (Nueva Orleans, 1920). La dama se ofrece una y otra vez porque la torre y la dama negras deben vigilar e8. Si cualquiera de las dos captura, llega el mate en la última fila.",
+        "El mate de pasillo: la combinación Adams–Torre",
+        "Es una de las combinaciones más publicadas del ajedrez, conocida como Adams–Torre, Nueva Orleans 1920. El historiador Edward Winter recoge dudas serias: no apareció impresa hasta 1925 y pudo ser un análisis de Torre. La táctica es correcta: la dama se ofrece varias veces porque la dama y la torre negras deben vigilar e8.",
         "Qg4 Qb5 Qc4 Qd7 Qc7 Qb5 a4 Qxa4 Re4 Qb5 Qxb7",
-        { fen: "2r1r1k1/1p1q1ppp/3p1b2/p2P4/3Q4/5N2/PP2RPPP/4R1K1 w - - 0 18" },
+        {
+          fen: "2r1r1k1/1p1q1ppp/3p1b2/p2P4/3Q4/5N2/PP2RPPP/4R1K1 w - - 0 18",
+          sources: [
+            ["engine", "Stockfish 19, red completa"],
+            [
+              "book",
+              "Edward Winter: Adams v Torre – A Sham?",
+              "https://www.chesshistory.com/winter/extra/adamstorre.html",
+            ],
+          ],
+          conf: "B",
+        },
       ],
     ],
   }),
@@ -158,10 +249,12 @@ export const SKILL_COURSES = [
         "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6",
       ],
       [
-        "Errores típicos de apertura",
-        "Demostración, no repertorio: 3.Qh5 sale antes de tiempo, 3...Nc6 defiende f7 y 4...Nf6 permite Qxf7#. La lección es por qué no se juega así: sin desarrollo y con el rey en el centro, una jugada de dama no gana nada.",
+        "Errores típicos: el mate del pastor",
+        "Demostración, no repertorio. 2.Qh5 saca la dama antes de tiempo, 2...Nc6 defiende e5 y, tras 3.Bc4, 3...Nf6?? olvida f7 y permite 4.Qxf7 mate. Se evita con 3...g6. Si el negro se defiende bien, la dama blanca pierde tiempos.",
         "e4 e5 Qh5 Nc6 Bc4 Nf6 Qxf7",
-        { demo: true },
+        {
+          demo: true,
+        },
       ],
     ],
   }),
@@ -260,8 +353,14 @@ export const SKILL_COURSES = [
       ],
       [
         "Cambiar para aliviar la presión",
-        "Cuando estás peor, cada cambio beneficia al bando con menos espacio. Buscar el cambio correcto es una habilidad entrenable.",
+        "Cuando tienes menos espacio, cada cambio de piezas te da aire: las que quedan estorban menos. Aquí el negro cambia el alfil por el caballo de c3 y pone los peones en casillas negras para limitar al alfil contrario.",
         "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Bxc3+ bxc3 d6",
+        {
+          plans: [
+            "Ne2, enroque y e4 con f4: usar el centro y los dos alfiles.",
+            "...Nc6, ...e5 y ...b6 con ...Ba6: cerrar el centro y atacar c4.",
+          ],
+        },
       ],
     ],
   }),
@@ -301,7 +400,7 @@ export const SKILL_COURSES = [
     chapters: [
       [
         "Alfiles y caballos: cuándo cada uno",
-        "El alfil domina las posiciones abiertas; el caballo, las cerradas. Cambiar el alfil bueno es uno de los errores más caros.",
+        "El alfil domina las posiciones abiertas; el caballo, las cerradas. En la Nimzoindia el negro entrega el alfil por el caballo de c3; con Qc2 el blanco recupera con la dama y conserva la estructura sana y la pareja de alfiles.",
         "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3",
       ],
       [
@@ -324,7 +423,7 @@ export const SKILL_COURSES = [
     chapters: [
       [
         "Dama contra piezas menores: el sacrificio de Bronstein",
-        "En la India de Rey el negro entrega la dama con ...Nxg3 y ...Nxf1 a cambio de dos alfiles y dos peones. Obtiene un centro sólido y casillas negras, pero el motor sigue prefiriendo al blanco: la compensación es práctica, no objetiva.",
+        "En la India de Rey, variante Sämisch, el negro entrega la dama con ...Nxg3 y ...Nxf1 a cambio de dos alfiles y dos peones, contando el de c4 que caerá después. Obtiene un centro sólido y casillas negras, pero el motor sigue prefiriendo al blanco: la compensación es práctica.",
         "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qh4+ g3 Nxg3 Qf2 Nxf1 Qxh4 Nxe3",
       ],
       [
@@ -442,17 +541,29 @@ export const SKILL_COURSES = [
     elo: "600–1600",
     status: "published",
     summary:
-      "La dama sale pronto para atacar e5 y f7. Un pariente agresivo de la Escandinava, con más riesgo que recompensa.",
+      "El blanco abre el centro en la segunda jugada y recupera con la dama. Juego activo y poca teoría, a cambio de perder un tiempo cuando el negro ataca la dama.",
     chapters: [
       [
         "La idea: dama activa desde la jugada tres",
-        "La dama en d4 o e3 ataca el centro antes de que el negro se organice. La clave es no perder tiempos con ella.",
+        "Tras 3.Qxd4 el negro gana un tiempo con ...Nc6. La dama va a e3, donde frena ...d5 y prepara el enroque largo. El negro iguala con desarrollo normal.",
         "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6",
+        {
+          plans: [
+            "Nc3, Bd2 y enroque largo cuanto antes.",
+            "...Nf6, ...Bb4 y ...O-O con ...Re8 contra e4 y la dama.",
+          ],
+        },
       ],
       [
         "Enroque largo y ataque",
-        "El blanco enroca largo y deja el peón de e4 a cambio de juego en la columna d. Con Qg3 la dama esquiva la torre y apunta a g7. El motor prefiere ligeramente al negro: es un arma práctica.",
+        "El blanco enroca largo y deja el peón de e4 a cambio de juego rápido. Con Qg3 la dama esquiva la torre y apunta a g7. El motor prefiere al negro: es un arma práctica para partidas rápidas.",
         "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8 Qg3",
+        {
+          plans: [
+            "Bg5, f3 y ataque sobre g7 y h7 con las torres en las columnas d y e.",
+            "Tomar en e4 cuando sea seguro y contestar con ...d6 y ...Be6.",
+          ],
+        },
       ],
     ],
   }),
@@ -469,26 +580,29 @@ export const SKILL_COURSES = [
     chapters: [
       [
         "El cambio en d5",
-        "Se cambia en d5, se desarrolla con Bd3 y Bf4 y se ataca el flanco de rey mientras el negro iguala el centro. La estructura simétrica evita la teoría: motor +0,3 blanco, y la ventaja es de comodidad.",
+        "Se cambia en d5, se desarrolla con Bd3 y Bf4 y se ataca el flanco de rey mientras el negro busca el ataque de minorías en el otro lado. Poca teoría y ventaja blanca mínima.",
         "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3",
         {
           alts: [
             [
               "6...e6 en lugar de ...Bg4",
               "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 e6 Nf3 Bd6 Bxd6 Qxd6",
-              "Si el negro no clava el caballo, el blanco cambia alfiles y enroca con ventaja cómoda (+0,6).",
+              "Si el negro no saca el alfil de c8, el blanco cambia alfiles y enroca con más espacio y mejor pieza menor.",
             ],
           ],
           keys: [9],
           plans: [
-            "Bd3 y Bf4, Ne2/Nf3, enroque corto y presión sobre h7; cambiar el alfil de f4 solo si mejora la estructura.",
-            "...Bg4 para cambiar el caballo de f3, ...e6 y ...Bd6 para igualar; el final es tablas si no hay debilidades.",
+            "Nd2, Ngf3, enroque corto y Ne5 con presión sobre h7.",
+            "...e6, ...Bd6 y ...b5-b4: el ataque de minorías.",
           ],
-
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
             ["database", "Chess Cloud Database (chessdb.cn)", "https://www.chessdb.cn/"],
-            ["book", "Wikipedia: Caro-Kann Defence, Exchange Variation", "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"],
+            [
+              "book",
+              "Wikipedia: Caro-Kann Defence, Exchange Variation",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+            ],
           ],
           conf: "C",
         },
@@ -556,9 +670,11 @@ export const SKILL_COURSES = [
       ],
       [
         "El mate de Damiano",
-        "El peón de g6 quita las casillas f7 y h7. La torre se entrega en h8 para que la dama llegue a la columna h con jaque.",
+        "El peón de g6 quita las casillas f7 y h7. La torre se entrega en h8 para que la dama llegue a la columna h con jaque y dé mate en h7, protegida por el peón. El patrón lleva el nombre de Pedro Damiano, autor portugués de 1512.",
         "Rh8+ Kxh8 Qh2+ Kg8 Qh7#",
-        { fen: "5rk1/6p1/6P1/8/8/3P4/2PQ4/2K4R w - - 0 1" },
+        {
+          fen: "5rk1/6p1/6P1/8/8/3P4/2PQ4/2K4R w - - 0 1",
+        },
       ],
       [
         "El mate de la ópera",
@@ -577,65 +693,77 @@ export const SKILL_COURSES = [
     elo: "800–1800",
     status: "published",
     summary:
-      "Un gambito arriesgado contra 1.e4 que debilita el rey negro a cambio de un ataque inmediato. El motor da +1,5 al blanco con la línea principal: se estudia como arma de sorpresa, no como igualdad.",
+      "Un gambito arriesgado contra 1.e4 que debilita el rey negro a cambio de juego inmediato. El blanco queda claramente mejor con las líneas principales: se estudia como arma de sorpresa.",
     chapters: [
       [
         "...f5 y la línea crítica 3.Nxe5",
-        "El negro golpea e4 desde la segunda jugada y recupera el peón con ...Qf6, pero el blanco desarrolla con tempo y queda con +1,56. Es la refutación práctica del gambito.",
+        "El negro golpea e4 en la segunda jugada y recupera el peón con ...Qf6 y ...fxe4, pero el blanco gana tiempos contra la dama y queda claramente mejor desarrollado.",
         "e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4",
         {
           keys: [6],
           plans: [
-            "Nc3 y f3 contra el peón de e4, d5 para cerrar el centro y cambiar la dama negra de f6.",
-            "...Qg6 y ...Nc6 con ...Bf5 para cambiar el caballo de c4; el peón de e4 estorba a las propias piezas.",
+            "Nc3, Ne3 y Nd5 o f3: atacar la dama y el peón de e4.",
+            "...Qg6, ...Nf6 y ...Be7: sostener e4 y enrocar cuanto antes.",
           ],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
             ["database", "Chess Cloud Database (chessdb.cn)", "https://www.chessdb.cn/"],
-            ["book", "Wikipedia: Latvian Gambit (C40)", "https://en.wikipedia.org/wiki/Latvian_Gambit"],
+            [
+              "book",
+              "Wikipedia: Latvian Gambit (C40)",
+              "https://en.wikipedia.org/wiki/Latvian_Gambit",
+            ],
           ],
           conf: "D",
         },
       ],
       [
-        "3.Bc4: la versión menos mala",
-        "Contra 3.Bc4 el negro toma en e4 y la dama sale a g5 con contrajuego real. El motor da solo +0,25 al blanco: es la línea que debe conocer quien juegue el gambito.",
+        "3.Bc4: el ataque Mayet",
+        "Contra 3.Bc4 el negro toma en e4 y contesta 4.Nxe5 con ...Qg5, que ataca el caballo y g2. Las complicaciones son enormes y el blanco conserva solo una ligera ventaja: es la línea que debe conocer quien juegue el gambito.",
         "e4 e5 Nf3 f5 Bc4 fxe4 Nxe5 Qg5",
         {
           alts: [
             [
               "4...Nf6? (el error natural)",
               "e4 e5 Nf3 f5 Bc4 fxe4 Nxe5 Nf6 Nf7 Qe7 Nxh8",
-              "Parece desarrollo natural, pero 5.Nf7 gana la torre de h8 (+3,8). Por eso la principal es 4...Qg5.",
+              "Parece desarrollo natural, pero 5.Nf7 ataca la dama y la torre y gana la de h8. Por eso la principal es 4...Qg5.",
             ],
           ],
           keys: [6],
           plans: [
-            "d4 y Qh5+ contra g7, con la columna f abierta para la torre.",
-            "...Qxg2 y ...d6 con ...Nc6; la dama blanca en h1 queda atrapada si el ataque no llega.",
+            "d4 y Qh5+: devolver g2 a cambio de ataque contra el rey del centro.",
+            "...Qxg2 y ...Qxh1+ cuando sea seguro; ...d5 para ganar tiempo contra el alfil.",
           ],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
             ["database", "Chess Cloud Database (chessdb.cn)", "https://www.chessdb.cn/"],
-            ["book", "Wikipedia: Latvian Gambit, 3.Bc4", "https://en.wikipedia.org/wiki/Latvian_Gambit"],
+            [
+              "book",
+              "Wikipedia: Latvian Gambit, 3.Bc4",
+              "https://en.wikipedia.org/wiki/Latvian_Gambit",
+            ],
           ],
           conf: "C",
         },
       ],
       [
-        "3.exf5: aceptar el gambito",
-        "Si el blanco toma el peón, ...e4 expulsa al caballo y el negro recupera material con ...Nf6. Aun así el motor da +1,08: el gambito no se sostiene con juego exacto.",
+        "3.exf5: tomar el peón",
+        "Si el blanco toma el peón, ...e4 expulsa al caballo y ...Nf6 desarrolla y evita Qh5+. Aun así el blanco conserva el peón y queda mejor: el gambito no se sostiene con juego exacto.",
         "e4 e5 Nf3 f5 exf5 e4 Ne5 Nf6",
         {
           keys: [5],
           plans: [
-            "Be2 y d3 contra e4, cambiar en f6 y jugar contra e4 con Nc3.",
-            "...Be7 y ...Nc6 con ...d6 para recuperar f5; el caballo de e5 es la pieza a eliminar.",
+            "Be2 con idea de Bh5+, d3 para eliminar e4 y desarrollo normal.",
+            "...d6 para expulsar el caballo, ...Bxf5 y desarrollo rápido.",
           ],
           sources: [
             ["engine", "Stockfish 19, profundidad 18"],
             ["database", "Chess Cloud Database (chessdb.cn)", "https://www.chessdb.cn/"],
-            ["book", "Wikipedia: Latvian Gambit, 3.exf5", "https://en.wikipedia.org/wiki/Latvian_Gambit"],
+            [
+              "book",
+              "Wikipedia: Latvian Gambit, 3.exf5",
+              "https://en.wikipedia.org/wiki/Latvian_Gambit",
+            ],
           ],
           conf: "D",
         },
@@ -651,22 +779,40 @@ export const SKILL_COURSES = [
     elo: "1000–2100",
     status: "published",
     summary:
-      "La prima de la Sveshnikov, con ...e5 y un juego posicional muy sólido.",
+      "Pariente cercana de la Sveshnikov: ...e5 en la cuarta jugada. El negro acepta un hueco en d5 a cambio de desarrollo fácil y la pareja de alfiles en muchas líneas.",
     chapters: [
       [
         "El esquema con ...e5",
-        "El negro golpea d4 y juega ...d6 y ...Be6. La estructura es flexible y aguanta bien los ataques blancos.",
+        "El negro expulsa al caballo con ...e5 y ...a6 y sigue con ...b5 o ...Be6. El caballo de a3 queda mal situado, y a cambio el blanco domina d5.",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3",
+        {
+          plans: [
+            "Nd5, c4 o Nc4: ocupar d5 y devolver el caballo de a3 al juego.",
+            "...b5, ...Nge7 o ...Be7-g5, y ...f5 contra e4.",
+          ],
+        },
       ],
       [
         "Contra 6.c4: el centro cerrado",
         "El blanco frena ...d5 con c4. El negro acepta el hueco de d5, desarrolla con ...Be7 y ...Be6 y busca ...Bg5 o ...b5 para activarse.",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 Be6",
+        {
+          plans: [
+            "Nc2-e3 y Be2 con dominio de d5.",
+            "...Bg5 para cambiar el alfil malo, ...Nf6 o ...f5, y ...Rc8 contra c4.",
+          ],
+        },
       ],
       [
-        "Si el blanco cambia en c6",
+        "Si el blanco cambia en c6: 5.Nxc6",
         "El cambio 5.Nxc6 refuerza el centro negro. Tras ...bxc6 el peón apoya ...d5 y el desarrollo es natural: ...Nf6, ...Be7 y enroque.",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nxc6 bxc6 Bc4 Nf6 O-O Be7",
+        {
+          plans: [
+            "Enroque, f4 o Qe2 y presión sobre el centro negro.",
+            "...d5 en cuanto se pueda, enroque y juego en la columna b.",
+          ],
+        },
       ],
     ],
   }),
@@ -679,27 +825,51 @@ export const SKILL_COURSES = [
     elo: "500–1900",
     status: "published",
     summary:
-      "Una defensa de bloque contra el centro blanco. Poco espacio, pero una estructura que aguanta toda la partida.",
+      "Defensa sólida contra 1.e4: menos espacio a cambio de una estructura resistente y ataques claros contra la base de los peones blancos.",
     chapters: [
       [
-        "El bloque ...e6 y ...d5",
-        "El negro acepta menos espacio para atacar el peón e4 con ...c5 y ...f6. El alfil de c8 es el problema a resolver.",
+        "La variante Steinitz: 3.Nc3 Nf6 4.e5",
+        "El negro acepta menos espacio y ataca la base de la cadena, el peón de d4, con ...c5 y ...Nc6; más tarde llega ...f6 contra e5. El alfil de c8 es el problema a resolver.",
         "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6",
+        {
+          plans: [
+            "Be3, Qd2 y enroque largo, o dxc5 y Bd3 con ataque.",
+            "...cxd4, ...Bc5 y ...Qb6, o ...a6 y ...b5 en el flanco de dama.",
+          ],
+        },
       ],
       [
-        "La variante del avance: 3.e5",
+        "El Avance: 3.e5",
         "El blanco cierra el centro y el negro ataca su base en d4 con ...c5, ...Nc6 y ...Qb6. El caballo va a f5 por h6 para sumar otro atacante.",
         "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5",
+        {
+          plans: [
+            "Bb2 o Bxf5, Be2 y enroque: conservar el centro y el espacio.",
+            "...Bd7, ...Be7 y ...f6 o ...a5 contra b4.",
+          ],
+        },
       ],
       [
         "La Tarrasch: 3.Nd2",
         "El blanco evita la clavada en b4. El negro rompe el centro por los dos lados: primero ...c5 contra d4 y luego ...f6 contra e5.",
         "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6",
+        {
+          plans: [
+            "Enroque, Nf3 y Bf4: controlar e5 y jugar contra e6.",
+            "...Bd6, ...O-O y ...e5: actividad de piezas a cambio del peón atrasado.",
+          ],
+        },
       ],
       [
-        "La variante del cambio: 3.exd5",
+        "La variante del Cambio: 3.exd5",
         "La estructura queda simétrica y el alfil de c8 se libera. El negro desarrolla sin problemas y la partida se decide en el medio juego.",
         "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O",
+        {
+          plans: [
+            "Re1, Bg5 y c3; ocupar la columna e.",
+            "...Bg4, ...c6 y ...Re8: simetría y cambio de torres.",
+          ],
+        },
       ],
     ],
   }),

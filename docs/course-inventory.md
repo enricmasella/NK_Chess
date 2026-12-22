@@ -39,24 +39,24 @@ chessly.com/public/courses el 2026-11-06).
 | Caro-Kann Bonus Lines | black | published | 2 | 2 | 800–2000 |
 | The Grunfeld Defense | black | published | 2 | 2 | 1200–2200 |
 | Scandinavian Defense | black | published | 3 | 3 | 500–2000 |
-| The Gotham Gambit | black | published | 2 | 2 | 900–2000 |
+| The Gotham Gambit | black | published | 3 | 3 | 900–2000 |
 | The Jaenisch Gambit | black | published | 3 | 8 | 1000–2100 |
 | The Budapest Gambit | black | published | 2 | 2 | 700–1900 |
 | The Englund Gambit | black | published | 3 | 5 | 400–1500 |
-| Traxler Counterattack | black | published | 3 | 5 | 900–2000 |
+| Traxler Counterattack | black | published | 3 | 6 | 900–2000 |
 | Alekhine's Defense | black | published | 2 | 2 | 900–2000 |
 | The Albin Countergambit | black | published | 3 | 5 | 800–1900 |
-| Four Knights Sicilian | black | published | 2 | 2 | 900–2000 |
+| Four Knights Sicilian | black | published | 2 | 4 | 900–2000 |
 | Anti-Sicilians For Black | black | published | 3 | 3 | 900–2000 |
 | Queen's Gambit Declined | black | published | 3 | 3 | 1000–2200 |
 | The Sicilian Dragon | black | published | 3 | 3 | 1000–2200 |
 | The Modern Defense | black | published | 2 | 2 | 900–2100 |
-| The Beefeater Defense | black | published | 2 | 3 | 900–1900 |
+| The Beefeater Defense | black | published | 2 | 4 | 1100–2000 |
 | The Czech Benoni | black | published | 2 | 2 | 900–1900 |
 | Queen's Gambit Accepted | black | published | 2 | 2 | 800–2000 |
 | The Portuguese Gambit | black | published | 2 | 2 | 900–2000 |
 | d4 Sidelines For Black | black | published | 3 | 3 | 900–2000 |
-| Fide Candidates 2026 | skills | published | 2 | 2 | 1600–2400 |
+| Fide Candidates 2026 | skills | published | 3 | 3 | 1600–2400 |
 | The Basics For Beginners | skills | published | 2 | 2 | 0–800 |
 | Beginner Tactics | skills | published | 2 | 2 | 0–1200 |
 | Tactics Masterclass | skills | published | 3 | 3 | 800–2200 |
@@ -80,4 +80,4 @@ chessly.com/public/courses el 2026-11-06).
 | Kalashnikov Sicilian | black | published | 3 | 3 | 1000–2100 |
 | The French Defense | black | published | 4 | 4 | 500–1900 |
 
-**Totales:** 73 cursos publicados, 0 en preparación, 197 capítulos, 302 líneas.
+**Totales:** 73 cursos publicados, 0 en preparación, 199 capítulos, 308 líneas.
