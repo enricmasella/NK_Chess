@@ -6,6 +6,7 @@ import {
   parseInfo,
   type EngineScore,
   type MoveClassification,
+  type UciInfo,
 } from "./analysis";
 
 export type BotDifficulty = "Muy fácil" | "Fácil" | "Intermedio" | "Avanzado" | "Experto" | "Máximo";
@@ -124,6 +125,8 @@ const SEARCH_TIMEOUT_MS = 20_000;
 interface SearchResult {
   bestmove: string | null;
   score: EngineScore;
+  /** Última línea de cada jugada pedida, de la mejor a la peor. */
+  lines: UciInfo[];
 }
 
 /** Cliente UCI mínimo sobre un Web Worker. Atiende las búsquedas de una en una. */
@@ -195,13 +198,13 @@ class StockfishClient {
       await this.load();
       const turn = fen.split(" ")[1] === "b" ? "b" : "w";
       let bestmove: string | null = null;
-      let score: EngineScore = { cp: 0, mate: null };
-      const setup = Object.entries(options).map(([name, value]) => `setoption name ${name} value ${value}`);
+      const lines: UciInfo[] = [];
+      const setup = Object.entries({ MultiPV: 1, ...options }).map(([name, value]) => `setoption name ${name} value ${value}`);
       await this.exchange(
         [...setup, `position fen ${fen}`, `go ${go}`],
         (line) => {
           const info = parseInfo(line, turn);
-          if (info) score = info.score;
+          if (info) lines[info.rank - 1] = info;
           if (!line.startsWith("bestmove")) return false;
           const move = line.split(/\s+/)[1];
           bestmove = move && move !== "(none)" ? move : null;
@@ -209,7 +212,7 @@ class StockfishClient {
         },
         SEARCH_TIMEOUT_MS,
       );
-      return { bestmove, score };
+      return { bestmove, score: lines[0]?.score ?? { cp: 0, mate: null }, lines };
     };
     const result = this.queue.then(run, run);
     this.queue = result.catch(() => undefined);
@@ -281,4 +284,22 @@ export async function analyzeMove(beforeFen: string, san: string): Promise<LiveC
     reply: after?.bestmove ? chess.move(fromUci(after.bestmove)).san : null,
     explanation: explainVerdict(classification, best.san),
   };
+}
+
+/** Jugadas que se piden al buscar alternativas y pérdida máxima para dar una por buena. */
+const ALTERNATIVES = 4;
+const GOOD_LOSS = 30;
+
+/** Jugadas que casi igualan a la mejor de una posición. */
+export async function goodMoves(fen: string): Promise<string[]> {
+  const { lines } = await engine.search(fen, `depth ${ANALYSIS_DEPTH}`, {
+    UCI_LimitStrength: "false",
+    MultiPV: ALTERNATIVES,
+  });
+  const best = lines[0];
+  if (!best) return [];
+  const turn = new Chess(fen).turn();
+  return lines
+    .filter((line) => line.depth === best.depth && centipawnLoss(best.score, line.score, turn) <= GOOD_LOSS)
+    .flatMap((line) => (line.pv[0] ? [new Chess(fen).move(fromUci(line.pv[0])).san] : []));
 }

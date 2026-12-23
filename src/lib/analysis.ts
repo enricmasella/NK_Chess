@@ -25,6 +25,8 @@ const clamp = (cp: number) => Math.max(-DECISIVE_CP, Math.min(DECISIVE_CP, cp));
 
 export interface UciInfo {
   depth: number;
+  /** Puesto de la jugada cuando se piden varias (MultiPV). */
+  rank: number;
   score: EngineScore;
   pv: string[];
 }
@@ -41,6 +43,7 @@ export function parseInfo(line: string, turn: "w" | "b"): UciInfo | null {
   const value = Number(score[2]) * sign;
   return {
     depth: Number(depth[1]),
+    rank: Number(/\bmultipv (\d+)/.exec(line)?.[1] ?? 1),
     score:
       score[1] === "mate"
         ? { cp: value > 0 ? DECISIVE_CP : -DECISIVE_CP, mate: value }

@@ -38,6 +38,9 @@ import {
   type Color,
   type Room,
 } from "../lib/multiplayer";
+import { findMistakes, type FoundMistake } from "../lib/gameReview";
+import { useProgress } from "../lib/progress";
+import { dayKey } from "../lib/schedule";
 import { loadGame, saveGame, type SavedGame } from "../lib/savedGame";
 
 type PlayMode = "bots" | "coach" | "tabs";
@@ -56,6 +59,11 @@ const sideOf = (color: Color): Side => (color === "w" ? "white" : "black");
 
 /** Jugadas que merecen explicar la alternativa en lugar de la jugada hecha. */
 const BAD: MoveClassification[] = ["INACCURACY", "MISTAKE", "BLUNDER"];
+
+type GameReviewState =
+  | { status: "working"; done: number; total: number }
+  | { status: "done"; mistakes: FoundMistake[] }
+  | { status: "error" };
 
 export function PlayView() {
   // Lo que quedó a medias al recargar o cambiar de pantalla: una sala o una partida contra el motor.
@@ -88,6 +96,10 @@ export function PlayView() {
   const [analysing, setAnalysing] = useState(false);
   const [correction, setCorrection] = useState<LiveCorrectionResult | null>(null);
   const [explanation, setExplanation] = useState<MoveExplanation | null>(null);
+  /** Análisis hechos durante la partida, por número de jugada. */
+  const analysed = useRef(new Map<number, LiveCorrectionResult>());
+  const [review, setReview] = useState<GameReviewState | null>(null);
+  const { addMistakes } = useProgress();
 
   // Sala entre pestañas
   const [room, setRoom] = useState<Room | null>(seat?.room ?? null);
@@ -245,6 +257,8 @@ export function PlayView() {
     setCorrection(null);
     setExplanation(null);
     setAnalysing(false);
+    analysed.current = new Map();
+    setReview(null);
     setResumed(false);
     setPhase("idle");
   };
@@ -288,6 +302,8 @@ export function PlayView() {
   const undo = () => {
     if (!canUndo || undoTo === null) return;
     gameId.current++;
+    // Lo que se deshace deja de contar como error.
+    for (const ply of analysed.current.keys()) if (ply >= undoTo) analysed.current.delete(ply);
     setHistory(history.slice(0, undoTo));
     setLastMove(positionAt(history, undoTo).lastMove);
     setOutcome(null);
@@ -295,7 +311,38 @@ export function PlayView() {
     setCorrection(null);
     setExplanation(null);
     setAnalysing(false);
+    setReview(null);
     setPhase("playing");
+  };
+
+  // Al acabar contra el motor, los errores graves pasan al repaso. Sigue aunque se cambie de pantalla.
+  const finished = !isTabs && phase === "over";
+  useEffect(() => {
+    if (!finished) return;
+    const game = gameId.current;
+    const show = (next: GameReviewState) => {
+      if (game === gameId.current) setReview(next);
+    };
+    const about = { rival: opponentBot.name.replace(/^\d+ — /, ""), date: dayKey() };
+    findMistakes(history, me, analysed.current, about, (done, total) => show({ status: "working", done, total })).then(
+      (mistakes) => {
+        addMistakes(mistakes.map(({ ply: _ply, ...mistake }) => mistake));
+        show({ status: "done", mistakes });
+      },
+      () => show({ status: "error" }),
+    );
+    // Solo al terminar: la partida ya no cambia.
+  }, [finished]);
+
+  /** Abandonar cuenta como derrota: así también se aprende de la partida. */
+  const giveUp = () => {
+    if (!mayLeave()) return;
+    if (undoTo === null) {
+      resetGame();
+      return;
+    }
+    setOutcome({ winner: opponent, reason: `Abandono: ganan las ${opponent === "w" ? "blancas" : "negras"}` });
+    setPhase("over");
   };
 
   const copyPgn = async () => {
@@ -384,10 +431,13 @@ export function PlayView() {
     }
     const game = gameId.current;
     const san = move.san;
+    const ply = history.length;
+    const known = analysed.current;
     setAnalysing(true);
     analyzeMove(before, san).then(
       (result) => {
         if (game !== gameId.current) return;
+        known.set(ply, result);
         setCorrection(result);
         // Tras un error se explica la jugada buena, no la que se ha hecho.
         const teach = BAD.includes(result.classification) ? result.bestMove.san : san;
@@ -647,9 +697,7 @@ export function PlayView() {
                   {phase === "paused" ? "REANUDAR" : "PAUSAR"}
                 </button>
                 <button type="button" className="btn start-btn"
-                  onClick={() => {
-                    if (mayLeave()) resetGame();
-                  }}
+                  onClick={giveUp}
                 >
                   ABANDONAR PARTIDA
                 </button>
@@ -773,6 +821,7 @@ export function PlayView() {
         </div>
 
         <div className="play-telemetry-panel">
+          {result && review && <GameMistakes review={review} onOpen={(ply) => goToPly(ply - 1)} />}
           {analysing && !correction && (
             <div className="live-correction-box" aria-live="polite">
               <span className="tag">[ ANALIZANDO TU JUGADA… ]</span>
@@ -903,6 +952,62 @@ export function PlayView() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Errores de la partida que han pasado al repaso. Cada uno abre la posición en el tablero. */
+function GameMistakes({ review, onOpen }: { review: GameReviewState; onOpen: (ply: number) => void }) {
+  if (review.status === "working") {
+    return (
+      <div className="game-mistakes">
+        <div className="section-subtitle">[ TUS ERRORES ]</div>
+        <p>
+          Buscando tus errores: jugada {review.done + 1} de {review.total}…
+        </p>
+      </div>
+    );
+  }
+  if (review.status === "error") {
+    return (
+      <div className="game-mistakes" role="status">
+        <div className="section-subtitle">[ TUS ERRORES ]</div>
+        <p>El motor no ha podido revisar esta partida.</p>
+      </div>
+    );
+  }
+  const { mistakes } = review;
+  return (
+    <div className="game-mistakes" role="status">
+      <div className="section-subtitle">[ TUS ERRORES ]</div>
+      {mistakes.length === 0 ? (
+        <p>Ningún error grave en esta partida.</p>
+      ) : (
+        <>
+          <p>
+            {mistakes.length === 1
+              ? "He guardado un error como ejercicio. Ya está en tu repaso de hoy."
+              : `He guardado ${mistakes.length} errores como ejercicios. Ya están en tu repaso de hoy.`}
+          </p>
+          <ul>
+            {mistakes.map((mistake) => (
+              <li key={mistake.ply}>
+                <button type="button" onClick={() => onOpen(mistake.ply)}>
+                  <strong>
+                    {Math.ceil(mistake.ply / 2)}
+                    {mistake.ply % 2 === 1 ? "." : "..."}
+                    {mistake.played}
+                  </strong>
+                  <span>Mejor {mistake.answer}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <a className="btn primary" href="#/train">
+            Entrenarlos ahora
+          </a>
+        </>
+      )}
     </div>
   );
 }

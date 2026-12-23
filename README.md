@@ -10,6 +10,7 @@ ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
 - Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN. La partida a medias se
   guarda y se retoma al volver.
+- Al acabar una partida contra el motor, tus errores más graves pasan al repaso como ejercicios.
 - Se puede usar entera con el teclado: flechas para recorrer el tablero, Intro para coger y soltar.
 - Entrenamiento con sesión diaria y repaso espaciado (1, 3, 7, 16, 35 y 90 días), práctica libre por
   curso y nivel, y líneas completas contra un rival que contesta solo. Racha, meta diaria y acierto.

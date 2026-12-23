@@ -2,6 +2,7 @@ import { Chess } from "chess.js";
 import { COURSES, getCourse, LEARNING_PATHS } from "../data";
 import type { Category, Chapter, Course, Drill, Level } from "../data/types";
 import { chapterDrills, positionKey } from "./chess";
+import { mistakeDrill } from "./mistakes";
 import type { ProgressState } from "./progress";
 import { isDue } from "./schedule";
 
@@ -73,13 +74,29 @@ export function failedDrills(progress: ProgressState): Drill[] {
   return existing(Object.values(progress.chapters).flatMap((chapter) => chapter.failed));
 }
 
-/** Ejercicios cuyo repaso toca hoy o está atrasado; primero los que más se fallan. */
+/** Errores de partidas propias, del más reciente al más antiguo. */
+export function mistakeDrills(progress: ProgressState): Drill[] {
+  return Object.values(progress.mistakes).reverse().map(mistakeDrill);
+}
+
+/**
+ * Ejercicios cuyo repaso toca hoy o está atrasado: primero los errores de partidas propias y luego los
+ * que más se fallan.
+ */
 export function dueDrills(progress: ProgressState, today: string): Drill[] {
+  const own = (key: string) => progress.mistakes[key] !== undefined;
   const keys = Object.entries(progress.cards)
     .filter(([, card]) => isDue(card, today))
-    .sort(([, a], [, b]) => b.lapses - a.lapses || a.due.localeCompare(b.due))
+    .sort(
+      ([keyA, a], [keyB, b]) =>
+        Number(own(keyB)) - Number(own(keyA)) || b.lapses - a.lapses || a.due.localeCompare(b.due),
+    )
     .map(([key]) => key);
-  return existing(keys);
+  return keys.flatMap((key) => {
+    const mistake = progress.mistakes[key];
+    const drill = mistake ? mistakeDrill(mistake) : drillByKey(key);
+    return drill ? [drill] : [];
+  });
 }
 
 /**
@@ -114,9 +131,11 @@ const strip = (san: string) => san.replace(/[+#!?]/g, "");
 
 export const sameMove = (a: string, b: string) => strip(a) === strip(b);
 
+/** Verdadero si la jugada resuelve el ejercicio. */
+export const solves = (drill: Drill, san: string) =>
+  [drill.answer, ...(drill.accepts ?? [])].some((good) => sameMove(san, good));
+
 /** Jugada de la solución, con origen y destino para dibujarla. */
-export function answerMove(drill: Drill) {
-  return (
-    new Chess(drill.fen).moves({ verbose: true }).find((move) => sameMove(move.san, drill.answer)) ?? null
-  );
+export function answerMove(drill: Drill, san = drill.answer) {
+  return new Chess(drill.fen).moves({ verbose: true }).find((move) => sameMove(move.san, san)) ?? null;
 }

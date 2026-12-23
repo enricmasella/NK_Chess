@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { MAX_MISTAKES, mistakeKey, parseMistake, type Mistake } from "./mistakes";
 import { dayKey, lapsed, reviewed, type DayLog, type ReviewCard } from "./schedule";
 
 const KEY = "nkchess.progress.v1";
@@ -19,10 +20,12 @@ export interface ProgressState {
   cards: Record<string, ReviewCard>;
   /** Actividad por día, `AAAA-MM-DD`. */
   days: Record<string, DayLog>;
+  /** Errores de partidas propias, por clave de ejercicio. */
+  mistakes: Record<string, Mistake>;
   /** Ejercicios que se propone resolver cada día. */
   goal: number;
 }
-export const EMPTY: ProgressState = { chapters: {}, cards: {}, days: {}, goal: DEFAULT_GOAL };
+export const EMPTY: ProgressState = { chapters: {}, cards: {}, days: {}, mistakes: {}, goal: DEFAULT_GOAL };
 const NEW_CHAPTER: ChapterProgress = { studied: false, solved: [], failed: [] };
 
 /** Cursos que cambiaron de identificador: su progreso guardado se conserva. */
@@ -94,7 +97,13 @@ export function parseProgress(raw: string, today: string): ProgressState | null 
       if (done > 0) days[day] = { done, clean: Math.min(done, count(log.clean)) };
     }
   }
-  return { chapters, cards, days, goal: GOALS.find((goal) => goal === parsed.goal) ?? DEFAULT_GOAL };
+
+  const mistakes: ProgressState["mistakes"] = {};
+  for (const value of Object.values(isRecord(parsed.mistakes) ? parsed.mistakes : {}).slice(-MAX_MISTAKES)) {
+    const mistake = parseMistake(value);
+    if (mistake) mistakes[mistakeKey(mistake)] = mistake;
+  }
+  return { chapters, cards, days, mistakes, goal: GOALS.find((goal) => goal === parsed.goal) ?? DEFAULT_GOAL };
 }
 
 function read(): ProgressState {
@@ -183,6 +192,29 @@ export function withFailed(
   };
 }
 
+/** Estado tras añadir los errores de una partida: tocan hoy. Los más antiguos dejan sitio a los nuevos. */
+export function withMistakes(current: ProgressState, added: Mistake[], today: string): ProgressState {
+  const mistakes = { ...current.mistakes };
+  const cards = { ...current.cards };
+  for (const mistake of added) {
+    const key = mistakeKey(mistake);
+    delete mistakes[key];
+    mistakes[key] = mistake;
+    cards[key] = lapsed(cards[key], today);
+  }
+  for (const key of Object.keys(mistakes).slice(0, -MAX_MISTAKES)) {
+    delete mistakes[key];
+    delete cards[key];
+  }
+  return { ...current, mistakes, cards };
+}
+
+export function withoutMistake(current: ProgressState, key: string): ProgressState {
+  const { [key]: _mistake, ...mistakes } = current.mistakes;
+  const { [key]: _card, ...cards } = current.cards;
+  return { ...current, mistakes, cards };
+}
+
 export function useProgress() {
   const snapshot = useSyncExternalStore(subscribe, () => state, () => state);
 
@@ -203,6 +235,12 @@ export function useProgress() {
     commit(withFailed(state, chapterId, key, dayKey()));
   }, []);
 
+  const addMistakes = useCallback((added: Mistake[]) => {
+    if (added.length > 0) commit(withMistakes(state, added, dayKey()));
+  }, []);
+
+  const removeMistake = useCallback((key: string) => commit(withoutMistake(state, key)), []);
+
   const setGoal = useCallback((goal: number) => commit({ ...state, goal }), []);
 
   /** Sustituye el progreso por el de una copia. Devuelve falso si el texto no es una copia válida. */
@@ -215,7 +253,7 @@ export function useProgress() {
 
   const reset = useCallback(() => commit(EMPTY), []);
 
-  return { progress: snapshot, unsaved, markStudied, markSolved, markFailed, setGoal, restore, reset };
+  return { progress: snapshot, unsaved, markStudied, markSolved, markFailed, addMistakes, removeMistake, setGoal, restore, reset };
 }
 
 export function xpOf(progress: ProgressState): number {

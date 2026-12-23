@@ -102,6 +102,7 @@ it("rechaza una copia que no es de progreso e ignora los datos dañados", () => 
     chapters: { b: { studied: false, solved: ["x"], failed: [] } },
     cards: { x: { box: 1, due: TODAY, lapses: 0 } },
     days: { [TODAY]: { done: 2, clean: 2 } },
+    mistakes: {},
     goal: 10,
   });
 });

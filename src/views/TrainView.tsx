@@ -3,7 +3,7 @@ import { DrillRunner } from "../components/DrillRunner";
 import { LineRunner } from "../components/LineRunner";
 import { CATEGORY_LABEL, COURSES, getCourse, LEVEL_LABEL } from "../data";
 import type { Category, Drill, Level } from "../data/types";
-import { drillKey, dueDrills, failedDrills, filterDrills, todaySession } from "../lib/drills";
+import { drillKey, dueDrills, failedDrills, filterDrills, mistakeDrills, todaySession } from "../lib/drills";
 import { useProgress } from "../lib/progress";
 import { dayKey, streak } from "../lib/schedule";
 
@@ -164,13 +164,14 @@ function FreePractice({ courseId, ...record }: RecordProps & { courseId: string 
   progressRef.current = progress;
   const [category, setCategory] = useState<Category | "all">("all");
   const [level, setLevel] = useState<Level | "all">("all");
-  const [onlyFailed, setOnlyFailed] = useState(false);
+  const [only, setOnly] = useState<"failed" | "mistakes" | null>(null);
   const [round, setRound] = useState(0);
 
   const pool = useMemo(() => {
+    if (only === "mistakes") return shuffled(mistakeDrills(progressRef.current));
     let drills = filterDrills({ category, level, courseId });
     // La lista de fallados se fija al entrar: acertar uno no mueve los demás.
-    if (onlyFailed) {
+    if (only === "failed") {
       const chosen = new Set(drills.map((drill) => drill.courseId));
       drills = failedDrills(progressRef.current).filter((drill) => chosen.has(drill.courseId));
     }
@@ -179,7 +180,7 @@ function FreePractice({ courseId, ...record }: RecordProps & { courseId: string 
     const mixed = shuffled(drills);
     // Primero lo que falta por resolver. Se ordena al mezclar, no tras cada acierto.
     return [...mixed.filter((drill) => !isSolved(drill)), ...mixed.filter(isSolved)];
-  }, [category, level, courseId, onlyFailed, round]);
+  }, [category, level, courseId, only, round]);
 
   const failed = useMemo(() => failedDrills(progress).length, [progress]);
   const solvedKeys = useMemo(
@@ -191,7 +192,7 @@ function FreePractice({ courseId, ...record }: RecordProps & { courseId: string 
     <>
       <div className="toolbar">
         <CoursePicker mode="libre" value={courseId ?? ""} />
-        {!courseId && (
+        {!courseId && only !== "mistakes" && (
           <>
             <div className="chips" role="group" aria-label="Filtrar por tipo de curso">
               {CATEGORIES.map((item) => (
@@ -217,8 +218,19 @@ function FreePractice({ courseId, ...record }: RecordProps & { courseId: string 
             </label>
           </>
         )}
-        <button className="chip" aria-pressed={onlyFailed} onClick={() => setOnlyFailed(!onlyFailed)}>
+        <button
+          className="chip"
+          aria-pressed={only === "failed"}
+          onClick={() => setOnly(only === "failed" ? null : "failed")}
+        >
           Fallados ({failed})
+        </button>
+        <button
+          className="chip"
+          aria-pressed={only === "mistakes"}
+          onClick={() => setOnly(only === "mistakes" ? null : "mistakes")}
+        >
+          De tus partidas ({Object.keys(progress.mistakes).length})
         </button>
         <button className="btn ghost spacer" onClick={() => setRound(round + 1)}>
           Mezclar de nuevo
@@ -227,14 +239,16 @@ function FreePractice({ courseId, ...record }: RecordProps & { courseId: string 
 
       {pool.length > 0 ? (
         <DrillRunner
-          key={`${round}-${category}-${level}-${onlyFailed}`}
+          key={`${round}-${category}-${level}-${only}`}
           drills={pool}
           solvedKeys={solvedKeys}
           {...record}
         />
       ) : (
         <div className="empty">
-          {onlyFailed
+          {only === "mistakes"
+            ? "Aún no hay errores de tus partidas. Juega contra el motor: al acabar, los más graves aparecerán aquí."
+            : only === "failed"
             ? "No tienes nada que repasar aquí. Los ejercicios que falles o cuya solución mires aparecerán en esta lista."
             : "No hay ejercicios con estos filtros."}
         </div>

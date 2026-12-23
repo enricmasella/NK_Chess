@@ -2734,6 +2734,53 @@ button.ply-move:hover {
   gap: 8px 16px;
 }
 
+.game-mistakes {
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+}
+
+.game-mistakes p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.game-mistakes p:last-child {
+  margin-bottom: 0;
+}
+
+.game-mistakes ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.game-mistakes li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.game-mistakes li button span {
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .game-mistakes li button:hover {
+    border-color: var(--text);
+  }
+}
+
 /* Engine Stats */
 .telemetry-item {
   display: flex;

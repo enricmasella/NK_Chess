@@ -4,7 +4,9 @@ import { getCourse } from "../data";
 import type { Drill } from "../data/types";
 import { analyzeMove } from "../lib/chessEngine";
 import { MAIN_LINE, positionKey } from "../lib/chess";
-import { answerMove, drillKey, sameMove } from "../lib/drills";
+import { answerMove, drillKey, solves } from "../lib/drills";
+import { MISTAKES_ID } from "../lib/mistakes";
+import { useProgress } from "../lib/progress";
 import { fullRepertoire } from "../lib/repertoire";
 import { Board } from "./Board";
 
@@ -54,6 +56,8 @@ export function DrillRunner({
   /** Primer resultado de cada ejercicio de la sesión: verdadero si salió a la primera. */
   const [results, setResults] = useState<Map<string, boolean>>(new Map());
 
+  const { progress, removeMistake } = useProgress();
+
   const drill = queue[index];
   const answer = useMemo(() => (drill ? answerMove(drill) : null), [drill]);
   const solvedSet = useMemo(() => new Set(solvedKeys), [solvedKeys]);
@@ -69,6 +73,9 @@ export function DrillRunner({
   if (!drill) return <SessionSummary drills={drills} results={results} onRestart={onRestart} />;
 
   const key = drillKey(drill);
+  const own = drill.courseId === MISTAKES_ID;
+  // En un error propio puede valer más de una jugada: el tablero enseña la que se ha hecho.
+  const solution = status === "good" && attempt ? answerMove(drill, attempt.san) : answer;
   const course = getCourse(drill.courseId);
   // Juega quien tiene el turno: al mezclar cursos conviven ejercicios de los dos bandos.
   const orientation = drill.fen.split(" ")[1] === "b" ? "black" : "white";
@@ -91,7 +98,8 @@ export function DrillRunner({
       return;
     }
     setVerdict(null);
-    if (sameMove(san, drill.answer)) {
+    if (solves(drill, san)) {
+      setAttempt({ san, note: "" });
       setStatus("good");
       settle(clean);
       // Repetir la solución sirve para practicar, pero no puntúa.
@@ -117,7 +125,7 @@ export function DrillRunner({
     analyzeMove(drill.fen, san)
       .then((result) =>
         // No se nombra la mejor jugada: suele ser la solución.
-        setVerdict((current) => (current === null ? null : verdictText(san, result.centipawnLoss))),
+        setVerdict((current) => (current === null ? null : verdictText(san, result.centipawnLoss, own))),
       )
       .catch(() => setVerdict("El motor no está disponible en este navegador."));
   };
@@ -141,8 +149,8 @@ export function DrillRunner({
       <div>
         <div className="board-frame">
           <Board
-            fen={status === "good" && answer ? answer.after : drill.fen}
-            lastMove={status === "good" ? answer : drill.previous}
+            fen={status === "good" && solution ? solution.after : drill.fen}
+            lastMove={status === "good" ? solution : drill.previous}
             recommendationArrow={status === "shown" ? answer : null}
             orientation={orientation}
             interactive={status !== "good"}
@@ -196,7 +204,9 @@ export function DrillRunner({
               El rival acaba de jugar <strong>{drill.previous.san}</strong>.{" "}
             </>
           )}
-          Encuentra la jugada que enseña el curso y hazla en el tablero.
+          {own
+            ? "Aquí te equivocaste en tu partida. Encuentra una jugada mejor."
+            : "Encuentra la jugada que enseña el curso y hazla en el tablero."}
         </p>
       </aside>
 
@@ -204,12 +214,13 @@ export function DrillRunner({
         <div className="drill-state" aria-live="polite">
           {status === "good" && (
             <div className="drill-feedback good">
-              Correcto: <strong>{drill.answer}</strong>.
+              Correcto: <strong>{own ? solution?.san : drill.answer}</strong>.
+              {own && solution && solution.san !== answer?.san && ` También valía ${drill.answer}.`}
             </div>
           )}
           {status === "bad" && attempt && (
             <div className="drill-feedback bad">
-              {attempt.san} no es la jugada del curso. Vuelve a intentarlo o pide una pista.
+              {attempt.san} {own ? "no basta: hay una jugada mejor" : "no es la jugada del curso"}. Vuelve a intentarlo o pide una pista.
             </div>
           )}
           {status === "other" && attempt && (
@@ -238,7 +249,17 @@ export function DrillRunner({
               {drill.lineName !== MAIN_LINE && ` · ${drill.lineName}`}
             </p>
             <p>{drill.note}</p>
-            <a href={`#/curso/${drill.courseId}/${drill.chapterId}`}>Estudiar el capítulo</a>
+            {!own && <a href={`#/curso/${drill.courseId}/${drill.chapterId}`}>Estudiar el capítulo</a>}
+            {own && (
+              <button
+                type="button"
+                className="btn ghost drill-why"
+                disabled={!progress.mistakes[key]}
+                onClick={() => removeMistake(key)}
+              >
+                {progress.mistakes[key] ? "Quitar de mi repaso" : "Quitado de tu repaso"}
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -246,7 +267,8 @@ export function DrillRunner({
   );
 }
 
-function verdictText(san: string, loss: number): string {
+function verdictText(san: string, loss: number, own: boolean): string {
+  if (loss <= 30 && own) return `${san} es casi igual de buena según el motor. Busca otra que la iguale o la supere.`;
   if (loss <= 30) return `${san} es igual de buena según el motor, pero no es la que entrena este curso.`;
   if (loss <= 70) return `${san} es jugable: cede muy poco según el motor.`;
   if (loss <= 150) return `${san} es una imprecisión: cede algo más de medio peón.`;
@@ -288,10 +310,16 @@ function SessionSummary({
         <ul className="missed-list">
           {missed.map((drill) => (
             <li key={drillKey(drill)}>
-              <a href={`#/curso/${drill.courseId}/${drill.chapterId}`}>
-                <strong>{drill.answer}</strong> · {drill.label} · {getCourse(drill.courseId)?.name}:{" "}
-                {drill.chapterTitle}
-              </a>
+              {drill.courseId === MISTAKES_ID ? (
+                <>
+                  <strong>{drill.answer}</strong> · {drill.label} · {drill.chapterTitle}
+                </>
+              ) : (
+                <a href={`#/curso/${drill.courseId}/${drill.chapterId}`}>
+                  <strong>{drill.answer}</strong> · {drill.label} · {getCourse(drill.courseId)?.name}:{" "}
+                  {drill.chapterTitle}
+                </a>
+              )}
             </li>
           ))}
         </ul>

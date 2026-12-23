@@ -83,7 +83,7 @@ export function chapterDrills(course: Course, chapter: Chapter): Drill[] {
 }
 
 /** Número de la jugada que toca. No incluye la jugada: es la solución del ejercicio. */
-function moveLabel(fen: string): string {
+export function moveLabel(fen: string): string {
   const parts = fen.split(" ");
   return `jugada ${parts[5] ?? 1}${parts[1] === "b" ? "..." : ""}`;
 }

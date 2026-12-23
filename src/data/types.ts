@@ -84,6 +84,8 @@ export interface Drill {
   fen: string;
   /** Expected move in SAN. */
   answer: string;
+  /** Otras jugadas que también valen. Solo en los errores de partidas propias. */
+  accepts?: string[];
   /** Número de jugada, p. ej. "jugada 12...". Nunca la respuesta. */
   label: string;
   courseId: string;
