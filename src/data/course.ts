@@ -49,6 +49,9 @@ export const SOURCES_CHECKED = "2026-11-06";
 /** Fecha de la segunda revisión: capítulos corregidos o añadidos entonces. */
 export const RECHECKED = "2026-12-22";
 
+/** Fecha de la ampliación de los cursos cortos. */
+export const EXPANDED = "2026-12-23";
+
 function toSource([kind, label, url, checked = SOURCES_CHECKED]: [SourceKind, string, string?, string?]): Source {
   return url ? { kind, label, url, checked } : { kind, label, checked };
 }

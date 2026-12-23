@@ -5,8 +5,8 @@ ejercicios que se corrigen solos.
 
 **Pruébalo en [nkchess-tool.vercel.app](https://nkchess-tool.vercel.app/)**, sin instalar nada.
 
-- **73 cursos**, 224 capítulos y 387 líneas y variantes.
-- Tablero interactivo, estudios paso a paso y 1.913 ejercicios que se corrigen solos.
+- **73 cursos**, 391 capítulos y 757 líneas y variantes.
+- Tablero interactivo, estudios paso a paso y 3.989 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
 - Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN.
 - Entrenamiento con sesión diaria y repaso espaciado (1, 3, 7, 16, 35 y 90 días), práctica libre por

@@ -1,4 +1,4 @@
-import { course, RECHECKED } from "./course";
+import { course, EXPANDED, RECHECKED } from "./course";
 
 export const BLACK_COURSES = [
   course({
@@ -114,6 +114,69 @@ export const BLACK_COURSES = [
           conf: "C",
         },
       ],
+      [
+        "7...Ne4: cambiar un caballo",
+        "Es la alternativa a ...Qe8. El caballo salta a e4 y ofrece un cambio que alivia la posición, porque el negro tiene menos espacio. Si el blanco toma, el peón queda en e4 y ...d5 lo sostiene.",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Ne4 Nxe4 fxe4 Nd2 d5 f3 exf3 Nxf3 dxc4",
+        {
+          alts: [
+            [
+              "8.Qc2: no cambiar en e4",
+              "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Ne4 Qc2 Nxc3 Qxc3 a5 b3 Bf6",
+              "El negro toma en c3 y fija el ala de dama con ...a5. ...Bf6 pone el alfil en la gran diagonal y prepara ...e5.",
+            ],
+          ],
+          plans: [
+            "Ocupar e5 y presionar por la columna f abierta.",
+            "...dxc4, ...Nc6 y ...Bf6 contra d4.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.c4 y e3 sin fianchetto",
+        "Si el blanco no juega g3, el alfil de d3 mira a f5. El plan no cambia: enroque, ...d6, ...Nc6 y ...e5. En cuanto llega esa ruptura, el alfil de c8 cobra vida.",
+        "d4 f5 c4 Nf6 Nc3 e6 Nf3 Be7 e3 O-O Bd3 d6 O-O Nc6 a3 e5",
+        {
+          alts: [
+            [
+              "5.Bg5: la clavada",
+              "d4 f5 c4 Nf6 Nc3 e6 Nf3 Be7 Bg5 O-O e3 d6 Be2 Ne4 Bxe7 Qxe7",
+              "Enroca y salta a e4. El cambio de alfiles en e7 te quita la pieza más pasiva.",
+            ],
+            [
+              "4.e3 Bb4",
+              "d4 f5 c4 Nf6 Nc3 e6 e3 Bb4 Bd2 O-O Bd3 b6",
+              "Con el caballo en c3 puedes clavar y pasar a un esquema de Nimzoindia con ...f5 ya jugado.",
+            ],
+          ],
+          plans: [
+            "b4 y c5 en el ala de dama, o d5 para cerrar.",
+            "...e5-e4, ...Qe8-h5 y ataque en el ala de rey.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -160,6 +223,109 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "Contra el fianchetto: g3 y Bg2",
+        "El alfil de g2 defiende muy bien el enroque blanco, así que el ataque con ...f5 pierde fuerza. El plan es otro: ...e5, ...c6 y cambiar en d4 para que el caballo salte a c5 y la torre presione e4.",
+        "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Re8 Re1 exd4 Nxd4 Nc5",
+        {
+          alts: [
+            [
+              "6...Nc6 7.Nc3 a6: la Panno",
+              "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nc6 Nc3 a6 d5 Na5 Nd2 c5",
+              "El caballo provoca d5 y va a a5, donde ataca c4. Con ...c5 y ...b5 juegas en el ala de dama.",
+            ],
+          ],
+          plans: ["Bf4, Qc2 y presión sobre d6.", "...a5-a4, ...Qa5 o ...Qb6 y presión sobre e4 y c4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: King's Indian Defence",
+              "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "El ataque de los Cuatro Peones",
+        "El blanco pone peones en c4, d4, e4 y f4. No los dejes avanzar juntos: ...c5 y ...e6 abren la columna e, y la torre de e8 frena e5. Cuanto más se abra el centro, más se notan sus casillas débiles.",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Re8 Nd2 a6 a4 Nbd7",
+        {
+          alts: [
+            [
+              "10.e5: la ruptura directa",
+              "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Re8 e5 dxe5 fxe5 Ng4 Bg5 Qb6",
+              "El blanco abre todo. Cambia y salta a g4: ...Qb6 ataca b2 y amenaza jaque en la diagonal g1-a7.",
+            ],
+            [
+              "7.dxc5 Qa5",
+              "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 dxc5 Qa5 Bd3 Qxc5 Qe2 Nc6",
+              "No hace falta recuperar enseguida: la dama vuelve a c5 y le impide al blanco enrocar corto con comodidad.",
+            ],
+          ],
+          plans: ["Nc4, Bf3 y el avance e5.", "...c4, ...Nc5 y presión sobre e4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: King's Indian Defence",
+              "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra el Averbakh y contra h3",
+        "Con Be2 y Bg5 el blanco impide ...e5, que perdería material. Cambia de plan: ...c5 y ...e6 atacan el centro por el otro lado, y ...Bg4 entrega el alfil que tiene menos futuro.",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 e6 Qd2 exd5 exd5 Re8 Nf3 Bg4 O-O Nbd7",
+        {
+          alts: [
+            [
+              "5.h3: la Makogonov",
+              "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Nf3 e5 d5 a5 Bg5 Na6 Nd2 Qe8",
+              "Aquí ...e5 sí funciona. Tras d5, ...a5 asegura c5 para el caballo y ...Qe8 deshace la clavada.",
+            ],
+            [
+              "7.dxc5 Qa5",
+              "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 dxc5 Qa5 Bd2 Qxc5 Nf3 Nc6",
+              "Si el blanco cambia en c5, la dama recupera el peón y ...Nc6 completa el desarrollo.",
+            ],
+          ],
+          plans: ["Qd2, Bh6 y juego en la columna e.", "...Qb6, ...a6 y ...b5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: King's Indian Defence",
+              "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -193,6 +359,68 @@ export const BLACK_COURSES = [
             "Bd3, enroque y Qc2 para preparar e4; d5 cierra la diagonal de b7.",
             "...Nf6, ...O-O y ...Bxc3 seguido de ...Ne4 y presión en la gran diagonal.",
           ],
+        },
+      ],
+      [
+        "Contra 3.Nc3: ...e6 y ...Bb4",
+        "El caballo en c3 permite clavarlo. ...Bb4, ...Bb7 y ...Nf6 presionan e4 y el blanco suele defenderlo con la dama. Entonces ...d5 abre el centro y los cambios alivian tu falta de espacio.",
+        "e4 b6 d4 Bb7 Nc3 e6 Nf3 Bb4 Bd3 Nf6 Qe2 d5 exd5 Nxd5 Bd2 Nxc3 bxc3 Be7",
+        {
+          alts: [
+            [
+              "4.a3: impedir la clavada",
+              "e4 b6 d4 Bb7 Nc3 e6 a3 Nf6 Bd3 c5 Nf3 cxd4 Nxd4 Nc6",
+              "El blanco pierde un tiempo. Juega ...c5 y cambia en d4: es una Siciliana con el alfil ya en b7.",
+            ],
+          ],
+          plans: [
+            "Enroque, Ne5 y ataque con los dos alfiles.",
+            "...c5, ...Nd7 y ...O-O; presión sobre la gran diagonal.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra Bd3, f3 y d5",
+        "El desarrollo con Bd3 y Qe2 es el más cómodo para el blanco. No tengas prisa: ...Be7, enroque y ...c5. Cuando estés listo, ...d5 obliga a definir el centro y con e5 la posición pasa a ser una Francesa.",
+        "e4 b6 d4 Bb7 Bd3 e6 Nf3 c5 c3 Nf6 Qe2 Be7 O-O Nc6 a3 d5 e5 Nd7",
+        {
+          alts: [
+            [
+              "3.f3: un muro lento",
+              "e4 b6 d4 Bb7 f3 e6 Be3 d5 e5 c5 c3 Ne7",
+              "El blanco protege e4 y debilita su rey. ...d5 y ...c5 atacan la cadena por la base, y ...Ne7 va a f5.",
+            ],
+            [
+              "3.d5: cerrar la diagonal",
+              "e4 b6 d4 Bb7 d5 e6 c4 Bb4+ Bd2 Qe7",
+              "El blanco tapa tu alfil. ...e6 lo discute y ...Bb4+ desarrolla con jaque.",
+            ],
+          ],
+          plans: [
+            "Espacio en el centro y ataque en el ala de rey.",
+            "...Ba6 para cambiar el alfil malo, ...cxd4 y columna c.",
+          ],
+          trans: ["Tras ...d5 y e5 la estructura es la de la Defensa Francesa"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -230,6 +458,84 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "Contra el fianchetto: g3 y Bg2",
+        "Es la respuesta más seria del blanco: su alfil presiona d5 y el caballo va a e5. El plan de negras empieza por el alfil malo: ...Bd7 y ...Be8 lo llevan a h5 o g6, fuera de la cadena de peones.",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 Ne5 O-O Bb2 Bd7 Nd2 Be8",
+        {
+          alts: [
+            [
+              "4.Nh3: caballo hacia f4",
+              "d4 f5 g3 Nf6 Bg2 e6 Nh3 d5 O-O Bd6 c4 c6 Bf4 Be7 Nd2 O-O",
+              "El caballo no va a f3 para controlar f4 y d3. Evita el cambio de alfiles con ...Be7 y sigue con tu desarrollo.",
+            ],
+          ],
+          plans: ["Nd3-f3 y cambio de alfiles con Ba3.", "...Bh5, ...Nbd7 y ...g5 en el ala de rey."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 7.Bf4: cambiar en f4",
+        "El blanco quiere cambiar tu alfil bueno. Acéptalo tú primero: gxf4 le dobla los peones y abre la columna g, y a cambio controla e5. Coloca el caballo en e4, que nadie puede echar sin f3.",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Bf4 Bxf4 gxf4 O-O e3 Nbd7 Nbd2 Ne4",
+        {
+          alts: [
+            [
+              "3.Nc3 con e3 y Bd3",
+              "d4 f5 c4 Nf6 Nc3 e6 e3 d5 Bd3 c6 f4 Be7 Nf3 O-O",
+              "El blanco copia tu muro con f4. El juego se bloquea: enroca y prepara ...Ne4.",
+            ],
+          ],
+          plans: ["Rfc1, Ne5 y b4-b5 en el ala de dama.", "...Ndf6, ...Bd7-e8-h5 y presión sobre f4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra cxd5 y contra g4",
+        "Si el blanco cambia en d5, retomas con el peón de e y el alfil de c8 queda libre. Como el peón de f5 está atacado, el caballo sale por h6: lo defiende y no estorba a la dama.",
+        "d4 d5 c4 e6 Nc3 c6 e3 f5 cxd5 exd5 Bd3 Bd6 Qc2 Nh6 Nge2 O-O a3 Nd7",
+        {
+          alts: [
+            [
+              "5.g4: el gambito de Portisch",
+              "d4 d5 c4 e6 Nc3 c6 e3 f5 g4 Nf6 gxf5 exf5 Qf3 Be6",
+              "El blanco ataca f5. No tomes en g4: deja que cambie y recupera con el peón, porque ...Be6 completa una posición sólida.",
+            ],
+          ],
+          plans: ["b4-b5: el ataque de minorías.", "...Nf6-e4, ...Qf6 y ...g5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -265,6 +571,89 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "7...Nc6: atraer el peón a d5",
+        "El caballo provoca d5 y salta a e5. Tras el cambio, tus peones doblados controlan d4 y f4. Cuando el blanco rompe con e4, ...e6 y ...c6 abren el centro para la torre y el alfil de c8.",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 e6 dxe6 c6",
+        {
+          alts: [
+            [
+              "8...Na5: ir a por c4",
+              "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 b3 c5",
+              "El caballo ataca c4. b3 lo defiende y ...c5 fija el centro; después preparas ...a6 y ...b5.",
+            ],
+          ],
+          plans: ["exf5 y presión en las columnas d y e.", "...Be6, ...Qe7 y peones centrales móviles."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra e3, contra h4 y contra b4",
+        "No todos juegan g3. Contra e3 y Be2, enroca y prepara ...e5 con ...Nbd7. El blanco gana espacio con b4 y su dama en b3 mira a tu rey: ...Kh8 sale de la diagonal sin prisa.",
+        "d4 f5 c4 Nf6 Nc3 g6 Nf3 Bg7 e3 O-O Be2 d6 O-O c6 b4 Nbd7 Qb3 Kh8",
+        {
+          alts: [
+            [
+              "4.h4: el asalto",
+              "d4 f5 c4 Nf6 Nc3 g6 h4 d6 h5 Nxh5 Rxh5 gxh5 e4 Bg7",
+              "El blanco sacrifica la torre por el caballo en h5. Toma y juega ...Bg7: hay que defenderse con cuidado, pero tienes calidad de más.",
+            ],
+            [
+              "4.b4: fianchetto doble",
+              "d4 f5 Nf3 Nf6 g3 g6 b4 Bg7 Bb2 O-O Bg2 d6 O-O Ne4",
+              "Sigue desarrollando. ...Ne4 aprovecha que nadie controla e4.",
+            ],
+          ],
+          plans: ["c5 y juego en el ala de dama.", "...e5, ...Qe7 y ...f4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "7...c6: la variante Warsaw",
+        "Una jugada flexible: controla d5 y deja c7 para la dama. Si el blanco avanza d5, ...e5 lo obliga a decidir. Tras la toma al paso retomas con el alfil, atacas c4 y el caballo sale por a6.",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 d5 e5 dxe6 Bxe6 Qd3 Na6",
+        {
+          alts: [
+            [
+              "8.b3 Qc7",
+              "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b3 Qc7 Bb2 e5",
+              "El blanco no fuerza nada. La dama prepara ...e5, que llega en la jugada siguiente.",
+            ],
+          ],
+          plans: ["Bf4, Rad1 y presión sobre d6.", "...Nc5, ...Qe7 y ...Rad8."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -276,7 +665,7 @@ export const BLACK_COURSES = [
     elo: "1000–2000",
     tags: ["Dutch", "Staunton", "gambito"],
     summary:
-      "Mini curso para completar la Holandesa: el gambito Staunton y el Muro de piedra con ...Be7. En el primero el negro iguala; en el segundo el blanco conserva una ligera ventaja.",
+      "Lo que falta para completar la Holandesa: el gambito Staunton, el Muro de piedra con ...Be7 y las jugadas raras de la segunda: 2.Bg5, 2.Nc3, 2.Bf4, 2.Qd3 y 2.h3.",
     chapters: [
       [
         "El gambito Staunton: 2.e4 y ...g6",
@@ -335,6 +724,102 @@ export const BLACK_COURSES = [
               "Wikipedia: Dutch Defence, Holandés clásico",
               "https://en.wikipedia.org/wiki/Dutch_Defence",
             ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.Bg5: ...g6 y ...h6",
+        "El alfil impide ...Nf6 porque lo cambiaría, y ...e6 perdería la dama. ...g6 resuelve el problema. Tras e4 y los cambios, ...d5 gana tiempos y el caballo sale por h6 camino de f5.",
+        "d4 f5 Bg5 g6 Nc3 Bg7 e4 fxe4 Nxe4 d5 Nc5 b6 Nb3 Nh6",
+        {
+          alts: [
+            [
+              "3.e3: desarrollo tranquilo",
+              "d4 f5 Bg5 g6 e3 Bg7 Nf3 h6 Bf4 d6 h4 Nf6",
+              "...h6 obliga a decidir al alfil y luego ...d6 con ...Nf6 dan un esquema Leningrado normal.",
+            ],
+            [
+              "2...h6 3.Bh4 g5: perseguir el alfil",
+              "d4 f5 Bg5 h6 Bh4 g5 e4 Bg7 Bg3 e6",
+              "El blanco contesta e4. No cojas en h4: Qh5 sería mate. ...Bg7 desarrolla y deja f8 para el rey.",
+            ],
+          ],
+          plans: ["h4-h5 y ataque contra g6.", "...Nf5, ...Qd6 y ...Nc6 contra d4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.Nc3: impedir e4",
+        "El blanco prepara e4 y ...d5 lo frena. Si cambia en f6, retoma con el peón de e: ...Be6 y ...c6 sostienen el centro, y tienes la pareja de alfiles.",
+        "d4 f5 Nc3 Nf6 Bg5 d5 Bxf6 exf6 e3 Be6 Bd3 g6 Qf3 c6 Nge2 Nd7",
+        {
+          alts: [
+            [
+              "3.e4: gambito al estilo Blackmar",
+              "d4 f5 Nc3 d5 e4 dxe4 Bf4 Nf6 f3 e6 fxe4 fxe4",
+              "Toma en e4 y devuelve el peón con ...e6 si hace falta. El blanco tiene desarrollo, pero ninguna amenaza directa.",
+            ],
+            [
+              "3.Bf4 a6",
+              "d4 f5 Nc3 d5 Bf4 a6 e3 e6 Nf3 Nf6",
+              "El blanco quería Nb5. ...a6 lo impide y luego ...e6 y ...Nf6 completan el muro.",
+            ],
+          ],
+          plans: [
+            "Enroque largo y ruptura con g4 o e4.",
+            "...Nb6, ...Bd6 y enroque en el lado contrario al ataque.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.Bf4, 2.Qd3 y 2.h3",
+        "Un Londres contra la Holandesa. ...b6 y ...Bb7 refuerzan e4, la casilla que ya controla f5. Cuando el blanco juega h3 y c4, el caballo salta a e4 y puedes preparar ...d6 o ...g5.",
+        "d4 f5 Bf4 Nf6 e3 e6 Nf3 b6 Bd3 Bb7 O-O Be7 h3 O-O c4 Ne4",
+        {
+          alts: [
+            [
+              "2.Qd3 e6 3.g4",
+              "d4 f5 Qd3 e6 g4 fxg4 h3 Nf6 hxg4 d5",
+              "El blanco sacrifica un peón. Toma en g4 y desarrolla: ...Nf6 y ...d5 cierran la diagonal hacia h7.",
+            ],
+            [
+              "2.h3 con g4",
+              "d4 f5 h3 Nf6 g4 d5 g5 Ne4",
+              "No abras la columna h: ...d5 ocupa el centro y el caballo encuentra una casilla ideal en e4.",
+            ],
+          ],
+          plans: ["Nc3, Rc1 y c5.", "...Bf6, ...d6 y ...Nd7; ataque con ...g5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Dutch Defence", "https://en.wikipedia.org/wiki/Dutch_Defence"],
           ],
           conf: "B",
         },
@@ -561,7 +1046,7 @@ export const BLACK_COURSES = [
     elo: "800–2000",
     tags: ["bonus", "Caro-Kann", "repertorio"],
     summary:
-      "Variantes para completar el repertorio de la Caro-Kann: contra 2.Nf3 y contra el Panov acelerado con 2.c4.",
+      "Variantes para completar el repertorio de la Caro-Kann: contra 2.Nf3, contra el Panov acelerado con 2.c4 y contra las sorpresas 2.b3, 2.f4 y 2.Bc4.",
     chapters: [
       [
         "Contra 2.Nf3 con transposición al Panov",
@@ -583,6 +1068,114 @@ export const BLACK_COURSES = [
             "d4, Bb5 o Bc4 y enroque, con juego de piezas.",
             "...e6 o ...g6, desarrollar y presionar d4 cuando avance.",
           ],
+        },
+      ],
+      [
+        "2.c4 con 5.Qa4+ y 5.Bb5+",
+        "El blanco intenta quedarse el peón de d5. El jaque obliga a ...Nbd7, pero no pasa nada: ...g6, ...Bg7 y enroque. Después ...Nb6 ataca a la dama, al alfil y a d5 al mismo tiempo, y recuperas el peón.",
+        "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Qa4+ Nbd7 Nc3 g6 Nf3 Bg7 Bc4 O-O O-O Nb6",
+        {
+          alts: [
+            [
+              "5.Bb5+ Nbd7",
+              "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Bb5+ Nbd7 Nc3 a6 Qa4 Rb8 Bxd7+ Qxd7 Qxd7+ Bxd7",
+              "El mismo plan con ...a6. Si el blanco cambia todo en d7, recuperas con el alfil y ...Rb8 defiende b7.",
+            ],
+            [
+              "3.cxd5: el Panov normal",
+              "e4 c6 c4 d5 cxd5 cxd5 exd5 Nf6 Nc3 Nxd5 d4 Nc6 Nf3 Bg4",
+              "Cambia y recupera en d5 con el caballo. ...Bg4 presiona el peón aislado de d4.",
+            ],
+          ],
+          plans: ["Bb3, d4 y Nge5 para sostener d5.", "...Nbxd5 o ...Nfxd5, y control de d5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.b3, 2.f4 y 2.Bc4",
+        "El gambito con b3 busca enrocar largo y recuperar en e4. ...Bf5 defiende el peón y ...Qa5 ataca a2. Contra g4, ...h5 frena el avance y ...Be7 completa el desarrollo con un peón de más.",
+        "e4 c6 b3 d5 Bb2 dxe4 Nc3 Nf6 Qe2 Bf5 O-O-O Qa5 Kb1 e6 h3 h5 f3 exf3 Nxf3 Be7",
+        {
+          alts: [
+            [
+              "2.f4 d5 3.e5",
+              "e4 c6 f4 d5 e5 h5 Nf3 Bf5 d4 e6 Be3 Nh6",
+              "El blanco encierra su propio alfil. ...h5 frena g4, el alfil ocupa f5 y el caballo sale por h6.",
+            ],
+            [
+              "2.Bc4 d5",
+              "e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nf6 d4 Nc6",
+              "Ganas un tiempo al alfil y llegas a una variante del Cambio en la que ya has igualado.",
+            ],
+          ],
+          plans: ["Ne5, Bc4 y presión por la columna f.", "...Nbd7, enroque y ...Rfe8."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "2.Nf3 d5 3.e5, 3.d3 y 3.exd5",
+        "Con el caballo en f3 puedes jugar ...Bg4 antes de ...e6: el alfil malo sale de la cadena. Si el blanco lo echa con h3, cámbialo en f3 y ataca d4 con ...c5. El caballo de c6 presiona e5.",
+        "e4 c6 Nf3 d5 e5 Bg4 d4 e6 h3 Bxf3 Qxf3 c5 dxc5 Bxc5 Bd3 Nc6",
+        {
+          alts: [
+            [
+              "3.d3: el esquema cerrado",
+              "e4 c6 Nf3 d5 d3 Bg4 h3 Bh5 Qe2 e6 g4 Bg6 Bg2 Nf6",
+              "Clava y retira a h5. Cuando el blanco avanza g4, ...Bg6 sigue en juego y su enroque queda abierto.",
+            ],
+            [
+              "3.exd5 cxd5 4.Ne5",
+              "e4 c6 Nf3 d5 exd5 cxd5 Ne5 Nc6 d4 e6 Bb5 Bd7",
+              "El caballo salta demasiado pronto. ...Nc6 y ...e6 lo discuten, y ...Bd7 deshace la clavada.",
+            ],
+          ],
+          plans: ["Enroque, c4 y pareja de alfiles.", "...Nge7, ...Ng6 y presión sobre e5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Caro–Kann Defence",
+              "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -618,6 +1211,146 @@ export const BLACK_COURSES = [
             "Nf3, enroque y Rb1 con presión sobre b7.",
             "...c5, ...Nc6 y ...Bf5 o ...Be6 contra las casillas claras c4 y a2.",
           ],
+        },
+      ],
+      [
+        "El sistema Ruso: 5.Qb3",
+        "El blanco defiende d5 con la dama. Toma en c4 para que la dama se exponga, y ...a6 prepara ...b5 con ganancia de tiempo. Cuando llegue e6, toma: ganas un peón y el centro blanco desaparece, a cambio de peones doblados.",
+        "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 e5 b5 Qb3 Nfd7 e6 fxe6 Be3 Nf6 Be2 Nc6 O-O Qd6",
+        {
+          alts: [
+            [
+              "8.Be2 b5 9.Qb3 c5",
+              "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 Be2 b5 Qb3 c5 dxc5 Nbd7 e5 Nxc5",
+              "El blanco desarrolla. ...c5 rompe el centro enseguida y el caballo llega a c5 atacando la dama.",
+            ],
+          ],
+          plans: [
+            "Ng5, Ne4 y presión sobre los peones de e6 y e7.",
+            "...Kh8, ...e5 y ...Na5 contra la dama.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Grünfeld Defence",
+              "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 4.Bf4 y 4.Bg5",
+        "El alfil en f4 mira a c7. La respuesta es ...c5 sin miedo: si toma, ...Qa5 ataca c3 y a2, y recuperas el peón en c5 con la dama. Quedas con todas las piezas activas.",
+        "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Ne2 Qxc5 Qb3 Nc6",
+        {
+          alts: [
+            [
+              "4.Bg5 Ne4",
+              "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Bh4 Nxc3 bxc3 dxc4 e3 Be6",
+              "El caballo ataca el alfil y cambia en c3. Luego tomas en c4 y ...Be6 defiende el peón durante un tiempo.",
+            ],
+            [
+              "5.Nf3 y enroque negro",
+              "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 Nf3 O-O e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 Qxc5",
+              "El mismo plan con otro orden: ...c5 y ...Qa5 y recuperas en c5.",
+            ],
+          ],
+          plans: [
+            "Ng5 o Nd5 y presión en las columnas c y d.",
+            "...Bf5, ...Rac8 y cambios por la columna d.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Grünfeld Defence",
+              "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "El Cambio clásico: 7.Bc4 y Ne2",
+        "El caballo en e2 evita la clavada con ...Bg4. Ataca d4 con ...c5 y ...Nc6 y enroca. ...b6 y ...Bb7 miran a e4, y la torre en c8 convierte la columna c en un problema para el alfil de c4.",
+        "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O b6 Qd2 Bb7 Rad1 Rc8",
+        {
+          alts: [
+            [
+              "7.Be3 y Qd2: el centro reforzado",
+              "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Be3 c5 Qd2 Qa5 Nf3 O-O Rb1 b6",
+              "La dama en a5 clava el peón de c3 contra la dama blanca. ...b6 sostiene c5 y prepara ...Ba6.",
+            ],
+          ],
+          plans: ["Bh6, f4-f5 o d5: usar el centro móvil.", "...cxd4, ...Na5 y presión en la columna c."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Grünfeld Defence",
+              "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra g3 y contra 3.f3",
+        "En el Neo-Grünfeld el blanco no juega Nc3. Toma en d5, lleva el caballo a b6 y ataca d4. Si avanza d5, ...Na5 mira a c4 y ...c6 rompe el centro antes de que se consolide.",
+        "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d5 cxd5 Nxd5 O-O Nb6 Nc3 Nc6 d5 Na5 e4 c6",
+        {
+          alts: [
+            [
+              "3.g3 c6: la vía sólida",
+              "d4 Nf6 c4 g6 g3 c6 Bg2 d5 cxd5 cxd5 Nf3 Bg7 O-O O-O",
+              "Si no quieres líneas abiertas, ...c6 y ...d5 dejan una posición simétrica sin debilidades.",
+            ],
+            [
+              "3.f3 d5 4.cxd5 Nxd5",
+              "d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O",
+              "El blanco construye un centro grande. ...Nb6 y ...Bg7 lo atacan, y luego llegan ...e5 o ...f5.",
+            ],
+          ],
+          plans: ["Bf4, Rc1 y sostener d5.", "...cxd5, ...Nac4 y presión sobre b2."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Grünfeld Defence",
+              "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -799,7 +1532,7 @@ export const BLACK_COURSES = [
     elo: "900–2000",
     tags: ["Petrov", "Stafford", "1...e5"],
     summary:
-      "El Petrov para negras: las dos líneas principales tras 3.Nxe5 d6 y el gambito Stafford como arma sorpresa.",
+      "El Petrov para negras: las líneas principales tras 3.Nxe5 d6, qué hacer contra 3.d4, el gambito Cochrane y los Cuatro Caballos, y el gambito Stafford como arma sorpresa.",
     chapters: [
       [
         "Contra 5.Nc3: el ataque Nimzowitsch",
@@ -848,6 +1581,124 @@ export const BLACK_COURSES = [
             ],
           ],
           conf: "C",
+        },
+      ],
+      [
+        "Contra 3.d4: 3...Nxe4",
+        "El blanco abre el centro. Toma en e4 y defiende con ...d5; ...Nd7 cambia el caballo fuerte de e5. Si la dama va a h5 y captura en d5, el peón entregado te da los dos alfiles apuntando a g2 y h2.",
+        "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6 c4 c6 cxd5 cxd5 Qh5 O-O Qxd5 Bc6",
+        {
+          alts: [
+            [
+              "4.dxe5 d5 5.Nbd2",
+              "e4 e5 Nf3 Nf6 d4 Nxe4 dxe5 d5 Nbd2 Nc5 Nb3 Be7",
+              "El blanco discute el caballo de e4. ...Nc5 lo conserva y ...Be7 prepara el enroque.",
+            ],
+          ],
+          plans: [
+            "Conservar el peón, Nc3 y cambiar piezas.",
+            "...Re8, ...Qc7 y ataque al enroque con los alfiles de c6 y d6.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Petrov's Defence",
+              "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "El gambito Cochrane: 4.Nxf7",
+        "El blanco da un caballo por dos peones y un rey expuesto. Mantén la calma: toma, contesta a d4 con ...c5 y abre con ...d5. Cuando las damas se cambian, tu pieza de más vale más que sus peones.",
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 c5 dxc5 d5 exd5 Bxc5 Be2 Qxd5 Qxd5+ Nxd5 O-O Nc6",
+        {
+          alts: [
+            [
+              "4.Nc4: retirada menos habitual",
+              "e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 Qe2 Qe7 Ne3 Nf6",
+              "Toma en e4. Contra Qe2, ...Qe7 devuelve la simetría y el caballo vuelve a f6 sin problemas.",
+            ],
+            [
+              "4.Nd3 Nxe4",
+              "e4 e5 Nf3 Nf6 Nxe5 d6 Nd3 Nxe4 Qe2 Qe7 Nf4 Nc6",
+              "El caballo en d3 tapa sus propias piezas. ...Qe7 y ...Nc6 desarrollan con comodidad.",
+            ],
+          ],
+          plans: [
+            "Mantener las damas, Bc4+ y avanzar los peones centrales.",
+            "Cambiar damas, ...Kf7-g8 si hace falta y desarrollar.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Petrov's Defence",
+              "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 3.Nc3, 3.Bc4 y 5.Qe2",
+        "Si el blanco defiende e4 con el caballo, ...Nc6 lleva a los Cuatro Caballos. Copia con ...Bb4, enroca y cambia en c3 cuando llegue Bg5. ...Qe7 prepara ...Nd8-e6 para echar al alfil.",
+        "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+        {
+          alts: [
+            [
+              "4.d4: la Escocesa de los Cuatro Caballos",
+              "e4 e5 Nf3 Nf6 Nc3 Nc6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5",
+              "...Bb4 clava y ...d5 abre el centro. La posición está igualada.",
+            ],
+            [
+              "3.Bc4 Nxe4: el gambito Boden–Kieseritzky",
+              "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6",
+              "El blanco da un peón por desarrollo. ...f6 parece feo, pero sostiene e5 y tapa Ng5.",
+            ],
+            [
+              "5.Qe2: la partida corta",
+              "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Bg5 Nbd7",
+              "El blanco busca cambiar damas. ...Qe7 y ...Nf6 mantienen la igualdad; ...Nbd7 defiende el caballo clavado.",
+            ],
+          ],
+          plans: ["d4 y Nh4-f5 en los Cuatro Caballos.", "...Nd8-e6, ...c5 y mantener e5."],
+          trans: ["3.Nc3 Nc6 transpone a la apertura de los Cuatro Caballos"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Petrov's Defence",
+              "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
+            ],
+            [
+              "book",
+              "Wikipedia: Four Knights Game",
+              "https://en.wikipedia.org/wiki/Four_Knights_Game",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -976,6 +1827,63 @@ export const BLACK_COURSES = [
           conf: "C",
         },
       ],
+      [
+        "4.Nc3 fxe4 5.Nxe4 Nf6",
+        "Una alternativa más segura que 5...d5. El caballo ataca e4 y obliga a decidir. Tras Qe2 y ...d5, el blanco cambia en f6: tus peones doblados cubren e5 y el alfil de g7 domina la diagonal.",
+        "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Qe2 d5 Nxf6+ gxf6 d4 Bg7 dxe5 O-O",
+        {
+          alts: [
+            [
+              "6.Nxf6+ Qxf6 7.Qe2",
+              "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Nxf6+ Qxf6 Qe2 Be7 Bxc6 dxc6 Nxe5 Bf5",
+              "El blanco va a por e5. Entrega el peón: ...Be7, ...Bf5 y el enroque largo dan actividad a los dos alfiles.",
+            ],
+          ],
+          plans: ["Nh4 o c3, y atacar los peones de e5 y d5.", "...e4, ...Qe8-g6 y columna f."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Ruy Lopez", "https://en.wikipedia.org/wiki/Ruy_Lopez", RECHECKED],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 4.d4, 4.Bxc6 y 4.O-O",
+        "El golpe en el centro con 4.d4 busca abrir líneas. Toma en e4 y cambia caballos: ...c6 echa al alfil, y si el blanco lo sacrifica en b5, ...d5 y ...Nf6 completan el desarrollo con juego igualado.",
+        "e4 e5 Nf3 Nc6 Bb5 f5 d4 fxe4 Nxe5 Nxe5 dxe5 c6 Nc3 cxb5 Nxe4 d5 exd6 Nf6",
+        {
+          alts: [
+            [
+              "4.Bxc6 dxc6",
+              "e4 e5 Nf3 Nc6 Bb5 f5 Bxc6 dxc6 Nc3 Nf6 Qe2 fxe4 Nxe4 Bg4",
+              "El blanco cambia para ganar e5. ...Nf6 y ...Bg4 recuperan la iniciativa y la columna d queda abierta.",
+            ],
+            [
+              "4.O-O fxe4",
+              "e4 e5 Nf3 Nc6 Bb5 f5 O-O fxe4 Bxc6 dxc6 Nxe5 Qd4",
+              "Un error del blanco: tras tomar en e5, ...Qd4 ataca el caballo y domina el centro.",
+            ],
+          ],
+          plans: ["Enroque, Bg5 y presión por la columna e.", "...Bf5, ...Qa5+ y desarrollo rápido."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Ruy Lopez", "https://en.wikipedia.org/wiki/Ruy_Lopez", RECHECKED],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1035,6 +1943,109 @@ export const BLACK_COURSES = [
             ["book", "Wikipedia: Budapest Gambit", "https://en.wikipedia.org/wiki/Budapest_Gambit", RECHECKED],
           ],
           conf: "C",
+        },
+      ],
+      [
+        "4.e4: la variante Alekhine",
+        "El blanco devuelve el peón y gana espacio con e4 y f4. Retira el caballo a c6 y da jaque en b4: al cambiar en c3 le doblas los peones. El jaque en h4 debilita su enroque y ...Na6-c5 ataca e4.",
+        "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Nec6 Be3 Bb4+ Nc3 Bxc3+ bxc3 Qh4+ g3 Qe7 Bd3 d6 Nf3 O-O O-O Na6",
+        {
+          alts: [
+            [
+              "6.Nf3 Bc5",
+              "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Nec6 Nf3 Bc5 Nc3 d6",
+              "El blanco desarrolla y tu alfil se queda en la diagonal abierta de g1: impide el enroque corto.",
+            ],
+            [
+              "4.Qd4 d6",
+              "d4 Nf6 c4 e5 dxe5 Ng4 Qd4 d6 exd6 Bxd6 Nf3 O-O",
+              "La dama defiende e5 demasiado pronto. Entrega el peón: ...Bxd6 y enroque dan ventaja de desarrollo.",
+            ],
+          ],
+          plans: ["Enroque, f5 y ataque con los peones.", "...Nc5, ...b6 y presión sobre e4 y c4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Budapest Gambit",
+              "https://en.wikipedia.org/wiki/Budapest_Gambit",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "La Rubinstein con 6.Nc3",
+        "Si el blanco quiere conservar el peón, permite que le dobles los peones de c. ...Qe7 y ...Qa3 los atacan, y ...f6 abre la columna f. Tienes un peón menos, pero su estructura no se puede arreglar.",
+        "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nc3 Bxc3+ bxc3 Qe7 Qd5 Qa3 Rc1 f6 exf6 Nxf6",
+        {
+          alts: [
+            [
+              "4...g5: la vía agresiva",
+              "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 g5 Bg3 Bg7 Nf3 Nc6",
+              "Atacas el alfil y ganas una casilla para el tuyo en g7. Recuperas e5, pero debilitas f5 y h5: es más arriesgada.",
+            ],
+          ],
+          plans: ["e3, Be2 y c5 para deshacer los peones doblados.", "...d6, ...Bf5 y ...Ne4 contra c3."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Budapest Gambit",
+              "https://en.wikipedia.org/wiki/Budapest_Gambit",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco no toma en e5",
+        "Muchos rivales avanzan 3.d5. Entonces ...Bc5 ocupa la mejor diagonal y la partida ya es cómoda. Tras e4 y Bd3, el salto ...Ng4 ataca f2 y la dama sale a h4 con iniciativa.",
+        "d4 Nf6 c4 e5 d5 Bc5 Nc3 d6 e4 O-O Bd3 Ng4 Nh3 Qh4 Qf3 Na6",
+        {
+          alts: [
+            [
+              "3.e3: defender d4",
+              "d4 Nf6 c4 e5 e3 exd4 exd4 d5 Nc3 Bb4",
+              "Cambia en d4 y juega ...d5: es una posición del Cambio de la Francesa con c4 añadido. ...Bb4 iguala.",
+            ],
+            [
+              "3.Nf3 e4",
+              "d4 Nf6 c4 e5 Nf3 e4 Nfd2 d5",
+              "Ganas espacio a costa del caballo. ...d5 sostiene la cuña, como en una Francesa del Avance con colores cambiados.",
+            ],
+          ],
+          plans: ["Cerrar con d5 y jugar en el ala de dama.", "...f5, ...Nb4 y ataque en el ala de rey."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Budapest Gambit",
+              "https://en.wikipedia.org/wiki/Budapest_Gambit",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1144,6 +2155,71 @@ export const BLACK_COURSES = [
             ],
           ],
           conf: "D",
+        },
+      ],
+      [
+        "4.Nc3: el blanco no cae en la trampa",
+        "El blanco devuelve el peón a cambio de desarrollo y evita ...Qb4+. Recupera en e5, clava en b4 y enroca. Quedas algo peor, sin espacio, pero sin debilidades: es lo mejor que ofrece esta línea contra un rival informado.",
+        "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Nxe5 Nxe5 Qxe5 e4 Bb4 Bd2 Nf6 Bd3 O-O O-O d6",
+        {
+          alts: [
+            [
+              "3...Nge7: el gambito Zilbermints",
+              "d4 e5 dxe5 Nc6 Nf3 Nge7 Bg5 h6 Bh4 g5 Bg3 Bg7 e4 Ng6",
+              "El caballo va a g6 para recuperar e5. Si el blanco clava, ...h6 y ...g5 lo echan, a costa de debilitar tu enroque.",
+            ],
+            [
+              "2...f6: el gambito Soller",
+              "d4 e5 dxe5 f6 exf6 Nxf6 Nf3 d5",
+              "Ofreces un peón de verdad por desarrollo y la columna f. El blanco conserva la ventaja si juega con calma.",
+            ],
+          ],
+          plans: ["f4 o Qe2, y usar el centro.", "...Bc5, ...Re8 y presión sobre e4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            ["book", "Wikipedia: Englund Gambit", "https://en.wikipedia.org/wiki/Englund_Gambit"],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco no toma en e5",
+        "Entonces la apertura ha cumplido. Contra 2.e4 toma en d4: se llega a la Apertura del Centro, donde ...Nc6 y ...Nf6 ganan tiempos a la dama y ...Bb4 presiona e4. Igualas sin esfuerzo.",
+        "d4 e5 e4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O",
+        {
+          alts: [
+            [
+              "2.d5 Bc5",
+              "d4 e5 d5 Bc5 e4 d6 Nf3 Nf6 Bd3 O-O O-O c6 c4",
+              "El alfil ocupa la diagonal que el blanco ha dejado. ...d6, ...Nf6 y ...c6 discuten el centro.",
+            ],
+            [
+              "2.Nf3 e4",
+              "d4 e5 Nf3 e4 Nfd2 d5 c4 c6 Nc3 Nf6 e3 Bd6",
+              "El caballo retrocede a d2. ...d5 y ...c6 sostienen la cuña y ...Bd6 apunta a h2.",
+            ],
+          ],
+          plans: [
+            "Desarrollo tranquilo y espacio en el ala de dama.",
+            "...Re8, ...d6 y presión sobre e4.",
+          ],
+          trans: ["2.e4 exd4 3.Qxd4 es la Apertura del Centro"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1260,6 +2336,79 @@ export const BLACK_COURSES = [
           conf: "B",
         },
       ],
+      [
+        "Si el blanco duda: 5.d4 y 5.O-O",
+        "5.d4 tapa la diagonal del alfil. ...d5 contesta en el centro, y si el blanco insiste en Nxf7, ...Qe7 y ...Bg4 desarrollan ganando tiempos. Con f3 el blanco abre su propio rey: toma en d5 y prepara ...Qh4+.",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 d5 Bxd5 Nxd4 Nxf7 Qe7 Nxh8 Bg4 f3 Nxd5",
+        {
+          alts: [
+            [
+              "6.exd5 Nxd4",
+              "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 d5 exd5 Nxd4 O-O Bg4 Qe1 O-O",
+              "El caballo domina el centro. Enroca después de ...Bg4: el blanco no llega a tiempo a f7.",
+            ],
+            [
+              "5.O-O O-O",
+              "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 O-O O-O d3 h6 Nf3 d6",
+              "El blanco no aprovecha su oportunidad. Enroca tú también y ...h6 echa al caballo con igualdad.",
+            ],
+          ],
+          plans: [
+            "Volver al plan seguro: Bxf7+ y Bd5, que era la mejor respuesta en la jugada cinco.",
+            "...Qh4+, enroque largo y ataque contra el rey.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Two Knights Defense",
+              "https://en.wikipedia.org/wiki/Two_Knights_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Aceptar todo: 6.Kxf2 y el jaque perpetuo",
+        "El rey toma y ...Nxe4+ lo saca de casa. Contra 7.Kg1, ...Qh4 amenaza mate en f2 y ...Nxg3 abre el enroque. El blanco puede salvarse con jaque perpetuo, pero si juega a ganar con Qh5 se encuentra con ...d5 y ...Nb4.",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kxf2 Nxe4+ Kg1 Qh4 g3 Nxg3 hxg3 Qxg3+ Kf1 Rf8 Qh5 d5 Bxd5 Nb4",
+        {
+          alts: [
+            [
+              "7.Ke3: el rey camina",
+              "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kxf2 Nxe4+ Ke3 Qh4 g3 Nxg3 hxg3 Qd4+ Kf3 O-O Rh4 e4+ Kg2 Qxc4",
+              "El blanco se queda en el centro. Los jaques en h4 y d4 lo persiguen, y enrocar activa la torre en la columna f.",
+            ],
+          ],
+          plans: [
+            "Buscar el perpetuo o devolver material a tiempo.",
+            "No detener el ataque: cada jugada debe ser jaque o amenaza.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Two Knights Defense",
+              "https://en.wikipedia.org/wiki/Two_Knights_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1293,6 +2442,113 @@ export const BLACK_COURSES = [
             "Be3, Nc3 y Nf3 para sostener d4 y avanzar d5.",
             "...Bf5, ...e6 y ...Be7, y ...f6 o ...Nb4 contra el centro.",
           ],
+        },
+      ],
+      [
+        "La variante del Cambio: 5.exd6",
+        "El blanco cambia y conserva algo de espacio. Con ...cxd6 tienes más peones centrales. En la variante Voronezh el blanco prepara c5 con Rc1 y b3: contesta ...e5 a tiempo y acepta el cambio de damas.",
+        "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 Be3 Bg7 Rc1 O-O b3 e5 dxe5 dxe5 Qxd8 Rxd8",
+        {
+          alts: [
+            [
+              "5...exd6: la estructura simétrica",
+              "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 exd6 Nc3 Be7 Bd3 O-O Nge2 Nc6",
+              "Más sólida. ...Be7, enroque y ...Nc6; luego ...Bg4 o ...Bf6 atacan d4.",
+            ],
+          ],
+          plans: [
+            "c5 y presión sobre el caballo de b6 y la columna d.",
+            "...Nc6, ...Be6 y ...f5; el alfil de g7 mira a c3.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Alekhine's Defence",
+              "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "El ataque de los Dos Peones: 3.c4 y 4.c5",
+        "El caballo vuelve a d5 y ya nadie lo puede echar con peones. Cambia en c3 y golpea con ...d6: el blanco pierde su punta de lanza en e5 y ...Qe7 molesta por la columna e.",
+        "e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Nc3 Nxc3 dxc3 d6 cxd6 exd6 Bf4 Qe7",
+        {
+          alts: [
+            [
+              "5.Bc4 e6",
+              "e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Bc4 e6 Nc3 Nxc3 dxc3 Nc6 Bf4 Bxc5",
+              "El blanco entrega c5 por desarrollo. Toma: ...Bxc5 deja un peón de más a cambio de cuidar g7.",
+            ],
+            [
+              "3.Nc3 Nxc3",
+              "e4 Nf6 e5 Nd5 Nc3 Nxc3 dxc3 d6 Nf3 Nc6 Bb5 Bd7",
+              "Cambia y ataca e5 con ...d6 y ...Nc6. ...Bd7 deshace la clavada.",
+            ],
+          ],
+          plans: ["Bd3, Nf3 y ataque en el ala de rey.", "...dxe5 o ...Nc6 y enroque largo."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Alekhine's Defence",
+              "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 2.Nc3 y 2.d3",
+        "Si el blanco defiende e4 en vez de avanzar, ...d5 iguala enseguida. El caballo pasa de d5 a b6, ...Nc6 y ...Bf5 desarrollan y el alfil sale antes de cerrar con ...e6.",
+        "e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 Bf5 d4 e6",
+        {
+          alts: [
+            [
+              "3.e5 Nfd7: a la Francesa",
+              "e4 Nf6 Nc3 d5 e5 Nfd7 d4 e6 f4 c5 Nf3 Nc6",
+              "El blanco avanza y tú contestas con ...e6 y ...c5: es la Francesa Steinitz.",
+            ],
+            [
+              "2.d3 e5",
+              "e4 Nf6 d3 e5 Nf3 Nc6 Be2 d5",
+              "Una apertura tranquila. Con ...Nc6 y ...d5 ocupas el centro antes que el blanco.",
+            ],
+          ],
+          plans: ["d5 o a4 para ganar espacio.", "...Be7, enroque y presión sobre d4."],
+          trans: ["2.Nc3 d5 3.e5 Nfd7 4.d4 e6 es la Defensa Francesa"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Alekhine's Defence",
+              "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1414,6 +2670,75 @@ export const BLACK_COURSES = [
           conf: "A",
         },
       ],
+      [
+        "5.Nbd2: atacar la cuña por el lado",
+        "El caballo va a b3 para atacar d4. No lo defiendas con la dama: ...Nge7-f5 lo sostiene. Si el blanco ataca el caballo con e4, toma al paso. El final te deja un peón menos y buena actividad.",
+        "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Nge7 Nb3 Nf5 e4 dxe3 Qxd8+ Nxd8",
+        {
+          alts: [
+            [
+              "5...Bg4: cambiar un atacante",
+              "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Bg4 h3 Bxf3 Nxf3 Bb4+ Bd2 Qe7",
+              "Eliminas el caballo que presiona d4. El jaque en b4 y ...Qe7 recuperan e5 o preparan el enroque largo.",
+            ],
+          ],
+          plans: [
+            "Bxe3, enroque largo y conservar el peón de más.",
+            "...Ne6, ...Bd7 y piezas activas en las columnas centrales.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Albin Countergambit",
+              "https://en.wikipedia.org/wiki/Albin_Countergambit",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco no toma en e5",
+        "3.e3 evita la cuña. Cambia en d4, desarrolla con ...Nf6 y ...Bb4 y espera a que el alfil salga para tomar en c4: el blanco pierde un tiempo y queda con un peón aislado en d4.",
+        "d4 d5 c4 e5 e3 exd4 exd4 Nf6 Nc3 Bb4 Nf3 O-O Be2 dxc4 Bxc4 Bg4",
+        {
+          alts: [
+            [
+              "3.Nc3 exd4 4.Qxd4",
+              "d4 d5 c4 e5 Nc3 exd4 Qxd4 Nc6 Qxd5 Be6 Qxd8+ Rxd8",
+              "La dama sale pronto. ...Nc6 la ataca y ...Be6 obliga a cambiar damas con igualdad.",
+            ],
+            [
+              "3.cxd5 Qxd5",
+              "d4 d5 c4 e5 cxd5 Qxd5 dxe5 Qxd1+ Kxd1 Nc6",
+              "El blanco cambia todo en el centro. Sin damas, ...Nc6 recupera e5.",
+            ],
+          ],
+          plans: ["Bg5, Re1 y piezas activas.", "...Nc6, ...Bxc3 y presión sobre d4."],
+          trans: ["3.e3 exd4 4.exd4 es una Francesa del Cambio con c4"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Albin Countergambit",
+              "https://en.wikipedia.org/wiki/Albin_Countergambit",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1489,6 +2814,95 @@ export const BLACK_COURSES = [
           conf: "C",
         },
       ],
+      [
+        "6.Ndb5 d6: entrar en la Sveshnikov",
+        "Si prefieres más lucha que con ...Bb4, ...d6 y ...e5 ganan espacio. Pierdes el control de d5, pero ...b5 encierra el caballo de a3 y ...Bg5 deja tu alfil fuera de la cadena de peones.",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 d6 Bf4 e5 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2 Bg5",
+        {
+          plans: ["a4, Nce3 y dominar d5.", "...Ne7 para cambiar el caballo de d5, ...f5 y ...Rb8."],
+          trans: ["Es la posición principal de la Siciliana Sveshnikov"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence, Sveshnikov Variation",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence,_Sveshnikov_Variation",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 6.Be2, 6.g3 y 6.Be3",
+        "El desarrollo tranquilo permite ...Bb4. Si el blanco enroca y deja e4, cámbialo por el caballo de c3 y toma. La dama blanca busca g7: ...Qf6 la defiende y ofrece el cambio.",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 Bb4 O-O Bxc3 bxc3 Nxe4 Bd3 Nxc3 Qg4 Qf6",
+        {
+          alts: [
+            [
+              "6.g3 d5",
+              "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 g3 d5 exd5 exd5 Bg2 Bg4",
+              "El fianchetto deja sin defensa el centro. Cambia, acepta el peón aislado y activa el alfil en g4.",
+            ],
+            [
+              "6.Be3 Bb4",
+              "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be3 Bb4 Bd3 d5",
+              "Atacas e4. Bd3 lo defiende y ...d5 abre la posición a tu favor en desarrollo.",
+            ],
+          ],
+          plans: [
+            "Compensación con los dos alfiles y la columna b.",
+            "Conservar el peón y cambiar damas.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 6.a3, 5.Bd3 y 5.e5",
+        "6.a3 impide ...Bb4 y cuesta un tiempo. Pasa a un Scheveningen: ...Be7, enroque y ...d6. Cambia en d4 y pon el alfil en c6, donde ataca e4.",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 a3 Be7 Be2 O-O O-O d6 Be3 Bd7 f4 Nxd4 Bxd4 Bc6",
+        {
+          alts: [
+            [
+              "5.Bd3: defender sin Nc3",
+              "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Bd3 Nc6 Nxc6 dxc6 O-O e5",
+              "...Nc6 obliga a decidir en d4. Si cambia, retoma con el peón de d y juega ...e5.",
+            ],
+            [
+              "5.e5: el avance prematuro",
+              "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 e5 Qa5+",
+              "Recuerda el doble ataque: ...Qa5+ da jaque y gana el peón de e5.",
+            ],
+          ],
+          plans: ["Qe1-g3 y f5.", "...b5-b4, ...Qa5 y presión sobre e4."],
+          trans: ["Con ...Be7 y ...d6 se pasa a la Siciliana Scheveningen"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1500,7 +2914,7 @@ export const BLACK_COURSES = [
     elo: "900–2000",
     tags: ["Siciliana", "Alapin", "Rossolimo"],
     summary:
-      "Un repertorio de Siciliana necesita respuestas a las líneas que evitan la abierta: Alapin, Smith-Morra y Rossolimo.",
+      "Un repertorio de Siciliana necesita respuestas a las líneas que evitan la abierta: Alapin, Smith-Morra, Rossolimo, la Cerrada, el ataque Grand Prix y el gambito de ala.",
     chapters: [
       [
         "Contra el Alapin",
@@ -1533,6 +2947,106 @@ export const BLACK_COURSES = [
             "h3, Nc3, Be3 y Qd2 con ataque lento en el flanco de rey.",
             "...Nf6-d7-f8-e6 o ...e5 con ...Qe7: controlar d4 y usar los alfiles.",
           ],
+        },
+      ],
+      [
+        "Contra la Siciliana Cerrada: 2.Nc3 y g3",
+        "El blanco no abre el centro y prepara f4-f5. Copia el fianchetto y controla d4: ...e6 y ...Nge7 frenan f5, y el caballo en d4 es tu mejor pieza.",
+        "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Nd4",
+        {
+          alts: [
+            [
+              "6.Be3 e5",
+              "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 e5 Qd2 Nge7 Nge2 Nd4",
+              "Cuando el alfil sale a e3, ...e5 fija d4. Después de ...Nge7 y ...Nd4 tienes un puesto permanente.",
+            ],
+          ],
+          plans: ["Qd2, Bh6 y g4 con f5.", "...Rb8, ...b5-b4 y avance en el ala de dama."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra el ataque Grand Prix: 3.f4",
+        "El blanco quiere f5 y mate en el ala de rey. Contra Bc4, ...e6 quita la diagonal al alfil. Si sacrifica con f5, ...Nge7 y ...d5 le quitan todo el ataque y te dan el centro.",
+        "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bc4 e6 f5 Nge7 fxe6 fxe6 O-O d5",
+        {
+          alts: [
+            [
+              "5.Bb5 Nd4",
+              "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O a6 Bd3 d6",
+              "El caballo salta y el blanco no puede doblarte los peones. ...a6 echa al alfil y completas con ...d6.",
+            ],
+            [
+              "2.f4 d5 3.exd5 Nf6",
+              "e4 c5 f4 d5 exd5 Nf6",
+              "El gambito de Tal: no recuperes con la dama. El caballo tomará en d5 con buen desarrollo.",
+            ],
+          ],
+          plans: ["Qe1-h4, d3 y f5.", "...d5, ...O-O y ataque en el centro."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence",
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra el gambito de ala, 2.Bc4 y 2.b3",
+        "El blanco da un peón con 2.b4. Toma y contesta a a3 con ...d5: abres el centro antes de que él lo ocupe. ...e5 y los cambios en a3 te dejan con un juego cómodo y material igualado.",
+        "e4 c5 b4 cxb4 a3 d5 exd5 Qxd5 Nf3 e5 axb4 Bxb4 Na3 Bxa3 Bxa3 Nc6",
+        {
+          alts: [
+            [
+              "2.Bc4 e6",
+              "e4 c5 Bc4 e6 Nc3 Nc6 d3 Nf6 Nf3 d5",
+              "Quitas la diagonal al alfil y preparas ...d5 con tiempo ganado.",
+            ],
+            [
+              "2.b3 Nc6 3.Bb2 e5",
+              "e4 c5 b3 Nc6 Bb2 e5 Bb5 Nge7 Nf3 f6",
+              "Tapas la gran diagonal. ...Nge7 y ...f6 sostienen e5 de manera firme.",
+            ],
+          ],
+          plans: ["Peones centrales y columna a.", "...Nf6, enroque y presión sobre e4 y c2."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence",
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1745,6 +3259,108 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "El Yugoslavo con 9.Bc4: la Topalov",
+        "Es la línea más peligrosa. El blanco enroca largo y lanza h4-h5. ...Rc8 activa la torre, cambias en d4 y juegas ...b5: con ...a5-a4 atacas el alfil de b3 antes de que él abra la columna h.",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Nxd4 Bxd4 b5 h4 a5",
+        {
+          alts: [
+            [
+              "10.h4 h5: la Soltis",
+              "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 h4 h5 O-O-O Rc8 Bb3 Ne5",
+              "Frenas el peón con el tuyo. El caballo va por e5 a c4 y gana tiempo: el blanco necesitará g4 para seguir.",
+            ],
+          ],
+          plans: ["h5, Bh6 y mate por la columna h.", "...a4, ...Qa5 y sacrificio en c3."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence, Dragon Variation",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence,_Dragon_Variation",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra el Levenfish: 6.f4",
+        "El blanco prepara e5. La respuesta más limpia es ...Nc6: si cambia y avanza, el caballo va a d7 y recuperas con ...exd6. Quedan dos estructuras parecidas y un centro abierto sin peligro.",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4 Nc6 Nxc6 bxc6 e5 Nd7 exd6 exd6 Be3 Be7 Qd2 O-O",
+        {
+          alts: [
+            [
+              "6...Bg7: cuidado con 7.e5",
+              "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4 Bg7 e5 Nh5 Bb5+ Bd7 e6 fxe6 Nxe6 Bxc3+ bxc3 Qc8",
+              "Entonces el caballo debe ir a h5. Tras los jaques y el golpe en e6, la posición es viva y hay que conocerla.",
+            ],
+          ],
+          plans: [
+            "Enroque largo y presión sobre d6 y c6.",
+            "...Bf6, ...Rb8 y ...Nc5; juego en la columna b.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence, Dragon Variation",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence,_Dragon_Variation",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 6.g3 y 6.Bc4",
+        "El alfil de g2 defiende e4 y mira a d5. Cambia caballos en d4 y desarrolla con ...Be6 y ...Rc8. El blanco colocará un caballo en d5: puedes cambiarlo cuando convenga.",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Nc6 Bg2 Nxd4 Qxd4 Bg7 O-O O-O Qd3 Be6 Nd5 Rc8",
+        {
+          alts: [
+            [
+              "6.Bc4 con h3",
+              "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Bc4 Bg7 h3 O-O O-O Nc6 Be3 Bd7",
+              "Un desarrollo sin prisa. Enroca, ...Nc6 y ...Bd7; luego ...Ne5 o ...Nxd4 con ...Bc6.",
+            ],
+          ],
+          plans: ["Bg5, Rfe1 y presión por la columna e.", "...Bxd5, ...Qa5 y columna c."],
+          traps: [
+            [
+              "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4 Bb5+",
+              "El error que hay que evitar contra 6.Be3: ...Ng4 parece ganar el alfil, pero Bb5+ obliga a tapar y el caballo de g4 cae. Primero ...Bg7 o ...Nc6.",
+            ],
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Sicilian Defence, Dragon Variation",
+              "https://en.wikipedia.org/wiki/Sicilian_Defence,_Dragon_Variation",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1778,6 +3394,105 @@ export const BLACK_COURSES = [
             "Be3 y Nf3 o Nb3, enroque y f5 con cuidado.",
             "...Nxd4, ...Qb6 y ...Nf6: presión sobre d4 y b2.",
           ],
+        },
+      ],
+      [
+        "Contra 4.Be3 y Qd2: el Tigre",
+        "El blanco quiere cambiar tu alfil con Bh6. No enroques todavía: ...a6 y ...b5 atacan en el ala de dama y ...Nd7 prepara ...Nb6 y ...c5. Mientras tu rey siga en el centro, h4 no tiene blanco claro.",
+        "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 f3 b5 h4 Ngf6 O-O-O Nb6",
+        {
+          alts: [
+            [
+              "4.Bg5: otra salida",
+              "e4 g6 d4 Bg7 Nc3 d6 Bg5 a6 Nf3 b5 Bd3 Bb7",
+              "El alfil presiona e7. Sigue con ...a6 y ...b5; ...Bb7 ataca e4 y ...h6 molesta cuando convenga.",
+            ],
+          ],
+          plans: ["h5, Bh6 y Kb1.", "...b4, ...Bb7 y ...c5; enroque largo o rey en el centro."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Modern Defense",
+              "https://en.wikipedia.org/wiki/Modern_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 3.c4: ...Nc6 y ...e5",
+        "El blanco ocupa todo el centro. La Kotov lo obliga a cerrarlo: con ...Nc6 y ...e5 llega d5 y el caballo retrocede a e7, lista la ruptura ...f5. Es una India de Rey con el caballo de g8 aún flexible.",
+        "e4 g6 d4 Bg7 c4 d6 Nc3 Nc6 Be3 e5 d5 Nce7 Qd2 f5 f3 Nf6",
+        {
+          alts: [
+            [
+              "4.Nf3 Bg4",
+              "e4 g6 d4 Bg7 c4 d6 Nf3 Bg4 Be2 Nc6 d5 Bxf3 Bxf3 Nd4",
+              "Cambia el alfil por el defensor de d4 y salta a esa casilla con el caballo: todas tus piezas dominan casillas oscuras.",
+            ],
+          ],
+          plans: ["c5 y juego en el ala de dama.", "...O-O, ...f4 y ...g5."],
+          trans: ["Se parece a la India de Rey: el plan con ...f5 es el mismo"],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Modern Defense",
+              "https://en.wikipedia.org/wiki/Modern_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra Nf3 y Be2: pasar a la Pirc",
+        "Contra un desarrollo sencillo, lo más simple es ...Nf6 y enrocar. ...c6 controla d5 y prepara ...b5; a4 lo impide, así que cambias de plan: ...Nbd7 y ...e5 ganan tu parte del centro.",
+        "e4 g6 d4 Bg7 Nf3 d6 Be2 Nf6 Nc3 O-O O-O c6 a4 Nbd7 Re1 e5",
+        {
+          alts: [
+            [
+              "4.Bc4 e6",
+              "e4 g6 d4 Bg7 Nc3 d6 Bc4 e6 Nf3 Ne7 O-O O-O",
+              "Quitas la diagonal del alfil. ...Ne7 y el enroque completan un esquema difícil de atacar.",
+            ],
+            [
+              "3.c3 con f4",
+              "e4 g6 d4 Bg7 c3 d6 f4 Nf6 Bd3 O-O Nf3 c5",
+              "El blanco apunta a e5. ...Nf6 y ...c5 atacan d4 antes de que avance.",
+            ],
+          ],
+          plans: ["h3, Be3 y dxe5 o d5.", "...Qc7, ...exd4 y ...Re8 contra e4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Modern Defense",
+              "https://en.wikipedia.org/wiki/Modern_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1863,6 +3578,61 @@ export const BLACK_COURSES = [
           conf: "C",
         },
       ],
+      [
+        "6.e4: el gambito en f5",
+        "El blanco ofrece un peón para abrir líneas. Acéptalo con ...fxe4: Qc2 lo recupera, y a cambio ...Nf6 y ...d6 terminan tu desarrollo. Ya has cambiado el alfil de g7, así que ...Nbd7-e5 debe cubrir las casillas oscuras.",
+        "d4 g6 c4 Bg7 Nc3 c5 d5 Bxc3+ bxc3 f5 e4 fxe4 Qc2 Nf6 Ne2 d6 Ng3 O-O Be2 Nbd7",
+        {
+          alts: [
+            [
+              "6.e3: desarrollo lento",
+              "d4 g6 c4 Bg7 Nc3 c5 d5 Bxc3+ bxc3 f5 e3 Nf6 Bd3 d6 f4 O-O",
+              "El blanco no aprovecha h4. ...d6 y el enroque dejan una posición cerrada donde sus peones doblados son débiles.",
+            ],
+          ],
+          plans: ["Nxe4, h4-h5 y Bh6.", "...Ne5, ...Qa5 y presión sobre c4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco no avanza 4.d5",
+        "Con Nf3 el blanco mantiene la tensión. Cambia en d4, ataca el caballo con ...Nc6 y cambia en c3 cuando se retire a c2. Los peones doblados de c no se podrán defender bien y ...Be6 los ataca.",
+        "d4 g6 c4 Bg7 Nc3 c5 Nf3 cxd4 Nxd4 Nc6 Nc2 Bxc3+ bxc3 d6 e4 Nf6 f3 Be6",
+        {
+          alts: [
+            [
+              "4.dxc5 Bxc3+",
+              "d4 g6 c4 Bg7 Nc3 c5 dxc5 Bxc3+ bxc3 Qa5 Qd4 Nf6 Bd2 Na6",
+              "Doblas y aíslas sus peones. ...Qa5 los ataca y ...Na6 recupera el de c5.",
+            ],
+            [
+              "4.e3 cxd4 5.exd4 d5",
+              "d4 g6 c4 Bg7 Nc3 c5 e3 cxd4 exd4 d5 cxd5 Nf6",
+              "El juego pasa a un esquema de Caro-Kann con peón aislado. ...Nf6 recupera en d5.",
+            ],
+          ],
+          plans: ["Pareja de alfiles, Ne3 y Bh6.", "...Rc8, ...Na5 y presión sobre c4."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1896,6 +3666,73 @@ export const BLACK_COURSES = [
             "exf5 y ocupar e4 con un caballo.",
             "Recuperar en f5 con el alfil, ...Nd7 y juego en la columna f.",
           ],
+        },
+      ],
+      [
+        "Contra h3 y g4, y contra g3",
+        "El blanco quita ...f5 con g4. No te quedes quieto: ...Ne8, ...a6 y ...g6 preparan ...Ng7 y ...Rb8. El negro está estrecho y la posición es más cómoda para el blanco, pero las rupturas ...b5 y ...f5 siguen ahí.",
+        "d4 Nf6 c4 c5 d5 e5 Nc3 d6 e4 Be7 h3 O-O Nf3 Nbd7 g4 Ne8 Bd3 a6 a4 g6",
+        {
+          alts: [
+            [
+              "6.g3: fianchetto",
+              "d4 Nf6 c4 c5 d5 e5 Nc3 d6 e4 Be7 g3 O-O Bg2 Ne8 Nge2 g6 O-O Ng7",
+              "El blanco pone el alfil detrás de su propio peón. ...Ne8, ...g6 y ...Ng7 preparan ...f5 con calma.",
+            ],
+          ],
+          plans: ["Bh6, Kf1-g2 y ataque en el ala de rey.", "...Ng7, ...Nf6, ...Bd7 y ...b5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Benoni Defense",
+              "https://en.wikipedia.org/wiki/Benoni_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Si el blanco no juega 3.d5",
+        "Contra 3.Nf3 cambia en d4 y juega ...e5. El caballo salta a b5 y ofreces un peón con ...d5: ...Bc5, enroque y ...e4 dejan al blanco sin desarrollo y con las casillas centrales débiles.",
+        "d4 Nf6 c4 c5 Nf3 cxd4 Nxd4 e5 Nb5 d5 cxd5 Bc5 N5c3 O-O e3 e4",
+        {
+          alts: [
+            [
+              "3.dxc5 e6",
+              "d4 Nf6 c4 c5 dxc5 e6 Nc3 Bxc5 Nf3 O-O",
+              "El blanco cede el centro. Recuperas con el alfil y enrocas: la igualdad llega sola.",
+            ],
+            [
+              "3.e3 g6",
+              "d4 Nf6 c4 c5 e3 g6 Nc3 Bg7 Nf3 O-O Be2 cxd4 exd4 d5",
+              "Un esquema tranquilo. Fianchetta, enroca y cambia en d4 antes de ...d5.",
+            ],
+          ],
+          plans: ["Be2, Nd2 y devolver el peón para desarrollarse.", "...Qe7, ...Rd8 y ...Nbd7-e5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Benoni Defense",
+              "https://en.wikipedia.org/wiki/Benoni_Defense",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],
@@ -1933,6 +3770,118 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "La línea clásica: 7.Qe2 b5",
+        "Con ...a6 y ...b5 el alfil de c4 pierde su diagonal y el tuyo ocupa b7. El blanco pone la torre en d1 para abrir con d5 o e4. ...Nbd7 y ...Qb6 sostienen el centro y terminas el desarrollo a tiempo.",
+        "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Qe2 b5 Bb3 Bb7 Rd1 Nbd7 Nc3 Qb6",
+        {
+          alts: [
+            [
+              "7.dxc5: jugar sin damas",
+              "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Bxc5 Qxd8+ Kxd8 Be2 Ke7",
+              "Cambio de damas. No enroques: el rey está bien en e7 y el final está igualado.",
+            ],
+            [
+              "7.a4: impedir ...b5",
+              "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 a4 Nc6 Qe2 cxd4 Rd1 Be7 exd4 O-O",
+              "A cambio el blanco entrega la casilla b4. ...Nc6 y ...cxd4 dejan un peón aislado que puedes bloquear.",
+            ],
+          ],
+          plans: [
+            "d5 o e4 en cuanto las piezas estén listas.",
+            "...Be7, enroque y ...cxd4; torres a c8 y d8.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Queen's Gambit Accepted",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Accepted",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 3.e3 y 3.e4 e5",
+        "3.e3 permite ...e5 de inmediato. El blanco queda con un peón aislado en d4 y tú con desarrollo libre: ...Bd6, enroque, ...h6 y ...Nc6 dan una posición igualada y clara.",
+        "d4 d5 c4 dxc4 e3 e5 Bxc4 exd4 exd4 Nf6 Nf3 Bd6 O-O O-O Bg5 h6 Bh4 Nc6",
+        {
+          alts: [
+            [
+              "3.e4 e5 4.Nf3 exd4",
+              "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6 Bxe6 fxe6 Qb3 Qd7",
+              "También puedes golpear así el centro grande. ...Be6 cambia el alfil fuerte y ...Qd7 defiende b7 y e6.",
+            ],
+          ],
+          plans: [
+            "Nc3-d5, Re1 y ataque por la columna e.",
+            "...Bg4, ...g5 en caso necesario y presión sobre d4.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Queen's Gambit Accepted",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Accepted",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 4.Nc3 y 4.Qa4+",
+        "Con ...a6 y ...b5 intentas quedarte el peón de c4. El blanco obtiene un centro y ataque a cambio. ...Qd5 bloquea la gran diagonal y ...Bb7 con ...Qd7 deja las piezas coordinadas.",
+        "d4 d5 c4 dxc4 Nf3 Nf6 Nc3 a6 e4 b5 e5 Nd5 a4 Nxc3 bxc3 Qd5 g3 Bb7 Bg2 Qd7",
+        {
+          alts: [
+            [
+              "4.Qa4+: recuperar con la dama",
+              "d4 d5 c4 dxc4 Nf3 Nf6 Qa4+ Nc6 Nc3 Nd5 Qxc4 Nb6 Qd3 e5",
+              "...Nc6 y ...Nb6 ganan tiempos a la dama, y ...e5 abre el centro con buen juego.",
+            ],
+            [
+              "3.Nc3 a6 4.e4 b5",
+              "d4 d5 c4 dxc4 Nc3 a6 e4 b5 a4 b4",
+              "El orden es distinto y el plan, el mismo. Contra a4, ...b4 echa al caballo.",
+            ],
+          ],
+          plans: [
+            "Ng5, Ba3 y e6 para abrir el enroque.",
+            "...e6, ...Be7 y ...c5; el peón de más vale en el final.",
+          ],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Queen's Gambit Accepted",
+              "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Accepted",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1968,6 +3917,78 @@ export const BLACK_COURSES = [
           ],
         },
       ],
+      [
+        "4.f3 Bf5: el gambito completo",
+        "El blanco defiende el peón con f3 y c4, y debilita su rey. ...e6 abre líneas a cualquier precio. Si toma en f7, tu rey sale a f7 sin peligro, y ...Bb4+ y ...Re8 llegan antes que su enroque.",
+        "e4 d5 exd5 Nf6 d4 Bg4 f3 Bf5 c4 e6 dxe6 Nc6 exf7+ Kxf7 Be3 Bb4+ Nc3 Re8",
+        {
+          alts: [
+            [
+              "5.Bb5+ Nbd7",
+              "e4 d5 exd5 Nf6 d4 Bg4 f3 Bf5 Bb5+ Nbd7 c4 a6 Bxd7+ Qxd7",
+              "El blanco cambia piezas para conservar el peón. ...a6 obliga a decidir y recuperas en d7 con la dama.",
+            ],
+            [
+              "4.Nf3 Qxd5",
+              "e4 d5 exd5 Nf6 d4 Bg4 Nf3 Qxd5 Be2 Nc6",
+              "El blanco devuelve el peón. ...Nc6 y el enroque largo dan un desarrollo rápido.",
+            ],
+          ],
+          plans: ["g4, Ne2 y devolver material para enrocar.", "...Nxd4, ...Qe7 y torres a la columna e."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Scandinavian Defense",
+              "https://en.wikipedia.org/wiki/Scandinavian_Defense",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra 3.Bb5+ y 3.Nc3",
+        "El jaque busca romper tu plan. ...Bd7 lo tapa y, si el alfil vuelve a c4, ...Bg4 obliga a f3. Luego ...Bf5, ...Nbd7 y ...Nb6 recuperan d5 con todas las piezas en juego.",
+        "e4 d5 exd5 Nf6 Bb5+ Bd7 Bc4 Bg4 f3 Bf5 Nc3 Nbd7 Nge2 Nb6 Bb3 Nbxd5",
+        {
+          alts: [
+            [
+              "4.Be2 Nxd5",
+              "e4 d5 exd5 Nf6 Bb5+ Bd7 Be2 Nxd5 d4 Bf5 Nf3 e6 O-O Be7",
+              "El alfil se retira y recuperas el peón enseguida. ...Bf5 y ...e6: una Escandinava cómoda.",
+            ],
+            [
+              "3.Nc3 Nxd5",
+              "e4 d5 exd5 Nf6 Nc3 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 Bf5",
+              "Una Escandinava Moderna. El caballo va a b6 y ...Bf5 sale antes de ...e6.",
+            ],
+          ],
+          plans: ["d4, Ng3 y espacio en el centro.", "...e6, ...Be7 y control de d5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Scandinavian Defense",
+              "https://en.wikipedia.org/wiki/Scandinavian_Defense",
+              RECHECKED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
     ],
   }),
   course({
@@ -1979,7 +4000,7 @@ export const BLACK_COURSES = [
     elo: "900–2000",
     tags: ["London", "Trompowsky", "repertorio"],
     summary:
-      "Completa tu repertorio contra 1.d4: el London, el Trompowsky y las jugadas de flanco que llegan al Gambito de Dama.",
+      "Completa tu repertorio contra 1.d4: el London, el Trompowsky, el Colle, la Veresov, la Jobava, el gambito Blackmar–Diemer y las jugadas de flanco que llegan al Gambito de Dama.",
     chapters: [
       [
         "Contra el London",
@@ -2012,6 +4033,109 @@ export const BLACK_COURSES = [
             "Bh4 o Bxf6, e3 y Rc1 con presión en la columna c.",
             "...O-O y ...b6 (Tartakower) o ...Ne4 (Lasker) para cambiar piezas.",
           ],
+        },
+      ],
+      [
+        "Contra el Colle: Nf3 y e3",
+        "El blanco encierra su alfil de c1; saca el tuyo a f5 antes de ...e6. Si el blanco lo cambia en f5, tu peón de e pasa a controlar e4 y su plan pierde fuerza. ...Bd6 y ...c6 completan un esquema igualado.",
+        "d4 d5 Nf3 Nf6 e3 Bf5 Bd3 e6 O-O Bd6 c4 c6 Nc3 Nbd7",
+        {
+          alts: [
+            [
+              "4.c4 c6 5.cxd5: buscar b7",
+              "d4 d5 Nf3 Nf6 e3 Bf5 c4 c6 cxd5 cxd5 Qb3 Qc7 Nc3 e6",
+              "Qb3 ataca b7, que el alfil ha dejado. ...Qc7 defiende y ...e6 completa el desarrollo.",
+            ],
+          ],
+          plans: ["Ne5 o e4 para abrir el centro.", "Enroque, ...dxc4 y ...e5."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Colle System",
+              "https://en.wikipedia.org/wiki/Colle_System",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra la Veresov y la Jobava",
+        "Con Nc3 delante del peón de c, el blanco busca e4. ...Nbd7 evita los peones doblados, ...g6 y ...Bg7 desarrollan, y ...c5 ataca d4: el caballo de c3 impide que el blanco lo sostenga con c3.",
+        "d4 d5 Nc3 Nf6 Bg5 Nbd7 e3 g6 Nf3 Bg7 Bd3 c5 O-O O-O",
+        {
+          alts: [
+            [
+              "4.f3 c6 5.e4",
+              "d4 d5 Nc3 Nf6 Bg5 Nbd7 f3 c6 e4 dxe4 fxe4 e5",
+              "El blanco abre el centro. Cambia en e4 y contesta ...e5: su rey aún no ha enrocado.",
+            ],
+            [
+              "3.Bf4 a6: la Jobava",
+              "d4 d5 Nc3 Nf6 Bf4 a6 e3 e6 Nf3 c5",
+              "El blanco amenaza Nb5. ...a6 lo impide y ...c5 llega con comodidad.",
+            ],
+          ],
+          plans: ["Ne5, Qf3 y ataque en el ala de rey.", "...cxd4, ...e5 y presión en la columna c."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Richter–Veresov Attack",
+              "https://en.wikipedia.org/wiki/Richter%E2%80%93Veresov_Attack",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
+        },
+      ],
+      [
+        "Contra el gambito Blackmar–Diemer",
+        "El blanco da un peón por ataque. Acéptalo y fianchetta: el alfil de g7 defiende el enroque y presiona d4. Cuando la dama vaya a h4, ...Bg4 y ...Bxf3 eliminan al atacante más peligroso.",
+        "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O Qe1 Nc6 Qh4 Bg4",
+        {
+          alts: [
+            [
+              "5.Qxf3: la Ryder",
+              "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qg4 Qf2 e5",
+              "El blanco ofrece otro peón. Tómalo y ...Qg4 cambia o persigue a la dama; ...e5 devuelve actividad.",
+            ],
+            [
+              "2.g3: esquema catalán sin c4",
+              "d4 d5 g3 Nf6 Bg2 c6 Nf3 Bf5 O-O e6",
+              "...c6 y ...Bf5 cierran la diagonal del alfil de g2 y ...e6 completa el desarrollo.",
+            ],
+          ],
+          plans: ["Bh6, Ng5 y sacrificio en f6.", "...Bxf3, ...Qd6 o ...Nxd4, y cambiar piezas."],
+          sources: [
+            ["engine", "Stockfish 19, red completa", undefined, EXPANDED],
+            [
+              "database",
+              "Lichess: nombres de aperturas",
+              "https://github.com/lichess-org/chess-openings",
+              EXPANDED,
+            ],
+            [
+              "book",
+              "Wikipedia: Blackmar–Diemer Gambit",
+              "https://en.wikipedia.org/wiki/Blackmar%E2%80%93Diemer_Gambit",
+              EXPANDED,
+            ],
+          ],
+          conf: "B",
         },
       ],
     ],

@@ -4,7 +4,7 @@ import { Board } from "../components/Board";
 import { DrillRunner } from "../components/DrillRunner";
 import { StepByStep } from "../components/StepByStep";
 import type { Chapter, Course, SourceKind, StudyStep } from "../data/types";
-import { parseLine } from "../lib/chess";
+import { parseLine, trainedSide } from "../lib/chess";
 import { drillKey, drillsOf } from "../lib/drills";
 import { explainMove } from "../lib/explain";
 import { useProgress } from "../lib/progress";
@@ -197,7 +197,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
               <div className="board-frame">
                 <Board
                   fen={fen}
-                  orientation={course.side === "black" ? "black" : "white"}
+                  orientation={trainedSide(course, chapter)}
                   lastMove={lastMove}
                 />
               </div>

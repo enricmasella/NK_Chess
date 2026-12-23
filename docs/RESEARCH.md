@@ -2,6 +2,22 @@
 
 Última actualización: 2026-11-06. Registra qué está comprobado, con qué, y qué falta.
 
+## Ampliación del 23 de diciembre de 2026
+
+Los 63 cursos que seguían cortos ganan 167 capítulos y 201 variantes: el catálogo pasa de 224 a 391
+capítulos y de 1.913 a 3.989 ejercicios. `common-checkmates` ya tenía diez capítulos y
+`candidates-2026` conserva sus dos partidas reales, porque no se añaden partidas sin fuente.
+
+1. **Motor**: las 3.600 posiciones nuevas se evaluaron con Stockfish 19 (red completa), 0,5 s cada una.
+   Se cambiaron unas cuarenta jugadas del alumno que perdían medio peón o más. Quedan las que definen
+   una apertura (`1...b6`, `2...f5`, `4...Bc5` del Traxler).
+2. **Nombres**: contrastados con `lichess-org/chess-openings`.
+3. **Partidas y estudios**: Morphy en la Ópera, Inmortal, Siempreviva, Lasker–Bauer, Lasker–Thomas,
+   Réti–Tartakower, Saavedra y Réti, jugada a jugada con su página de Wikipedia o Chess Notes. En la
+   Inmortal se avisa de que el mate final es la continuación publicada, no lo jugado sobre el tablero.
+4. **Errores a propósito**: las variantes que muestran un error del alumno no se entrenan.
+5. [`ENGINE-AUDIT.md`](./ENGINE-AUDIT.md) es del 22 de diciembre y todavía no incluye estos capítulos.
+
 ## Revisión del 22 de diciembre de 2026
 
 Se releyeron todos los textos y se contrastaron con fuentes públicas. Lo más importante que se corrigió:
