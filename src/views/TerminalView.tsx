@@ -18,9 +18,9 @@ export function TerminalView() {
       cmd: "sys.init",
       output: (
         <div>
-          <div>========================================================================</div>
-          <div>NK_CHESS // {STATS.courses} CURSOS · {STATS.chapters} CAPÍTULOS · {STATS.lines} LÍNEAS</div>
-          <div>========================================================================</div>
+          <div className="term-banner">
+            NK_CHESS // {STATS.courses} CURSOS · {STATS.chapters} CAPÍTULOS · {STATS.lines} LÍNEAS
+          </div>
           <div style={{ marginTop: 8 }}>Escribe <span style={{ color: "#ffffff", fontWeight: "bold" }}>help</span> para listar los comandos disponibles.</div>
         </div>
       ),
@@ -28,6 +28,12 @@ export function TerminalView() {
   ]);
 
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // Sin desplazar la página. En táctil no se abre el teclado sin pedirlo.
+    if (window.matchMedia("(hover: hover)").matches) inputRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     // Al abrir la vista no hay nada que seguir: solo se baja tras un comando.
@@ -47,7 +53,7 @@ export function TerminalView() {
     switch (cmd) {
       case "help":
         output = (
-          <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "4px 12px" }}>
+          <div className="term-help">
             <span style={{ color: "var(--text)" }}>help</span>
             <span style={{ color: "var(--text-muted)" }}>Muestra esta lista de comandos.</span>
             <span style={{ color: "var(--text)" }}>courses</span>
@@ -169,7 +175,7 @@ export function TerminalView() {
   };
 
   return (
-    <div className="wrap page terminal-page" style={{ paddingTop: "2rem", paddingBottom: "6rem" }}>
+    <div className="wrap page terminal-page" style={{ paddingTop: "2rem" }}>
       <div style={{ border: "1px solid var(--line-strong)", background: "#050505", padding: "1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid var(--line)", paddingBottom: "0.75rem", marginBottom: "1rem" }}>
           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "var(--text-muted)" }}>
@@ -180,7 +186,7 @@ export function TerminalView() {
           </span>
         </div>
 
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.9rem", minHeight: "360px", overflowY: "auto" }}>
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.9rem", minHeight: "min(360px, 40dvh)", overflowWrap: "anywhere" }}>
           {history.map((h, i) => (
             <div key={i} style={{ marginBottom: "1rem" }}>
               <div style={{ color: "var(--text-muted)" }}>
@@ -193,15 +199,18 @@ export function TerminalView() {
         </div>
 
         <form onSubmit={handleCommand} style={{ display: "flex", alignItems: "center", borderTop: "1px solid var(--line)", paddingTop: "0.75rem", marginTop: "1rem" }}>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.9rem", color: "#55ff55", marginRight: "8px" }}>
-            guest@nk-chess:~$
+          <span className="term-ps1">
+            <span className="term-user">guest@nk-chess:</span>~$
           </span>
           <input
+            ref={inputRef}
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             style={{
               flex: 1,
+              minWidth: 0,
+              minHeight: 32,
               background: "transparent",
               border: "none",
               color: "#ffffff",
@@ -209,7 +218,6 @@ export function TerminalView() {
               fontSize: "0.9rem",
               outline: "none",
             }}
-            autoFocus
             aria-label="Comando"
             placeholder="Escribe un comando..."
           />

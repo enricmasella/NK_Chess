@@ -39,7 +39,7 @@ export function ProgressView() {
         resuelto 10 XP.
       </p>
 
-      <div className="stat-grid">
+      <div className="stat-grid six">
         <div className="stat-card">
           <div className="stat-value">{xp}</div>
           <div className="stat-label">XP</div>
@@ -64,7 +64,7 @@ export function ProgressView() {
           <div className="stat-label">{days === 1 ? "Día seguido" : "Días seguidos"}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-value">{right === null ? "Sin datos" : `${right} %`}</div>
+          <div className="stat-value">{right === null ? "—" : `${right} %`}</div>
           <div className="stat-label">A la primera, 30 días</div>
         </div>
       </div>
@@ -175,6 +175,7 @@ function Activity({ progress, today }: { progress: ProgressState; today: string 
     <figure className="activity">
       <div className="activity-bars" role="img" aria-label={`${total} ejercicios en ${ACTIVITY_DAYS} días`}>
         <span className="activity-goal" style={{ bottom: `${(progress.goal / top) * 100}%` }} />
+        {total === 0 && <span className="activity-empty">Aquí verás los ejercicios que hagas cada día.</span>}
         {days.map(({ day, done, clean }) => (
           <span
             key={day}

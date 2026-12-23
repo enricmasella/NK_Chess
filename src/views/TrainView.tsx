@@ -9,20 +9,23 @@ import { dayKey, streak } from "../lib/schedule";
 
 export type TrainMode = "hoy" | "libre" | "linea";
 
-const MODES: Array<{ id: TrainMode; label: string; help: string }> = [
+const MODES: Array<{ id: TrainMode; label: string; short: string; help: string }> = [
   {
     id: "hoy",
     label: "Sesión de hoy",
+    short: "Hoy",
     help: "Hasta 20 ejercicios: lo que toca repasar y jugadas nuevas de tus cursos.",
   },
   {
     id: "libre",
     label: "Práctica libre",
+    short: "Libre",
     help: "Posiciones sueltas, primero las que aún no has resuelto.",
   },
   {
     id: "linea",
     label: "Línea completa",
+    short: "Línea",
     help: "Juega una línea de principio a fin; el rival contesta solo.",
   },
 ];
@@ -78,7 +81,8 @@ export function TrainView({ mode, courseId }: { mode: TrainMode; courseId: strin
             href={`#/train/${item.id}${item.id !== "hoy" && courseId ? `/${courseId}` : ""}`}
             aria-current={mode === item.id ? "page" : undefined}
           >
-            {item.label}
+            <span className="mode-label">{item.label}</span>
+            <span className="mode-short">{item.short}</span>
           </a>
         ))}
       </nav>

@@ -78,8 +78,8 @@ export function Home() {
       <div className="cyber-ticker">
         <span className="ticker-badge">[*]</span>
         <span>
-          NK_CHESS // {STATS.courses} CURSOS · {STATS.lines} LÍNEAS · STOCKFISH 19 EN TU NAVEGADOR · SIN VÍDEOS ·
-          SIN CUENTA
+          NK_CHESS // {STATS.courses} CURSOS · {STATS.lines} LÍNEAS
+          <span className="ticker-extra"> · STOCKFISH 19 EN TU NAVEGADOR · SIN VÍDEOS · SIN CUENTA</span>
         </span>
       </div>
 
@@ -290,7 +290,7 @@ export function Home() {
             <span className="mono-label">[{LEARNING_PATHS.length} RUTAS]</span>
           </div>
 
-          <div className="grid">
+          <div className="grid four">
             {LEARNING_PATHS.map((path) => (
               <div
                 key={path.id}
@@ -399,7 +399,7 @@ export function Home() {
                 Comienza ahora tu entrenamiento táctico con el catálogo completo de repertorios.
               </p>
               <a href="#/cursos" className="btn-awwwards primary" style={{ display: "inline-flex" }}>
-                <span>ACCEDER AL CATÁLOGO ({STATS.courses} CURSOS)</span>
+                <span>ACCEDER AL CATÁLOGO ({STATS.courses}&nbsp;CURSOS)</span>
                 <svg viewBox="0 0 10 10" fill="none" className="arrow-icon" aria-hidden="true">
                   <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" strokeWidth="1.5" />
                 </svg>

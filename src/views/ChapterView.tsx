@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Board } from "../components/Board";
 import { DrillRunner } from "../components/DrillRunner";
 import { StepByStep } from "../components/StepByStep";
@@ -102,6 +102,16 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
     return () => clearTimeout(timer);
   }, [autoPlay, step, steps.length, tab, chapter.id, markStudied]);
 
+  // La cinta sigue a la jugada actual sin mover la página.
+  const tapeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tape = tapeRef.current;
+    const current = tape?.children[step + 1];
+    if (!tape || !(current instanceof HTMLElement)) return;
+    const offset = current.getBoundingClientRect().left - tape.getBoundingClientRect().left;
+    tape.scrollBy({ left: offset - (tape.clientWidth - current.offsetWidth) / 2 });
+  }, [step, steps, tab]);
+
   // Navegación por teclado: flechas y barra espaciadora.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -144,7 +154,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
         <span>/</span>
         <a href={`#/curso/${course.id}`}>{course.name}</a>
         <span>/</span>
-        <span>Capítulo {courseIndex + 1}</span>
+        <span className="crumb-here">Capítulo {courseIndex + 1}</span>
       </nav>
 
       <div className="lesson-header-row">
@@ -158,7 +168,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
 
         <div className="tabs" role="tablist" aria-label="Modo de la lección">
           <button role="tab" aria-selected={tab === "estudio"} onClick={() => setTab("estudio")}>
-            Estudio interactivo
+            Estudio<span className="label-extra">&nbsp;interactivo</span>
           </button>
           <button role="tab" aria-selected={tab === "ejercicios"} onClick={() => setTab("ejercicios")}>
             Ejercicios ({drills.length})
@@ -168,31 +178,31 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
 
       {tab === "estudio" ? (
         <div className="study-flow">
-          {/* Selector de línea: elegir una abre el tablero en su posición inicial. */}
-          {variations.length > 1 && (
-            <div className="line-selector-bar" role="group" aria-label="Selector de variante">
-              <span className="line-selector-label">LÍNEA:</span>
-              <div className="line-chips">
-                {variations.map((item, index) => {
-                  const isSelected = variation + 1 === index;
-                  return (
-                    <button
-                      key={item.name}
-                      type="button"
-                      className={`line-chip ${isSelected ? "active" : ""}`}
-                      aria-pressed={isSelected}
-                      onClick={() => handleSelectVariation(index)}
-                    >
-                      <span className="chip-indicator">{isSelected ? "[*]" : "[ ]"}</span>
-                      <span className="chip-name">{item.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
           <div className="study-layout">
+            {/* Selector de línea: elegir una abre el tablero en su posición inicial. */}
+            {variations.length > 1 && (
+              <div className="line-selector-bar" role="group" aria-label="Selector de variante">
+                <span className="line-selector-label">LÍNEA:</span>
+                <div className="line-chips">
+                  {variations.map((item, index) => {
+                    const isSelected = variation + 1 === index;
+                    return (
+                      <button
+                        key={item.name}
+                        type="button"
+                        className={`line-chip ${isSelected ? "active" : ""}`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectVariation(index)}
+                      >
+                        <span className="chip-indicator">{isSelected ? "[*]" : "[ ]"}</span>
+                        <span className="chip-name">{item.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="study-board-col">
               <div className="board-frame">
                 <Board
@@ -233,7 +243,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
                   }}
                   title="Reproducción automática jugada a jugada (barra espaciadora)"
                 >
-                  <span>{autoPlay ? "[Pausa]" : "[Reproducir]"}</span>
+                  <span className="bracketed">{autoPlay ? "Pausa" : "Reproducir"}</span>
                 </button>
                 <button
                   className="btn primary"
@@ -262,7 +272,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
               </div>
 
               {/* Cinta de jugadas: cada botón salta a esa posición del tablero. */}
-              <div className="moves-tape" role="group" aria-label="Línea de jugadas">
+              <div className="moves-tape" ref={tapeRef} role="group" aria-label="Línea de jugadas">
                 <button
                   type="button"
                   className={`tape-btn ${step === -1 ? "active" : ""}`}
@@ -338,7 +348,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
           {(chapter.plans ?? chapter.traps ?? chapter.sources ?? chapter.transpositions ?? chapter.modelGames) && (
             <details className="theory-drawer">
               <summary className="theory-summary">
-                <span>[+] Ver planes estratégicos, trampas y fuentes teóricas</span>
+                <span>Ver planes estratégicos, trampas y fuentes teóricas</span>
               </summary>
               <div className="theory-body">
                 {chapter.plans && (
@@ -412,7 +422,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
           )}
 
           {nextChapter && (
-            <div style={{ marginTop: 24, textAlign: "right" }}>
+            <div className="next-chapter">
               <a className="btn" href={`#/curso/${course.id}/${nextChapter.id}`}>
                 Siguiente capítulo: {nextChapter.title} [→]
               </a>
@@ -420,7 +430,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
           )}
         </div>
       ) : (
-        <div style={{ paddingBottom: 60 }}>
+        <div style={{ paddingTop: 20 }}>
           <DrillRunner
             drills={drills}
             solvedKeys={solvedKeys}

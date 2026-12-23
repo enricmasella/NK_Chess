@@ -102,7 +102,10 @@ export function GamesView() {
     const left = games.length - kept.length;
     setNotice(
       [
-        skipped > 0 && `${skipped} no se han podido leer o son de otra modalidad.`,
+        skipped > 0 &&
+          (skipped === 1
+            ? "Una partida no se ha podido leer o es de otra modalidad."
+            : `${skipped} partidas no se han podido leer o son de otra modalidad.`),
         left > 0 && `Solo se guardan las ${MAX_GAMES} primeras.`,
       ]
         .filter(Boolean)

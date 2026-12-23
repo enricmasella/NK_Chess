@@ -5,24 +5,27 @@ interface BottomBarProps {
   xp?: number;
 }
 
-const NAV_ITEMS: Array<{ id: string; label: string; href: string; also?: string[] }> = [
-  { id: "home", label: "inicio", href: "#/" },
+/** `short` sustituye al nombre en pantallas estrechas para que quepan las siete secciones. */
+const NAV_ITEMS: Array<{ id: string; label: string; short?: string; href: string; also?: string[] }> = [
+  { id: "home", label: "inicio", short: "NK", href: "#/" },
   { id: "play", label: "jugar", href: "#/play" },
   { id: "courses", label: "cursos", href: "#/cursos", also: ["course", "chapter", "path"] },
   { id: "train", label: "entrenar", href: "#/train" },
   { id: "games", label: "partidas", href: "#/partidas" },
   { id: "progress", label: "progreso", href: "#/progreso" },
-  { id: "terminal", label: "terminal", href: "#/terminal" },
+  { id: "terminal", label: "terminal", short: ">_", href: "#/terminal" },
 ];
 
 const SCRAMBLE_CHARS = "0123456789ABCDEF_+-*/=!#<>";
 
 function ScrambleLink({
   label,
+  short,
   href,
   isCurrent,
 }: {
   label: string;
+  short?: string;
   href: string;
   isCurrent: boolean;
 }) {
@@ -63,7 +66,12 @@ function ScrambleLink({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <span className="bar__label">{displayText}</span>
+      <span className={`bar__label${short ? " has-short" : ""}`}>{displayText}</span>
+      {short && (
+        <span className="bar__short" aria-hidden="true">
+          {short}
+        </span>
+      )}
       <svg className="bar__mark" viewBox="0 0 6 6.667" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M3 0v6.667M0 3.333h6" stroke="currentColor" strokeWidth="0.9" />
       </svg>
@@ -97,6 +105,7 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
           <ScrambleLink
             key={item.id}
             label={item.label}
+            short={item.short}
             href={item.href}
             isCurrent={currentRoute === item.id || item.also?.includes(currentRoute) === true}
           />
@@ -124,22 +133,9 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
       </div>
 
       {/* Derecha: XP y Botón de acción */}
-      <div className="bar__right" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div className="bar__right">
         {typeof xp === "number" && (
-          <span
-            className="bar__xp"
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "11px",
-              color: "#e0e0e0",
-              letterSpacing: "0.08em",
-              padding: "4px 8px",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-              background: "rgba(255, 255, 255, 0.04)",
-              userSelect: "none",
-            }}
-            title="Puntos de experiencia táctica acumulados"
-          >
+          <span className="bar__xp" title="Puntos de experiencia acumulados">
             {xp} XP
           </span>
         )}

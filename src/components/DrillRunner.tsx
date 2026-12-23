@@ -151,11 +151,6 @@ export function DrillRunner({
           />
         </div>
         <div className="board-bar">
-          <span className="badge">
-            {index + 1} / {queue.length}
-          </span>
-          {!session && <span className="badge">{solved} resueltos</span>}
-          <span className="spacer" />
           <button
             className="btn ghost"
             onClick={() => {
@@ -184,9 +179,15 @@ export function DrillRunner({
       </div>
 
       <aside className="panel drill-panel">
-        <h4>{course?.name ?? drill.chapterTitle}</h4>
+        <div className="drill-head">
+          <h4>{course?.name ?? drill.chapterTitle}</h4>
+          <span className="drill-count">
+            {index + 1} / {queue.length}
+            {!session && ` · ${solved} ${solved === 1 ? "resuelto" : "resueltos"}`}
+          </span>
+        </div>
         <p className="drill-prompt">
-          {orientation === "black" ? "Juegan negras" : "Juegan blancas"} · {drill.label}
+          {orientation === "black" ? "Juegan negras" : "Juegan blancas"}&nbsp;· {drill.label}
           {solvedSet.has(key) && status === "idle" && <span className="badge">Ya resuelto</span>}
         </p>
         <p className="drill-help">
@@ -197,7 +198,6 @@ export function DrillRunner({
           )}
           Encuentra la jugada que enseña el curso y hazla en el tablero.
         </p>
-
       </aside>
 
       <div className={`drill-result${status === "idle" ? " idle" : ""}`}>

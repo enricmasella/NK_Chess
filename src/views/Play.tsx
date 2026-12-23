@@ -399,7 +399,7 @@ export function PlayView() {
         </div>
       </div>
 
-      <div className="play-layout">
+      <div className={`play-layout${inProgress || result ? " in-game" : ""}`}>
         <div className="play-sidebar">
           {mode === "bots" && (
             <div className="bot-selector-card">
@@ -440,8 +440,8 @@ export function PlayView() {
                   </p>
                   <button
                     type="button"
-                    className="btn primary"
-                    style={{ width: "100%", marginBottom: 16 }}
+                    className="btn primary start-btn"
+                    style={{ marginBottom: 16 }}
                     onClick={openRoom}
                   >
                     CREAR SALA

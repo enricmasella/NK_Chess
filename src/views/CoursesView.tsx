@@ -19,7 +19,7 @@ export function CoursesView() {
   const courses = useMemo(() => searchCourses(query, category), [query, category]);
 
   return (
-    <div className="wrap page courses-page" style={{ paddingTop: "2rem", paddingBottom: "5rem" }}>
+    <div className="wrap page courses-page" style={{ paddingTop: "2rem" }}>
       {/* Header bar de catálogo estilo dossier */}
       <div className="catalogue-header" style={{ marginBottom: "2rem", borderBottom: "1px solid var(--line)", paddingBottom: "1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
@@ -27,7 +27,7 @@ export function CoursesView() {
             <div className="eyebrow" style={{ marginBottom: "0.5rem" }}>
               // ARCHIVO_CENTRAL · {STATS.courses} CURSOS DISPONIBLES
             </div>
-            <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
               CATÁLOGO DE ENTRENAMIENTO
             </h1>
           </div>
@@ -58,7 +58,7 @@ export function CoursesView() {
         <input
           className="search"
           type="search"
-          placeholder="Buscar apertura, tema, capítulo…"
+          placeholder="Apertura o tema…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           aria-label="Buscar cursos"
@@ -68,15 +68,15 @@ export function CoursesView() {
       {/* Rutas de aprendizaje destacadas si no hay filtro */}
       {category === "all" && !query && (
         <section className="learning-paths" style={{ marginBottom: "3rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--text)" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "0.25rem 1rem", marginBottom: "1rem" }}>
+            <h2 style={{ fontSize: "1.3rem", lineHeight: 1.3, fontWeight: 700, color: "var(--text)" }}>
               // RUTAS DE APRENDIZAJE RECOMENDADAS
             </h2>
             <span style={{ fontSize: "0.8rem", color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
               [{LEARNING_PATHS.length} RUTAS]
             </span>
           </div>
-          <div className="grid">
+          <div className="grid four">
             {LEARNING_PATHS.map((path) => (
               <div
                 key={path.id}

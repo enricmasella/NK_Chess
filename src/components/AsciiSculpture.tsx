@@ -177,17 +177,7 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
 
   return (
     <div className="ascii-sculpture-container" style={{ position: "relative", userSelect: "none" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "8px",
-          fontFamily: "var(--font-mono)",
-          fontSize: "11px",
-          color: "var(--text-muted)",
-        }}
-      >
+      <div className="sculpture-row">
         <span>
           // MODELO 3D:{" "}
           <strong style={{ color: "var(--text)" }}>
@@ -196,16 +186,8 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
         </span>
         <button
           onClick={() => setModel((m) => (m === "knight" ? "matrix" : "knight"))}
-          style={{
-            color: "var(--text)",
-            border: "1px solid var(--line-strong)",
-            padding: "3px 8px",
-            fontSize: "10px",
-            fontFamily: "var(--font-mono)",
-            background: "rgba(255, 255, 255, 0.05)",
-            cursor: "pointer",
-            transition: "all 0.15s ease",
-          }}
+          type="button"
+          className="sculpture-toggle"
           title="Alternar entre Caballo 3D y Tablero 8x8"
         >
           [CAMBIAR A {model === "knight" ? "MATRIZ 8x8" : "CABALLO"}]
@@ -217,7 +199,6 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
         className="ascii-sculpture"
         style={{
           fontFamily: "var(--font-mono)",
-          fontSize: "10.5px",
           lineHeight: "1.05",
           letterSpacing: "0.08em",
           color: "var(--text)",
@@ -232,25 +213,13 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
         }}
       />
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginTop: "8px",
-          fontFamily: "var(--font-mono)",
-          fontSize: "10px",
-          color: "var(--text-dim)",
-        }}
-      >
+      <div className="sculpture-row sculpture-caption">
         <span>
           {model === "knight"
             ? "El caballo salta casillas: alteración no-lineal del espacio táctico."
             : "Tensión central proyectada en e4, d4, e5 y d5."}
         </span>
-        <span style={{ color: "var(--text-muted)", letterSpacing: "0.06em" }}>
-          [PARALLAX AL RATÓN]
-        </span>
+        <span className="sculpture-hint">[PARALLAX AL RATÓN]</span>
       </div>
     </div>
   );

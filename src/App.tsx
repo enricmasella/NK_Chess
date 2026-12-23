@@ -155,9 +155,9 @@ export function App() {
 
   return (
     <>
-      <main style={{ paddingBottom: "70px" }}>{content}</main>
+      <main>{content}</main>
 
-      <footer className="wrap footer" style={{ marginBottom: "60px" }}>
+      <footer className="wrap footer">
         <span>NK_CHESS // APRENDE AJEDREZ JUGANDO</span>
         <span>
           MOTOR: <a href="https://github.com/nmrugg/stockfish.js">STOCKFISH 19</a> (

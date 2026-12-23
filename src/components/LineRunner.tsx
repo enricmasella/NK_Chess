@@ -124,8 +124,6 @@ function LineGame({ course, line, position, onSolved, onFailed, onRepeat, onNext
           />
         </div>
         <div className="board-bar">
-          <span className="badge">Línea {position}</span>
-          <span className="spacer" />
           <button className="btn" onClick={onRepeat}>
             Repetir
           </button>
@@ -136,7 +134,10 @@ function LineGame({ course, line, position, onSolved, onFailed, onRepeat, onNext
       </div>
 
       <aside className="panel drill-panel">
-        <h4>{course.name}</h4>
+        <div className="drill-head">
+          <h4>{course.name}</h4>
+          <span className="drill-count">Línea {position}</span>
+        </div>
         <p className="drill-prompt">{chapter.title}</p>
         <p className="drill-help">
           {line.name === MAIN_LINE ? "Línea principal" : line.name}. Juega tus jugadas; el rival contesta
