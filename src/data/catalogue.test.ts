@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import { chapterDrills, parseLine } from "../lib/chess";
-import { COURSES, getCourse, LEARNING_PATHS } from "./index";
+import { COURSES, getCourse, LEARNING_PATHS, searchCourses } from "./index";
 
 const chapters = COURSES.flatMap((course) => course.chapters.map((chapter) => ({ course, chapter })));
 
@@ -57,4 +57,11 @@ it("los diez mates terminan en mate", () => {
     const last = parseLine(chapter.fen, chapter.line).at(-1)!;
     expect(new Chess(last.fen).isCheckmate(), chapter.title).toBe(true);
   }
+});
+
+it("busca sin tildes y con las palabras en cualquier orden", () => {
+  const ids = (query: string) => searchCourses(query, "all").map((course) => course.id);
+  expect(ids("dragon siciliana")).toContain("dragon");
+  expect(ids("dragón")).toEqual(ids("dragon"));
+  expect(ids("zzzz")).toEqual([]);
 });

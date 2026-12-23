@@ -306,7 +306,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
               {step < 0 ? (
                 <div className="coach-card welcome">
                   <div className="coach-tag">LÍNEA SELECCIONADA</div>
-                  <h3 className="coach-line-title">{active?.name ?? "Línea principal"}</h3>
+                  <h2 className="coach-line-title">{active?.name ?? "Línea principal"}</h2>
                   <p className="coach-line-desc">{active?.note ?? chapter.idea}</p>
                   <div className="coach-actions">
                     <button
@@ -353,16 +353,16 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
               <div className="theory-body">
                 {chapter.plans && (
                   <div className="theory-block">
-                    <h4>Plan del blanco</h4>
+                    <h3>Plan del blanco</h3>
                     <p>{chapter.plans.white}</p>
-                    <h4 style={{ marginTop: 12 }}>Plan del negro</h4>
+                    <h3 style={{ marginTop: 12 }}>Plan del negro</h3>
                     <p>{chapter.plans.black}</p>
                   </div>
                 )}
 
                 {chapter.traps && chapter.traps.length > 0 && (
                   <div className="theory-block">
-                    <h4>Trampas tácticas</h4>
+                    <h3>Trampas tácticas</h3>
                     {chapter.traps.map((trap) => (
                       <div key={trap.line} style={{ marginBottom: 10 }}>
                         <p>{trap.note}</p>
@@ -374,7 +374,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
 
                 {chapter.transpositions && chapter.transpositions.length > 0 && (
                   <div className="theory-block">
-                    <h4>Transposiciones</h4>
+                    <h3>Transposiciones</h3>
                     <ul>
                       {chapter.transpositions.map((item) => (
                         <li key={item}>{item}</li>
@@ -385,7 +385,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
 
                 {chapter.modelGames && chapter.modelGames.length > 0 && (
                   <div className="theory-block">
-                    <h4>Partidas de referencia</h4>
+                    <h3>Partidas de referencia</h3>
                     <ul>
                       {chapter.modelGames.map((game) => (
                         <li key={game.label}>
@@ -398,7 +398,7 @@ export function ChapterView({ course, chapter, initialLine = 0, initialPly = -1 
 
                 {chapter.sources && chapter.sources.length > 0 && (
                   <div className="theory-block">
-                    <h4>Fuentes teóricas y verificación ({chapter.confidence ?? "C"})</h4>
+                    <h3>Fuentes teóricas y verificación ({chapter.confidence ?? "C"})</h3>
                     <ul>
                       {chapter.sources.map((source) => (
                         <li key={`${source.kind}-${source.label}`}>

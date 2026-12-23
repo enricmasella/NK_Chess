@@ -2,14 +2,15 @@ import { useRef, useState } from "react";
 import { COURSES, CATEGORY_LABEL } from "../data";
 import type { Category } from "../data/types";
 import { dueDrills } from "../lib/drills";
-import { courseProgress, GOALS, useProgress, xpOf, type ProgressState } from "../lib/progress";
+import { courseProgress, GOALS, parseProgress, useProgress, xpOf, type ProgressState } from "../lib/progress";
+import { MAX_FILE_BYTES } from "../lib/games";
 import { accuracy, addDays, dayKey, streak } from "../lib/schedule";
 
 /** Días que muestra el gráfico de actividad. */
 const ACTIVITY_DAYS = 28;
 
 export function ProgressView() {
-  const { progress, reset, restore, setGoal } = useProgress();
+  const { progress, unsaved, reset, restore, setGoal } = useProgress();
   const today = dayKey();
   const right = accuracy(progress.days, today, 30);
   const days = streak(progress.days, today);
@@ -39,9 +40,16 @@ export function ProgressView() {
         resuelto 10 XP.
       </p>
 
+      {unsaved && (
+        <p className="games-notice" role="alert">
+          Este navegador no deja guardar datos: tu progreso se perderá al cerrar la página. Descarga una copia
+          más abajo.
+        </p>
+      )}
+
       <div className="stat-grid six">
         <div className="stat-card">
-          <div className="stat-value">{xp}</div>
+          <div className="stat-value">{xp.toLocaleString("es-ES")}</div>
           <div className="stat-label">XP</div>
         </div>
         <div className="stat-card">
@@ -52,7 +60,7 @@ export function ProgressView() {
           <div className="stat-label">Capítulos estudiados</div>
         </div>
         <div className="stat-card">
-          <div className="stat-value">{solved}</div>
+          <div className="stat-value">{solved.toLocaleString("es-ES")}</div>
           <div className="stat-label">Ejercicios resueltos</div>
         </div>
         <div className="stat-card">
@@ -241,9 +249,14 @@ function Backup({
             const file = event.target.files?.[0];
             event.target.value = "";
             if (!file) return;
-            const raw = await file.text();
+            const raw = file.size > MAX_FILE_BYTES ? "" : await file.text();
+            if (!parseProgress(raw, dayKey())) {
+              setMessage("Ese archivo no es una copia de NK_Chess.");
+              return;
+            }
             if (!window.confirm("¿Sustituir el progreso de este navegador por el de la copia?")) return;
-            setMessage(onRestore(raw) ? "Progreso cargado." : "Ese archivo no es una copia de NK_Chess.");
+            onRestore(raw);
+            setMessage("Progreso cargado.");
           }}
         />
       </div>

@@ -15,6 +15,7 @@ function Piece({ type, color }: { type: string; color: "w" | "b" }) {
 }
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
+const FEMININE = new Set(["q", "r"]);
 const PIECE_NAME: Record<string, string> = {
   k: "rey",
   q: "dama",
@@ -22,6 +23,17 @@ const PIECE_NAME: Record<string, string> = {
   b: "alfil",
   n: "caballo",
   p: "peón",
+};
+
+/** «peón blanco», «dama negra». */
+const describe = (type: string, color: "w" | "b") =>
+  `${PIECE_NAME[type]} ${color === "w" ? "blanc" : "negr"}${FEMININE.has(type) ? "a" : "o"}`;
+
+const ARROWS: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
 };
 
 interface BoardProps {
@@ -47,6 +59,8 @@ export function Board({
   const boardRef = useRef<HTMLDivElement>(null);
 
   const [selected, setSelected] = useState<string | null>(null);
+  /** Única casilla a la que llega el tabulador: desde ella se recorre el tablero con las flechas. */
+  const [cursor, setCursor] = useState(orientation === "white" ? "e2" : "e7");
   const [pending, setPending] = useState<{ from: string; to: string } | null>(null);
 
   // Dragging state
@@ -178,6 +192,21 @@ export function Board({
     onMove?.(from, to);
   };
 
+  const cancelPromotion = () => {
+    if (pending) boardRef.current?.querySelector<HTMLElement>(`[data-square="${pending.from}"]`)?.focus();
+    setPending(null);
+    setSelected(null);
+  };
+
+  useEffect(() => {
+    if (!pending) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") cancelPromotion();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pending]);
+
   // Pointer drag and drop listeners
   useEffect(() => {
     if (!dragState) return;
@@ -244,6 +273,8 @@ export function Board({
 
     // 1. If piece is selected and tapping on a target move square, execute move immediately
     if (selected && targets.has(square) && selected !== square) {
+      // Sin esto el clic se llevaría el foco del diálogo de coronación.
+      e.preventDefault();
       moveTo(selected, square);
       return;
     }
@@ -274,7 +305,22 @@ export function Board({
     square: string,
     color: "w" | "b" | null
   ) => {
-    if (!interactive || (event.key !== "Enter" && event.key !== " ")) return;
+    if (!interactive) return;
+    const arrow = ARROWS[event.key];
+    if (arrow) {
+      const column = files.indexOf(square[0] ?? "") + arrow[0];
+      const row = (orientation === "white" ? 8 - Number(square[1]) : Number(square[1]) - 1) + arrow[1];
+      event.preventDefault();
+      // Fuera del tablero las flechas repasan jugadas; dentro, mueven el foco.
+      event.stopPropagation();
+      if (column < 0 || column > 7 || row < 0 || row > 7) return;
+      const next = `${files[column]}${orientation === "white" ? 8 - row : row + 1}`;
+      setCursor(next);
+      boardRef.current?.querySelector<HTMLElement>(`[data-square="${next}"]`)?.focus();
+      return;
+    }
+    if (event.key === "Escape") setSelected(null);
+    if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     if (selected && targets.has(square)) moveTo(selected, square);
     else setSelected(color === chess.turn() && selected !== square ? square : null);
@@ -330,8 +376,10 @@ export function Board({
                 )
               }
               onKeyDown={(e) => handleSquareKeyDown(e, sn, piece?.color ?? null)}
-              tabIndex={interactive ? 0 : -1}
-              aria-label={`${sn}${piece ? `, ${PIECE_NAME[piece.type]} ${piece.color === "w" ? "blanca" : "negra"}` : ", vacía"}`}
+              data-square={sn}
+              tabIndex={interactive && cursor === sn ? 0 : -1}
+              onFocus={() => setCursor(sn)}
+              aria-label={`${sn}, ${piece ? describe(piece.type, piece.color) : "vacía"}${targets.has(sn) ? ", jugada posible" : ""}`}
               aria-pressed={isSelected}
             >
               {isCapturingThis && <span className="capture-burst" />}
@@ -354,8 +402,8 @@ export function Board({
               )}
 
               {targets.has(sn) && (piece ? <span className="ring" /> : <span className="dot" />)}
-              {showFile && <span className="coord">{file}</span>}
-              {showRank && <span className="coord rank">{realRank}</span>}
+              {showFile && <span className="coord" data-label={file} />}
+              {showRank && <span className="coord rank" data-label={realRank} />}
             </button>
           );
         })
@@ -378,6 +426,7 @@ export function Board({
       {recommendationArrow && (
         <svg
           className="board-arrow-overlay"
+          aria-hidden="true"
           viewBox="0 0 100 100"
           style={{
             position: "absolute",
@@ -424,6 +473,7 @@ export function Board({
         <div
           className="promotion-dialog"
           role="dialog"
+          aria-modal="true"
           aria-label="Elige la pieza de promoción"
         >
           <div className="promotion-title">CORONACIÓN // SELECCIONA PIEZA</div>
@@ -433,9 +483,11 @@ export function Board({
               { type: "n", label: "CABALLO" },
               { type: "r", label: "TORRE" },
               { type: "b", label: "ALFIL" },
-            ].map(({ type, label }) => (
+            ].map(({ type, label }, position) => (
               <button
                 key={type}
+                type="button"
+                autoFocus={position === 0}
                 className="promotion-btn"
                 onClick={() => {
                   const move = pending;
@@ -452,6 +504,9 @@ export function Board({
               </button>
             ))}
           </div>
+          <button type="button" className="copy-btn" onClick={cancelPromotion}>
+            [ CANCELAR ]
+          </button>
         </div>
       )}
     </div>

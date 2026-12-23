@@ -47,6 +47,10 @@ const strings = (value: unknown): string[] =>
 const count = (value: unknown): number =>
   typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
 
+/** `__proto__` como clave de un objeto cambiaría su prototipo en vez de guardar el dato. */
+const entries = (value: Record<string, unknown>) =>
+  Object.entries(value).filter(([key]) => key !== "__proto__");
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Lee un progreso guardado o importado. Devuelve null si no lo es; lo que no se entiende se ignora. */
@@ -60,7 +64,7 @@ export function parseProgress(raw: string, today: string): ProgressState | null 
   if (!isRecord(parsed) || !isRecord(parsed.chapters)) return null;
 
   const chapters: ProgressState["chapters"] = {};
-  for (const [id, entry] of Object.entries(parsed.chapters)) {
+  for (const [id, entry] of entries(parsed.chapters)) {
     if (!isRecord(entry)) continue;
     chapters[currentId(id)] = {
       studied: entry.studied === true,
@@ -71,7 +75,7 @@ export function parseProgress(raw: string, today: string): ProgressState | null 
 
   const cards: ProgressState["cards"] = {};
   if (isRecord(parsed.cards)) {
-    for (const [key, card] of Object.entries(parsed.cards)) {
+    for (const [key, card] of entries(parsed.cards)) {
       if (!isRecord(card) || typeof card.due !== "string" || !DAY.test(card.due)) continue;
       cards[currentId(key)] = { box: count(card.box), due: card.due, lapses: count(card.lapses) };
     }
@@ -90,7 +94,7 @@ export function parseProgress(raw: string, today: string): ProgressState | null 
       if (done > 0) days[day] = { done, clean: Math.min(done, count(log.clean)) };
     }
   }
-  return { chapters, cards, days, goal: count(parsed.goal) || DEFAULT_GOAL };
+  return { chapters, cards, days, goal: GOALS.find((goal) => goal === parsed.goal) ?? DEFAULT_GOAL };
 }
 
 function read(): ProgressState {
@@ -102,6 +106,9 @@ function read(): ProgressState {
   }
 }
 
+/** Verdadero si el navegador no ha dejado guardar: el progreso se pierde al cerrar. */
+let unsaved = false;
+
 let state: ProgressState = typeof localStorage === "undefined" ? EMPTY : read();
 const listeners = new Set<() => void>();
 
@@ -109,8 +116,9 @@ function commit(next: ProgressState) {
   state = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
+    unsaved = false;
   } catch {
-    /* storage full or disabled: progress stays in memory */
+    unsaved = true;
   }
   listeners.forEach((listener) => listener());
 }
@@ -207,7 +215,7 @@ export function useProgress() {
 
   const reset = useCallback(() => commit(EMPTY), []);
 
-  return { progress: snapshot, markStudied, markSolved, markFailed, setGoal, restore, reset };
+  return { progress: snapshot, unsaved, markStudied, markSolved, markFailed, setGoal, restore, reset };
 }
 
 export function xpOf(progress: ProgressState): number {

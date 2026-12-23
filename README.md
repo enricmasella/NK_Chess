@@ -8,7 +8,9 @@ ejercicios que se corrigen solos.
 - **73 cursos**, 391 capítulos y 757 líneas y variantes.
 - Tablero interactivo, estudios paso a paso y 3.989 ejercicios que se corrigen solos.
 - Diez rivales y un entrenador que revisa cada jugada con **Stockfish 19**, en tu navegador.
-- Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN.
+- Deshacer jugada, repasar la partida con las flechas ← → y copiarla en PGN. La partida a medias se
+  guarda y se retoma al volver.
+- Se puede usar entera con el teclado: flechas para recorrer el tablero, Intro para coger y soltar.
 - Entrenamiento con sesión diaria y repaso espaciado (1, 3, 7, 16, 35 y 90 días), práctica libre por
   curso y nivel, y líneas completas contra un rival que contesta solo. Racha, meta diaria y acierto.
 - Tus partidas: se traen de Lichess o Chess.com, o en PGN, y se ve en qué jugada te sales del curso.
@@ -32,6 +34,9 @@ npm run engine:report  # regenera docs/ENGINE-AUDIT.md
 
 `dist/` es una web estática con rutas relativas: sirve en la raíz de un dominio o en una
 subcarpeta (Vercel, Netlify, GitHub Pages…), sin configuración adicional.
+
+`vercel.json` añade las cabeceras de seguridad. La política de contenido (CSP) solo permite archivos
+propios y conexiones con `lichess.org` y `api.chess.com`: si se añade otro servicio, hay que sumarlo ahí.
 
 ## Cómo está organizado
 

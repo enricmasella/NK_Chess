@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getChapter, getCourse, getPath, STATS } from "./data";
 import { RENAMED_COURSES, useProgress, xpOf } from "./lib/progress";
 import { ChapterView } from "./views/ChapterView";
@@ -12,6 +12,8 @@ import { TrainView, type TrainMode } from "./views/TrainView";
 import { TerminalView } from "./views/TerminalView";
 import { PlayView } from "./views/Play";
 import { BottomBar } from "./components/BottomBar";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { trackScroll } from "./lib/history";
 
 type Route =
   | { name: "home" }
@@ -71,18 +73,41 @@ function parseRoute(hash: string): Route {
 function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   useEffect(() => {
-    const onChange = () => {
-      setRoute(parseRoute(window.location.hash));
-      window.scrollTo({ top: 0 });
-    };
+    const onChange = () => setRoute(parseRoute(window.location.hash));
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
   return route;
 }
 
+/** Página en la que se está, sin contar la pestaña de entrenamiento ni la jugada del capítulo. */
+function pageOf(route: Route): string {
+  if (route.name === "course") return `course/${route.courseId}`;
+  if (route.name === "chapter") return `chapter/${route.courseId}/${route.chapterId}`;
+  return route.name === "path" ? `path/${route.pathId}` : route.name;
+}
+
 export function App() {
   const route = useRoute();
+  const page = pageOf(route);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // El desplazamiento se coloca con la página nueva ya pintada.
+  const scroll = useRef<ReturnType<typeof trackScroll> | null>(null);
+  useLayoutEffect(() => {
+    scroll.current = trackScroll();
+    return () => scroll.current?.stop();
+  }, []);
+  useLayoutEffect(() => scroll.current?.place(), [route]);
+
+  // Al cambiar de página el foco pasa al contenido, para el teclado y los lectores de pantalla.
+  const firstPage = useRef(page);
+  useEffect(() => {
+    if (firstPage.current === page) return;
+    firstPage.current = "";
+    if (!mainRef.current?.contains(document.activeElement)) mainRef.current?.focus({ preventScroll: true });
+  }, [page]);
+
   const { progress } = useProgress();
   const xp = xpOf(progress);
 
@@ -155,7 +180,12 @@ export function App() {
 
   return (
     <>
-      <main>{content}</main>
+      <button type="button" className="skip-link" onClick={() => mainRef.current?.focus()}>
+        Saltar al contenido
+      </button>
+      <main ref={mainRef} tabIndex={-1}>
+        <ErrorBoundary key={page}>{content}</ErrorBoundary>
+      </main>
 
       <footer className="wrap footer">
         <span>NK_CHESS // APRENDE AJEDREZ JUGANDO</span>

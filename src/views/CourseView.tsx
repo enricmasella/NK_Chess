@@ -51,7 +51,7 @@ export function CourseView({ course }: { course: Course }) {
         </div>
 
         <aside className="panel">
-          <h4>Progreso</h4>
+          <h2 className="panel-title">Progreso</h2>
           <dl>
             <div>
               <dt>Capítulos</dt>

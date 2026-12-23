@@ -10,6 +10,7 @@ import {
   fetchGames,
   GameFetchError,
   loadGames,
+  MAX_FILE_BYTES,
   MAX_GAMES,
   parsePgn,
   playersOf,
@@ -87,19 +88,17 @@ export function GamesView() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const accept = (text: string, wanted?: string): boolean => {
-    const { games, skipped } = parsePgn(text);
+    const { games, skipped, left } = parsePgn(text);
     if (games.length === 0) {
       setNotice("No he encontrado ninguna partida de ajedrez normal en ese texto. Tiene que estar en formato PGN.");
       return false;
     }
-    const kept = games.slice(0, MAX_GAMES);
-    const players = playersOf(kept);
+    const players = playersOf(games);
     const player =
       players.find((name) => name.toLowerCase() === wanted?.trim().toLowerCase()) ?? players[0] ?? "";
-    const next = { player, games: kept };
+    const next = { player, games };
     setSaved(next);
     saveGames(next);
-    const left = games.length - kept.length;
     setNotice(
       [
         skipped > 0 &&
@@ -246,7 +245,12 @@ function ImportForm({
             onChange={async (event) => {
               const file = event.target.files?.[0];
               event.target.value = "";
-              if (file) onText(await file.text());
+              if (!file) return;
+              if (file.size > MAX_FILE_BYTES) {
+                onError("Ese archivo pasa de 5 MB. Divide el PGN o sube solo tus últimas partidas.");
+                return;
+              }
+              onText(await file.text());
             }}
           />
         </div>

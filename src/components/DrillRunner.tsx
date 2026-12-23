@@ -180,7 +180,7 @@ export function DrillRunner({
 
       <aside className="panel drill-panel">
         <div className="drill-head">
-          <h4>{course?.name ?? drill.chapterTitle}</h4>
+          <h2 className="panel-title">{course?.name ?? drill.chapterTitle}</h2>
           <span className="drill-count">
             {index + 1} / {queue.length}
             {!session && ` · ${solved} ${solved === 1 ? "resuelto" : "resueltos"}`}

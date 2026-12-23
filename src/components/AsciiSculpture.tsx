@@ -22,7 +22,9 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
       mouseRef.current.targetY = ny * 1.0;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    // Sin animación si el sistema la desaconseja: se dibuja un solo fotograma.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) window.addEventListener("mousemove", handleMouseMove);
 
     // Generar nube de puntos para el CABALLO (Knight)
     const knightPoints: Array<[number, number, number, number]> = [];
@@ -164,12 +166,22 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
         preRef.current.textContent = output;
       }
 
-      animFrameRef.current = requestAnimationFrame(renderFrame);
+      if (visible && !still) animFrameRef.current = requestAnimationFrame(renderFrame);
     };
 
-    animFrameRef.current = requestAnimationFrame(renderFrame);
+    // Fuera de la pantalla no se dibuja: ahorra batería.
+    let visible = false;
+    renderFrame();
+    const observer = new IntersectionObserver(([entry]) => {
+      const now = entry?.isIntersecting === true;
+      if (now && !visible && !still) animFrameRef.current = requestAnimationFrame(renderFrame);
+      visible = now;
+    });
+    if (preRef.current) observer.observe(preRef.current);
 
     return () => {
+      visible = false;
+      observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
@@ -196,6 +208,7 @@ export function AsciiSculpture({ width = 46, height = 22 }: { width?: number; he
 
       <pre
         ref={preRef}
+        aria-hidden="true"
         className="ascii-sculpture"
         style={{
           fontFamily: "var(--font-mono)",

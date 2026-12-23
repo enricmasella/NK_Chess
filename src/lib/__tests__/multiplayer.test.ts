@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { clocksAt, expire, join, newRoom, offerDraw, play, resign, turnOf, type Room } from "../multiplayer";
+import { clocksAt, expire, join, newRoom, offerDraw, parseRoom, play, resign, turnOf, type Room } from "../multiplayer";
 
 const start = (): Room => join(newRoom("NK-1234", "w", 5, 0), 0)!;
 
@@ -62,4 +62,15 @@ it("mover rechaza la oferta del rival", () => {
 
 it("rendirse da la victoria al rival", () => {
   expect(resign(start(), "w", 0)).toMatchObject({ status: "finished", winner: "b" });
+});
+
+it("lee una sala guardada y descarta la que no cuadra", () => {
+  const room = play(start(), "w", "e4", 1000);
+  const read = (changes: object) => parseRoom(JSON.stringify({ ...room, ...changes }));
+  expect(read({})).toEqual(room);
+  expect(read({ lastMove: { from: "zz", to: 3 } })?.lastMove).toEqual({ from: "e2", to: "e4" });
+  expect(read({ history: ["e5"] })).toBeNull();
+  expect(read({ clocks: { w: "300", b: 300 } })).toBeNull();
+  expect(read({ status: "otra" })).toBeNull();
+  expect(parseRoom("null")).toBeNull();
 });

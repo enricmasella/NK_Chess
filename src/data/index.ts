@@ -34,15 +34,21 @@ export function getPath(id: string): LearningPath | undefined {
   return LEARNING_PATHS.find((path) => path.id === id);
 }
 
+/** Minúsculas y sin tildes, para que «peon» encuentre «peón». */
+const plain = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
 export function searchCourses(query: string, category: Category | "all"): Course[] {
-  const q = query.trim().toLowerCase();
+  const words = plain(query).split(/\s+/).filter(Boolean);
   return COURSES.filter((course) => {
     if (category !== "all" && course.category !== category) return false;
-    if (!q) return true;
-    return [course.name, course.summary, ...course.tags, ...course.chapters.map((c) => c.title)]
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
+    const text = plain(
+      [course.name, course.summary, ...course.tags, ...course.chapters.map((c) => c.title)].join(" "),
+    );
+    return words.every((word) => text.includes(word));
   });
 }
 

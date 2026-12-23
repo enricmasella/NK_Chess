@@ -247,6 +247,8 @@ export interface LiveCorrectionResult {
   evalAfter: EngineScore;
   bestMove: { from: string; to: string; san: string };
   playedSan: string;
+  /** Mejor respuesta del rival a la jugada, o `null` si la partida ha terminado. */
+  reply: string | null;
   explanation: string;
 }
 
@@ -265,8 +267,9 @@ export async function analyzeMove(beforeFen: string, san: string): Promise<LiveC
   const mover = chess.turn();
   const played = chess.move(san);
   const best = before.bestmove ? new Chess(beforeFen).move(fromUci(before.bestmove)) : played;
-  const evalAfter =
-    finalScore(chess) ?? (await engine.search(chess.fen(), `depth ${ANALYSIS_DEPTH}`, full)).score;
+  const final = finalScore(chess);
+  const after = final ? null : await engine.search(chess.fen(), `depth ${ANALYSIS_DEPTH}`, full);
+  const evalAfter = final ?? after?.score ?? before.score;
   const loss = centipawnLoss(before.score, evalAfter, mover);
   const classification = classifyLoss(loss, best.san === played.san);
   return {
@@ -275,6 +278,7 @@ export async function analyzeMove(beforeFen: string, san: string): Promise<LiveC
     evalAfter,
     bestMove: { from: best.from, to: best.to, san: best.san },
     playedSan: played.san,
+    reply: after?.bestmove ? chess.move(fromUci(after.bestmove)).san : null,
     explanation: explainVerdict(classification, best.san),
   };
 }

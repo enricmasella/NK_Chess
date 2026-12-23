@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CourseCard } from "../components/CourseCard";
 import { CATEGORY_LABEL, STATS, searchCourses, LEARNING_PATHS } from "../data";
 import { StatsDashboard } from "../components/StatsDashboard";
 import type { Category } from "../data/types";
+import { readView, saveView } from "../lib/history";
 
 const CATEGORIES: Array<Category | "all"> = ["all", "white", "black", "skills"];
 
@@ -13,8 +14,11 @@ const LEVEL_TEXT: Record<string, string> = {
 };
 
 export function CoursesView() {
-  const [category, setCategory] = useState<Category | "all">("all");
-  const [query, setQuery] = useState("");
+  // Al volver de un curso se recuperan los filtros que había.
+  const [initial] = useState(() => readView() as { category: Category | "all"; query: string } | undefined);
+  const [category, setCategory] = useState<Category | "all">(initial?.category ?? "all");
+  const [query, setQuery] = useState(initial?.query ?? "");
+  useEffect(() => saveView({ category, query }), [category, query]);
 
   const courses = useMemo(() => searchCourses(query, category), [query, category]);
 
@@ -91,7 +95,7 @@ export function CoursesView() {
                 <h3>{path.title}</h3>
                 <p>{path.description}</p>
                 <div className="card-foot" style={{ marginTop: "1rem" }}>
-                  <span style={{ fontSize: "0.85rem", opacity: 0.8, fontFamily: "var(--font-mono)" }}>
+                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
                     {path.courseIds.length} CURSOS
                   </span>
                   <a href={`#/ruta/${path.id}`} className="inline-arrow-link">
@@ -107,7 +111,19 @@ export function CoursesView() {
       {/* Grid de cursos con el efecto hover que le gusta al usuario */}
       {courses.length === 0 ? (
         <div className="empty" style={{ padding: "4rem 2rem", textAlign: "center", border: "1px dashed var(--line)" }}>
-          Ningún curso coincide con “{query}”.
+          <p style={{ marginTop: 0 }}>
+            Ningún curso{category !== "all" && ` de «${CATEGORY_LABEL[category]}»`} coincide con “{query}”.
+          </p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setQuery("");
+              setCategory("all");
+            }}
+          >
+            Ver todos los cursos
+          </button>
         </div>
       ) : (
         <div className="grid">

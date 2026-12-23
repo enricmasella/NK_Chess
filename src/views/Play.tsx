@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Board } from "../components/Board";
 import { StepByStep } from "../components/StepByStep";
 import type { Side } from "../data/types";
-import { CLASSIFICATION_LABEL, formatScore } from "../lib/analysis";
+import { CLASSIFICATION_LABEL, formatScore, type MoveClassification } from "../lib/analysis";
 import {
   analyzeMove,
   BOTS,
@@ -27,15 +27,18 @@ import {
   createRoom,
   expire,
   join,
+  loadSeat,
   offerDraw,
   play,
   readRoom,
   resign,
   saveRoom,
+  saveSeat,
   watchRoom,
   type Color,
   type Room,
 } from "../lib/multiplayer";
+import { loadGame, saveGame, type SavedGame } from "../lib/savedGame";
 
 type PlayMode = "bots" | "coach" | "tabs";
 type Phase = "idle" | "playing" | "paused" | "over";
@@ -51,17 +54,28 @@ const SIDE_LABEL: Record<Side, string> = { white: "BLANCAS", black: "NEGRAS" };
 const colorOf = (side: Side): Color => (side === "white" ? "w" : "b");
 const sideOf = (color: Color): Side => (color === "w" ? "white" : "black");
 
+/** Jugadas que merecen explicar la alternativa en lugar de la jugada hecha. */
+const BAD: MoveClassification[] = ["INACCURACY", "MISTAKE", "BLUNDER"];
+
 export function PlayView() {
-  const [mode, setMode] = useState<PlayMode>("bots");
-  const [selectedBot, setSelectedBot] = useState<BotProfile>(BOTS[0]!);
-  const [userSide, setUserSide] = useState<Side>("white");
-  const [minutes, setMinutes] = useState(10);
+  // Lo que quedó a medias al recargar o cambiar de pantalla: una sala o una partida contra el motor.
+  const [seat] = useState(loadSeat);
+  const [saved] = useState(() => (seat ? null : loadGame()));
+  const [mode, setMode] = useState<PlayMode>(seat ? "tabs" : (saved?.mode ?? "bots"));
+  const [selectedBot, setSelectedBot] = useState<BotProfile>(
+    () => BOTS.find((bot) => bot.id === saved?.botId) ?? BOTS[0]!,
+  );
+  const [userSide, setUserSide] = useState<Side>(seat ? sideOf(seat.side) : (saved?.side ?? "white"));
+  const [minutes, setMinutes] = useState(saved?.minutes ?? 10);
 
   // Partida contra el motor
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [history, setHistory] = useState<string[]>([]);
-  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
-  const [clocks, setClocks] = useState<Record<Color, number>>({ w: 600, b: 600 });
+  const [phase, setPhase] = useState<Phase>(saved ? "paused" : "idle");
+  const [history, setHistory] = useState<string[]>(saved?.history ?? []);
+  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(() =>
+    saved ? positionAt(saved.history, saved.history.length).lastMove : null,
+  );
+  const [clocks, setClocks] = useState<Record<Color, number>>(saved?.clocks ?? { w: 600, b: 600 });
+  const [resumed, setResumed] = useState(saved !== null);
   const [outcome, setOutcome] = useState<GameResult | null>(null);
   /** Jugada que se está repasando. `null` sigue la partida. */
   const [reviewPly, setReviewPly] = useState<number | null>(null);
@@ -76,7 +90,7 @@ export function PlayView() {
   const [explanation, setExplanation] = useState<MoveExplanation | null>(null);
 
   // Sala entre pestañas
-  const [room, setRoom] = useState<Room | null>(null);
+  const [room, setRoom] = useState<Room | null>(seat?.room ?? null);
   const [roomInput, setRoomInput] = useState("");
   const [roomError, setRoomError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -122,6 +136,25 @@ export function PlayView() {
     );
   };
   useEffect(startEngine, []);
+
+  // La partida contra el motor se guarda en cada jugada y al irse, con el reloj de ese momento.
+  const snapshot = useRef<SavedGame | null>(null);
+  snapshot.current =
+    mode !== "tabs" && (phase === "playing" || phase === "paused")
+      ? { mode, botId: selectedBot.id, side: userSide, minutes, history, clocks }
+      : null;
+  useEffect(() => saveGame(snapshot.current), [history, phase]);
+  useEffect(() => {
+    const save = () => saveGame(snapshot.current);
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      save();
+    };
+  }, []);
+
+  const seatRoom = room && room.status !== "finished" ? room.roomId : null;
+  useEffect(() => saveSeat(seatRoom ? { roomId: seatRoom, side: me } : null), [seatRoom, me]);
 
   // Al salir de la vista, ninguna respuesta pendiente debe tocar el estado.
   useEffect(() => () => void gameId.current++, []);
@@ -212,6 +245,7 @@ export function PlayView() {
     setCorrection(null);
     setExplanation(null);
     setAnalysing(false);
+    setResumed(false);
     setPhase("idle");
   };
 
@@ -276,8 +310,15 @@ export function PlayView() {
     }
   };
 
+  /** Pide confirmación solo si hay algo que perder. */
+  const mayLeave = () =>
+    !inProgress ||
+    (isTabs && room?.status === "waiting") ||
+    activeHistory.length === 0 ||
+    window.confirm("Hay una partida en curso. ¿Quieres abandonarla?");
+
   const changeMode = (next: PlayMode) => {
-    if (next === mode) return;
+    if (next === mode || !mayLeave()) return;
     leaveRoom();
     resetGame();
     setMode(next);
@@ -348,7 +389,9 @@ export function PlayView() {
       (result) => {
         if (game !== gameId.current) return;
         setCorrection(result);
-        setExplanation(explainMove(before, san));
+        // Tras un error se explica la jugada buena, no la que se ha hecho.
+        const teach = BAD.includes(result.classification) ? result.bestMove.san : san;
+        setExplanation(explainMove(before, teach));
         setAnalysing(false);
       },
       () => {
@@ -376,13 +419,20 @@ export function PlayView() {
       ? `[ BOT ] Entrenador (${COACH_BOT.elo})`
       : `[ BOT ] ${selectedBot.name} (${selectedBot.elo})`;
   const drawOffered = room?.drawOffer === opponent;
+  const bad = correction !== null && BAD.includes(correction.classification);
+  const rivalMove = activeHistory.length > 0 && chess.turn() === me ? activeHistory.at(-1) : null;
+
+  const alertFor = (color: Color) =>
+    chess.inCheck() && chess.turn() === color ? (
+      <span className="check-alert">{chess.isCheckmate() ? "[ JAQUE MATE ]" : "[ JAQUE ]"}</span>
+    ) : null;
 
   return (
     <div className="play-container">
       <div className="play-header-terminal">
         <div className="play-header-brand">
           <span className="dot active" />
-          <span className="terminal-tag">[ JUGAR ]</span>
+          <h1 className="terminal-tag">[ JUGAR ]</h1>
         </div>
         <div className="play-mode-tabs">
           {(Object.keys(MODE_LABEL) as PlayMode[]).map((item) => (
@@ -507,7 +557,9 @@ export function PlayView() {
                         <button
                           type="button"
                           className="btn"
-                          onClick={() => updateRoom(resign(room, me, Date.now()))}
+                          onClick={() => {
+                            if (mayLeave()) updateRoom(resign(room, me, Date.now()));
+                          }}
                         >
                           RENDIRSE
                         </button>
@@ -586,11 +638,19 @@ export function PlayView() {
                   type="button"
                   className="btn primary start-btn"
                   disabled={phase === "paused" && !engineReady}
-                  onClick={() => setPhase(phase === "paused" ? "playing" : "paused")}
+                  onClick={() => {
+                    setResumed(false);
+                    setPhase(phase === "paused" ? "playing" : "paused");
+                    if (phase === "paused") scrollToBoard();
+                  }}
                 >
                   {phase === "paused" ? "REANUDAR" : "PAUSAR"}
                 </button>
-                <button type="button" className="btn start-btn" onClick={resetGame}>
+                <button type="button" className="btn start-btn"
+                  onClick={() => {
+                    if (mayLeave()) resetGame();
+                  }}
+                >
                   ABANDONAR PARTIDA
                 </button>
               </>
@@ -638,6 +698,7 @@ export function PlayView() {
           <div className="player-bar top">
             <div className="player-info">
               <span className="player-badge">{opponentLabel}</span>
+              {alertFor(opponent)}
             </div>
             <div className="player-clock">{formatClock(shownClocks[opponent])}</div>
           </div>
@@ -660,10 +721,31 @@ export function PlayView() {
           <div className="player-bar bottom">
             <div className="player-info">
               <span className="player-badge">[ TÚ ] {SIDE_LABEL[userSide]}</span>
-              {chess.inCheck() && <span className="check-alert">[ JAQUE ]</span>}
+              {alertFor(me)}
             </div>
             <div className="player-clock">{formatClock(shownClocks[me])}</div>
           </div>
+
+          <p className="sr-only" aria-live="polite">
+            {rivalMove && `El rival juega ${rivalMove}.${chess.inCheck() && !result ? " Jaque." : ""}`}
+          </p>
+
+          {phase === "paused" && !isTabs && (
+            <div className="review-note paused" role="status">
+              {resumed ? "He guardado la partida que tenías a medias." : "Partida en pausa."}{" "}
+              <button
+                type="button"
+                className="btn primary"
+                disabled={!engineReady}
+                onClick={() => {
+                  setResumed(false);
+                  setPhase("playing");
+                }}
+              >
+                {engineReady ? "Reanudar" : "Cargando motor…"}
+              </button>
+            </div>
+          )}
 
           {reviewing && (
             <div className="review-note" role="status">
@@ -718,14 +800,20 @@ export function PlayView() {
                   <strong>{(correction.centipawnLoss / 100).toFixed(2)}</strong>
                 </div>
               </div>
-              <p className="corr-explanation">{correction.explanation}</p>
-              {canUndo && ["INACCURACY", "MISTAKE", "BLUNDER"].includes(correction.classification) && (
+              <p className="corr-explanation">
+                {correction.explanation}
+                {bad && correction.reply && ` Ahora el rival puede contestar ${correction.reply}.`}
+              </p>
+              {canUndo && bad && (
                 <button type="button" className="btn" style={{ marginTop: 12 }} onClick={undo}>
                   Deshacer y probar otra
                 </button>
               )}
               <div style={{ marginTop: 12 }}>
-                <StepByStep explanation={explanation} />
+                <StepByStep
+                  explanation={explanation}
+                  label={bad ? `POR QUÉ ERA MEJOR ${correction.bestMove.san}` : undefined}
+                />
               </div>
             </div>
           )}

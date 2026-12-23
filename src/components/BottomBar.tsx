@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface BottomBarProps {
   currentRoute: string;
@@ -31,9 +31,15 @@ function ScrambleLink({
 }) {
   const [displayText, setDisplayText] = useState(label);
 
+  const timer = useRef<ReturnType<typeof setInterval>>();
+
+  useEffect(() => () => clearInterval(timer.current), []);
+
   const handleMouseEnter = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(timer.current);
     let iteration = 0;
-    const interval = setInterval(() => {
+    timer.current = setInterval(() => {
       setDisplayText(
         label
           .split("")
@@ -47,20 +53,22 @@ function ScrambleLink({
       );
 
       if (iteration >= label.length) {
-        clearInterval(interval);
+        clearInterval(timer.current);
       }
       iteration += 1 / 2;
     }, 25);
   };
 
   const handleMouseLeave = () => {
+    clearInterval(timer.current);
     setDisplayText(label);
   };
 
   return (
     <a
       className={`bar__btn ${isCurrent ? "is-current" : ""}`}
-      aria-label={label}
+      // El nombre incluye también el texto corto que se ve en el móvil.
+      aria-label={short === "NK" ? "NK, inicio" : label}
       aria-current={isCurrent ? "page" : undefined}
       href={href}
       onMouseEnter={handleMouseEnter}
@@ -136,7 +144,7 @@ export function BottomBar({ currentRoute, xp }: BottomBarProps) {
       <div className="bar__right">
         {typeof xp === "number" && (
           <span className="bar__xp" title="Puntos de experiencia acumulados">
-            {xp} XP
+            {xp.toLocaleString("es-ES")} XP
           </span>
         )}
         <a className="bar__mail" href="#/cursos">

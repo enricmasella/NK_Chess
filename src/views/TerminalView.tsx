@@ -96,8 +96,8 @@ export function TerminalView() {
         output = (
           <div>
             <div>MOTOR: {ENGINE_NAME} (WebAssembly, en este navegador)</div>
-            <div>CATÁLOGO: {STATS.lines} líneas, {STATS.plies} jugadas</div>
-            <div>PROGRESO: {xpOf(progress)} XP guardados en este navegador</div>
+            <div>CATÁLOGO: {STATS.lines} líneas, {STATS.plies.toLocaleString("es-ES")} jugadas</div>
+            <div>PROGRESO: {xpOf(progress).toLocaleString("es-ES")} XP guardados en este navegador</div>
             <div>
               ENTRENAMIENTO: {dueDrills(progress, dayKey()).length} por repasar, racha de{" "}
               {streak(progress.days, dayKey())} días
@@ -178,9 +178,7 @@ export function TerminalView() {
     <div className="wrap page terminal-page" style={{ paddingTop: "2rem" }}>
       <div style={{ border: "1px solid var(--line-strong)", background: "#050505", padding: "1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid var(--line)", paddingBottom: "0.75rem", marginBottom: "1rem" }}>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-            TERMINAL // NK_CHESS
-          </span>
+          <h1 className="terminal-title">TERMINAL // NK_CHESS</h1>
           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "#55ff55" }}>
             ● ONLINE
           </span>

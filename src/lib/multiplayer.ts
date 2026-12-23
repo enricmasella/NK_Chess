@@ -4,7 +4,7 @@
  * La sala vive en localStorage y cada cambio avisa a las demás pestañas mediante el
  * evento `storage`. No hay servidor: dos dispositivos distintos no pueden verse.
  */
-import { gameFromHistory, gameResult } from "./game";
+import { gameFromHistory, gameResult, positionAt } from "./game";
 
 export type Color = "w" | "b";
 
@@ -115,11 +115,31 @@ export function offerDraw(room: Room, side: Color, now: number): Room {
 
 const keyOf = (roomId: string) => `${STORAGE_PREFIX}${roomId}`;
 
-function parseRoom(raw: string | null): Room | null {
+const isSide = (value: unknown): value is Color => value === "w" || value === "b";
+const isSideOrNull = (value: unknown): value is Color | null => value === null || isSide(value);
+const isSeconds = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0;
+
+/** Lee una sala guardada. Null si algún dato no cuadra o las jugadas no son legales. */
+export function parseRoom(raw: string | null): Room | null {
   if (!raw) return null;
   try {
     const room = JSON.parse(raw) as Room;
-    return Array.isArray(room.history) && room.clocks ? room : null;
+    const valid =
+      typeof room.roomId === "string" &&
+      isSide(room.creatorSide) &&
+      isSeconds(room.clocks.w) &&
+      isSeconds(room.clocks.b) &&
+      (room.turnStartedAt === null || isSeconds(room.turnStartedAt)) &&
+      ["waiting", "active", "finished"].includes(room.status) &&
+      isSideOrNull(room.winner) &&
+      isSideOrNull(room.drawOffer) &&
+      (room.reason === null || typeof room.reason === "string") &&
+      isSeconds(room.createdAt) &&
+      Array.isArray(room.history);
+    if (!valid) return null;
+    // La última jugada se recalcula: así no hay que fiarse de las casillas guardadas.
+    return { ...room, lastMove: positionAt(room.history, room.history.length).lastMove };
   } catch {
     return null;
   }
@@ -148,6 +168,30 @@ export function createRoom(creatorSide: Color, minutes: number): Room {
   const room = newRoom(roomId, creatorSide, minutes, now);
   saveRoom(room);
   return room;
+}
+
+const SEAT_KEY = "nkchess.seat";
+
+/** Recuerda en esta pestaña qué bando juega y en qué sala, para volver tras recargar. */
+export function saveSeat(seat: { roomId: string; side: Color } | null): void {
+  try {
+    if (seat) sessionStorage.setItem(SEAT_KEY, JSON.stringify(seat));
+    else sessionStorage.removeItem(SEAT_KEY);
+  } catch {
+    /* sin almacenamiento no se puede volver a la sala */
+  }
+}
+
+/** Sala sin terminar en la que estaba esta pestaña. */
+export function loadSeat(): { room: Room; side: Color } | null {
+  try {
+    const seat = JSON.parse(sessionStorage.getItem(SEAT_KEY) ?? "null") as { roomId: string; side: Color } | null;
+    if (!seat || !isSide(seat.side)) return null;
+    const room = readRoom(seat.roomId);
+    return room && room.status !== "finished" ? { room, side: seat.side } : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Avisa cuando otra pestaña cambia la sala. */

@@ -19,11 +19,15 @@ export const MAX_GAMES = 200;
 
 const known = (value: string | undefined) => (value && !/^[?.]+$/.test(value) ? value : "");
 
+/** Tamaño máximo de un archivo que se lee en el navegador. */
+export const MAX_FILE_BYTES = 5_000_000;
+
 /**
- * Lee un archivo PGN con una o varias partidas. Las que no se pueden leer, las de otras modalidades
- * y las que no empiezan en la posición inicial se cuentan aparte.
+ * Lee un archivo PGN con una o varias partidas, hasta `MAX_GAMES`. Las que no se pueden leer, las de
+ * otras modalidades y las que no empiezan en la posición inicial se cuentan en `skipped`; las que
+ * quedan detrás del límite, en `left`.
  */
-export function parsePgn(text: string): { games: ImportedGame[]; skipped: number } {
+export function parsePgn(text: string): { games: ImportedGame[]; skipped: number; left: number } {
   const chunks = text
     .replace(/\r\n?/g, "\n")
     .split(/\n(?=\[Event\s)/)
@@ -31,12 +35,13 @@ export function parsePgn(text: string): { games: ImportedGame[]; skipped: number
     .filter(Boolean);
   const games: ImportedGame[] = [];
   let skipped = 0;
-  for (const chunk of chunks) {
-    const game = readGame(chunk);
+  let read = 0;
+  for (; read < chunks.length && games.length < MAX_GAMES; read++) {
+    const game = readGame(chunks[read] as string);
     if (game) games.push(game);
     else skipped++;
   }
-  return { games, skipped };
+  return { games, skipped, left: chunks.length - read };
 }
 
 function readGame(pgn: string): ImportedGame | null {
@@ -84,13 +89,17 @@ export type GameSite = "lichess" | "chesscom";
 const FETCH_GAMES = 50;
 /** Meses de Chess.com que se miran como mucho para reunirlas. */
 const FETCH_MONTHS = 6;
+const FETCH_TIMEOUT_MS = 30_000;
 
 export class GameFetchError extends Error {}
 
 async function request(url: string, accept: string): Promise<Response> {
   let response: Response;
   try {
-    response = await fetch(url, { headers: { Accept: accept } });
+    response = await fetch(url, {
+      headers: { Accept: accept },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
   } catch {
     throw new GameFetchError(
       "No se ha podido conectar. Prueba más tarde o descarga tus partidas en PGN y sube el archivo.",
@@ -153,7 +162,10 @@ const isGame = (value: unknown): value is ImportedGame => {
     typeof game === "object" &&
     game !== null &&
     [game.white, game.black, game.result, game.date, game.url].every((text) => typeof text === "string") &&
-    Array.isArray(game.moves)
+    // Va a un enlace: solo direcciones web seguras.
+    (game.url === "" || game.url.startsWith("https://")) &&
+    Array.isArray(game.moves) &&
+    game.moves.every((move) => typeof move === "string")
   );
 };
 
@@ -161,7 +173,7 @@ export function loadGames(): SavedGames | null {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as SavedGames | null;
     if (!saved || typeof saved.player !== "string" || !Array.isArray(saved.games)) return null;
-    return { player: saved.player, games: saved.games.filter(isGame) };
+    return { player: saved.player, games: saved.games.filter(isGame).slice(0, MAX_GAMES) };
   } catch {
     return null;
   }

@@ -135,7 +135,7 @@ function LineGame({ course, line, position, onSolved, onFailed, onRepeat, onNext
 
       <aside className="panel drill-panel">
         <div className="drill-head">
-          <h4>{course.name}</h4>
+          <h2 className="panel-title">{course.name}</h2>
           <span className="drill-count">Línea {position}</span>
         </div>
         <p className="drill-prompt">{chapter.title}</p>

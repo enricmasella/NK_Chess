@@ -5,12 +5,8 @@ interface StepByStepProps {
   explanation: MoveExplanation | null;
   /** Aviso cuando todavía no hay jugada que explicar. */
   empty?: string;
-  /** Revelar todas las fases de de Groot por defecto si se abren (compatibilidad). */
-  defaultAll?: boolean;
-  /** Si debe mostrar abiertas las 4 fases de de Groot por defecto (default: false). */
-  defaultOpenPhases?: boolean;
-  /** Ocultar controles internos de revelar fases cuando el contenedor ya maneja la navegación. */
-  hideControls?: boolean;
+  /** Título de la explicación. */
+  label?: string;
 }
 
 /**
@@ -22,9 +18,9 @@ interface StepByStepProps {
 export function StepByStep({
   explanation,
   empty,
-  defaultOpenPhases = false,
+  label = "IDEA CLAVE",
 }: StepByStepProps) {
-  const [showPhases, setShowPhases] = useState(defaultOpenPhases);
+  const [showPhases, setShowPhases] = useState(false);
 
   if (!explanation) {
     return <p className="steps-empty">{empty ?? "Avanza una jugada para ver su explicación."}</p>;
@@ -44,7 +40,7 @@ export function StepByStep({
 
       {/* Idea didáctica principal */}
       <div className="move-purpose-box">
-        <span className="move-box-label">[ IDEA CLAVE ]</span>
+        <span className="move-box-label">[ {label} ]</span>
         <p className="move-purpose-text">{explanation.purpose}</p>
       </div>
 

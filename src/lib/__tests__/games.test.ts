@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { fetchGames, parsePgn, playersOf, sideOf, type ImportedGame } from "../games";
+import { fetchGames, loadGames, MAX_GAMES, parsePgn, playersOf, sideOf, type ImportedGame } from "../games";
 import { fullRepertoire, reviewGame } from "../repertoire";
 
 const LICHESS = `[Event "Rated blitz game"]
@@ -124,4 +124,17 @@ it("explica los fallos de la descarga", async () => {
     throw new TypeError("Failed to fetch");
   });
   await expect(fetchGames("chesscom", "ana")).rejects.toThrow("PGN");
+});
+
+it("deja de leer al llegar al límite y dice cuántas quedan", () => {
+  const { games, left } = parsePgn(Array(MAX_GAMES + 3).fill('[Event "x"]\n\n1. e4 e5 *').join("\n\n"));
+  expect(games).toHaveLength(MAX_GAMES);
+  expect(left).toBe(3);
+});
+
+it("descarta partidas guardadas con enlaces o jugadas raras", () => {
+  const good = { ...game("e4 e5"), url: "https://lichess.org/abcdefgh" };
+  const stored = [good, { ...good, url: "javascript:alert(1)" }, { ...good, moves: [1] }];
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ player: "Ana", games: stored }) });
+  expect(loadGames()?.games).toEqual([good]);
 });
